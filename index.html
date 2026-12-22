@@ -96,7 +96,8 @@ input[type=number]{background:var(--bg);border:1px solid var(--line);border-radi
 .side button,.side a.btn,.side .btnlike{text-align:center;padding-left:8px;padding-right:8px}
 }
 main.nodays .dayUI,main:not(.nodays) .single{display:none}
-.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px}
+.modes{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px;max-width:520px}
+.modes button{min-width:0;padding-left:4px;padding-right:4px}
 .modes button[aria-pressed="true"],.modes button[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -123,6 +124,7 @@ main.nodays .dayUI,main:not(.nodays) .single{display:none}
     <div class="modes" role="group" aria-label="Spielmodus">
       <button id="modeGvg" aria-pressed="true">GVG</button>
       <button id="modeShadow" aria-pressed="false">Schattenfront</button>
+      <button id="modeSvs" aria-pressed="false">SVS</button>
     </div>
     <label>Gilde, falls sie nicht in der Liste steht (freiwillig)
       <input type="text" id="hint">
@@ -282,11 +284,14 @@ function T(key, vars) {
 }
 const KEY = "videotabelle";
 let rows = [], sortKey = "zahl", sortDir = -1, ctl = null, clearArmed = false;
-let daysOn = true;
-try { daysOn = localStorage.getItem(KEY + "-tage") !== "aus"; } catch {}
-const mode = (on = daysOn) => on ? "" : "-einzel";
-const readRows = on => { try { const s = JSON.parse(localStorage.getItem(KEY + mode(on))); return Array.isArray(s) ? s : []; } catch { return []; } };
-rows = readRows(daysOn);
+const GAMES = {gvg:"", shadow:"-einzel", svs:"-svs"};
+let game = "gvg";
+try { game = localStorage.getItem(KEY + "-modus") || (localStorage.getItem(KEY + "-tage") === "aus" ? "shadow" : "gvg"); } catch {}
+if (!GAMES.hasOwnProperty(game)) game = "gvg";
+let daysOn = game !== "shadow";
+const mode = (g = game) => GAMES[g];
+const readRows = g => { try { const s = JSON.parse(localStorage.getItem(KEY + mode(g))); return Array.isArray(s) ? s : []; } catch { return []; } };
+rows = readRows(game);
 const save = () => { try { localStorage.setItem(KEY + mode(), JSON.stringify(rows)); } catch {} };
 
 function num(t) {
@@ -780,7 +785,7 @@ async function resultImage() {
   x.fillStyle = "#f7c652"; x.font = font(46, 700); x.fillText("Frontier Fellowship", 260, 100, W - 290);
   x.fillStyle = "#f9f0ff"; x.font = font(28);
   const g = $("guild").value;
-  x.fillText([!daysOn ? "" : view === "all" ? T("Alle Tage (Gesamt)") : T("Tag " + view), g ? g.slice(2) || T("Ohne Gilde") : ""].filter(Boolean).join(" · "), 260, 158, W - 290);
+  x.fillText([{gvg:"GVG", shadow:T("Schattenfront"), svs:"SVS"}[game], !daysOn ? "" : view === "all" ? T("Alle Tage (Gesamt)") : T("Tag " + view), g ? g.slice(2) || T("Ohne Gilde") : ""].filter(Boolean).join(" · "), 260, 158, W - 290);
   const cols = [["#", 30, 60], ["Name", 100, 320], [T("Gesamtpunktzahl"), 440, 230], ...(chestsOn ? [[T("Kisten"), 690, 90]] : []), [T("Gilde"), 800, 180]];
   x.fillStyle = "#2e1152"; x.fillRect(20, top, W - 40, H);
   x.fillStyle = "#f7c652"; x.font = font(22, 700);
@@ -806,8 +811,8 @@ $("asImage").onclick = async () => {
   $("msg").textContent = ok ? T("Bild erstellt.") : T("Speichern hat hier nicht geklappt. Halte das Bild gedrückt oder klicke es mit rechts an, um es zu sichern.");
 };
 $("backup").onclick = async () => {
-  const part = on => on === daysOn ? {rows, weeks} : {rows:readRows(on), weeks:readStore("-wochen" + mode(on), [])};
-  const data = {app:"ff-test", version:2, ...part(true), single:part(false), aliases, steps:$("steps").value};
+  const part = g => g === game ? {rows, weeks} : {rows:readRows(g), weeks:readStore("-wochen" + mode(g), [])};
+  const data = {app:"ff-test", version:3, ...part("gvg"), single:part("shadow"), svs:part("svs"), aliases, steps:$("steps").value};
   const ok = await saveFile(new Blob([JSON.stringify(data)], {type:"application/json"}), "FF-Sicherung.json");
   $("backupMsg").textContent = ok ? T("Sicherung erstellt.") : T("Speichern hat hier nicht geklappt.");
 };
@@ -821,15 +826,17 @@ function parseBackup(text) {
   return {
     rows:table(data.rows), weeks:weekList(data.weeks),
     single:data.single && Array.isArray(data.single.rows) ? {rows:table(data.single.rows), weeks:weekList(data.single.weeks)} : null,
+    svs:data.svs && Array.isArray(data.svs.rows) ? {rows:table(data.svs.rows), weeks:weekList(data.svs.weeks)} : null,
     aliases:Object.fromEntries(Object.entries(data.aliases || {}).filter(([, v]) => typeof v === "string")),
     steps:str(data.steps)
   };
 }
 function applyBackup() {
-  const put = (on, part) => { try { localStorage.setItem(KEY + mode(on), JSON.stringify(part.rows)); } catch {} writeStore("-wochen" + mode(on), part.weeks); };
-  put(true, pendingBackup); if (pendingBackup.single) put(false, pendingBackup.single);
-  const now = daysOn || !pendingBackup.single ? (daysOn ? pendingBackup : {rows, weeks}) : pendingBackup.single;
-  rows = now.rows; weeks = now.weeks; aliases = pendingBackup.aliases;
+  const put = (g, part) => { try { localStorage.setItem(KEY + mode(g), JSON.stringify(part.rows)); } catch {} writeStore("-wochen" + mode(g), part.weeks); };
+  const parts = {gvg:pendingBackup, shadow:pendingBackup.single, svs:pendingBackup.svs};
+  for (const g in parts) if (parts[g]) put(g, parts[g]);
+  if (parts[game]) { rows = parts[game].rows; weeks = parts[game].weeks; }
+  aliases = pendingBackup.aliases;
   if (pendingBackup.steps) { $("steps").value = pendingBackup.steps; try { localStorage.setItem(KEY + "-stufen", pendingBackup.steps); } catch {} }
   pendingBackup = null; $("restoreOk").hidden = true;
   writeStore("-namen", aliases); render();
@@ -841,7 +848,7 @@ $("restore").onchange = async () => {
   try { pendingBackup = parseBackup(await file.text()); }
   catch { pendingBackup = null; $("restoreOk").hidden = true; $("backupMsg").textContent = T("Das ist keine gültige Sicherungsdatei."); $("restore").value = ""; return; }
   $("restore").value = "";
-  if (!rows.length && !weeks.length && !readRows(!daysOn).length) { applyBackup(); return; }
+  if (!rows.length && !weeks.length && !Object.keys(GAMES).some(g => readRows(g).length)) { applyBackup(); return; }
   $("restoreOk").hidden = false; $("backupMsg").textContent = T("Die aktuellen Daten werden durch die Sicherung ersetzt.");
 };
 $("restoreOk").onclick = () => pendingBackup && applyBackup();
@@ -851,24 +858,24 @@ $("aliasClear").onclick = () => { aliases = {}; writeStore("-namen", aliases); r
 function applyDays() {
   document.querySelector("main").classList.toggle("nodays", !daysOn);
   chestsOn = daysOn;
-  $("modeGvg").setAttribute("aria-pressed", String(daysOn));
-  $("modeShadow").setAttribute("aria-pressed", String(!daysOn));
+  for (const [id, g] of [["modeGvg", "gvg"], ["modeShadow", "shadow"], ["modeSvs", "svs"]]) $(id).setAttribute("aria-pressed", String(game === g));
   if (!daysOn) { view = "1"; $("day").value = "1"; }
   else { try { const v = localStorage.getItem(KEY + "-ansicht"); view = DAYS.includes(v) ? v : "all"; } catch { view = "all"; } }
 }
-function setMode(on) {
-  if (!$("stop").hidden || on === daysOn) return;
-  daysOn = on;
-  try { localStorage.setItem(KEY + "-tage", daysOn ? "an" : "aus"); } catch {}
-  rows = readRows(daysOn); weeks = readStore("-wochen" + mode(), []);
+function setMode(g) {
+  if (!$("stop").hidden || g === game) return;
+  game = g; daysOn = g !== "shadow";
+  try { localStorage.setItem(KEY + "-modus", game); } catch {}
+  rows = readRows(game); weeks = readStore("-wochen" + mode(), []);
   pendingBackup = null; $("restoreOk").hidden = true; disarmDedupe(); disarmReset(); disarmWeek();
   clearArmed = false; $("clear").textContent = T("Tabelle leeren");
   for (const id of ["msg", "weekMsg", "backupMsg"]) $(id).textContent = "";
   $("preview").hidden = true; $("q").value = ""; $("box").value = "";
   applyDays(); applyChests();
 }
-$("modeGvg").onclick = () => setMode(true);
-$("modeShadow").onclick = () => setMode(false);
+$("modeGvg").onclick = () => setMode("gvg");
+$("modeShadow").onclick = () => setMode("shadow");
+$("modeSvs").onclick = () => setMode("svs");
 
 /* Sprachen */
 const nodes = [], attrs = [];
