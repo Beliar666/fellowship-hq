@@ -319,13 +319,14 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
     <div class="planlinks">
       <button type="button" id="goPlanGvg">Wochenplan GVG</button>
       <button type="button" id="goPlanSvs">Wochenplan SVS</button>
+      <button type="button" id="goPlanShadow">Infos Schattenfront</button>
     </div>
   </section>
 
   <section id="plan" aria-labelledby="planTitle">
     <button type="button" id="planBack">← Startseite</button>
     <h2 id="planTitle"></h2>
-    <p class="muted">GVG und SVS wechseln sich jede Woche ab.</p>
+    <p class="muted" id="planAlt">GVG und SVS wechseln sich jede Woche ab.</p>
     <p id="planNow" role="status"></p>
     <div class="plangrid" id="planGrid"></div>
   </section>
@@ -730,6 +731,12 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Infos Schattenfront":["Shadow Front info","Informații Shadow Front"],
+  "Das Match":["The match","Meciul"],
+  "Teams und Zeiten":["Teams and times","Echipe și ore"],
+  "Weitere Infos folgen.":["More info to follow.","Mai multe informații în curând."],
+  "Infos kopieren":["Copy info","Copiază informațiile"],
+  "4 Gilden kämpfen gegeneinander um 2 zentrale und 8 kleinere Gewölbe.":["4 guilds fight each other for 2 central and 8 smaller vaults.","4 bresle luptă între ele pentru 2 seifuri centrale și 8 mai mici."],
   "Großer Kampf um den Main-Stern auf dem Server, der die ersten 5 Tage verloren hat.":["A big battle for the Main Star on the server that lost the first 5 days.","O mare luptă pentru Main Star pe serverul care a pierdut primele 5 zile."],
   "Tag kopieren":["Copy day","Copiază ziua"],
   "Glory von der gegnerischen Commerce Guild verdienen.":["Earn Glory from the opposing Commerce Guild.","Câștigă Glory de la Commerce Guild adversă."],
@@ -2335,6 +2342,7 @@ let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
 $("goPlanSvs").onclick = () => { planGame = "svs"; showPlan(true); };
+$("goPlanShadow").onclick = () => { planGame = "shadow"; showPlan(true); };
 $("planBack").onclick = () => showPlan(false);
 for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { setMode(g); showTab("table"); showCover(false); };
 $("home").onclick = () => showCover(true);
@@ -2429,9 +2437,9 @@ const PLAN = {
 };
 PLAN.svs.days = PLAN.gvg.days; // Tage 1 bis 5 sind bei SVS dieselben wie bei GVG
 // Ein Tag als Ankündigungstext; ohne Zwischenablage wird er zum Markieren eingeblendet
-function copyDayButton(text) {
+function copyDayButton(text, label = "Tag kopieren") {
   const b = document.createElement("button");
-  b.type = "button"; b.className = "copyday"; b.textContent = T("Tag kopieren");
+  b.type = "button"; b.className = "copyday"; b.textContent = T(label);
   b.onclick = async () => {
     try { await navigator.clipboard.writeText(text); b.textContent = T("Text kopiert."); }
     catch {
@@ -2440,6 +2448,22 @@ function copyDayButton(text) {
     }
   };
   return b;
+}
+// Schattenfront ist ein einzelnes Match, daher Infoboxen statt Tagesplan
+function renderShadowInfo() {
+  const boxes = [
+    ["Das Match", ["4 Gilden kämpfen gegeneinander um 2 zentrale und 8 kleinere Gewölbe.", "Die meisten Punkte gewinnen.", "Die anderen belegen Platz 2, 3 und 4."].map(x => T(x))],
+    ["Teams und Zeiten", ["A", "B"].map(t => "Team " + TL(t) + ", " + T("bei dir {time}", {time:clockAt(startHour(t))}))]
+  ];
+  $("planTitle").textContent = T("Infos Schattenfront");
+  $("planNow").textContent = T("Weitere Infos folgen.");
+  $("planGrid").replaceChildren(...boxes.map(([name, lines]) => {
+    const box = document.createElement("div");
+    box.className = "planday";
+    box.append(cell("h4", T(name)), ...lines.map(x => cell("p", x)),
+      copyDayButton(["Schattenfront – " + T(name), ...lines.map(x => "• " + x)].join("\n"), "Infos kopieren"));
+    return box;
+  }));
 }
 function renderStart() {
   const now = eventOfWeek(), day = eventDay();
@@ -2450,6 +2474,8 @@ function renderStart() {
     if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
   }
   for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:clockAt(startHour(t))});
+  $("planAlt").hidden = planGame === "shadow";
+  if (planGame === "shadow") return renderShadowInfo();
   const g = planGame, e = PLAN[g], live = g === now;
   $("planTitle").textContent = T("Wochenplan " + e.title);
   $("planNow").textContent = !live ? T("Nächste Woche") : day === 7 ? T("Diese Woche") : T("Diese Woche, heute Tag {d}", {d:day});
