@@ -244,21 +244,21 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 #plan h2,#plan p{margin:0}
 #planBack{align-self:flex-start;font-size:13px;padding:6px 12px}
 #planNow{font-weight:700;color:var(--accent)}
-.plangrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.plancol{display:flex;flex-direction:column;gap:8px;min-width:0}
-.plancol h3,.planday h4{margin:0}
+.plangrid{display:flex;flex-direction:column;gap:8px}
+#plan{width:100%;max-width:720px;align-self:center}
 .planday{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
-.planday h4{font-size:14px}
+.planday h4{margin:0;font-size:14px}
 .planday.today{border:2px solid var(--accent)}
 .planday.today h4{color:var(--accent)}
-#goPlan{margin-top:4px;font-weight:700}
+.planlinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1060px}
+.planlinks button{font-weight:700;min-width:0}
+@media (max-width:860px){.planlinks{grid-template-columns:minmax(0,1fr);gap:8px;max-width:520px}}
 .wk{display:block;min-height:1.6em;font-size:12px;font-weight:700;color:var(--muted)}
 .wk.live{color:var(--accent)}
 .covergrid button>.wk{margin-bottom:-10px}
 .seg small{display:block;font-size:11px;font-weight:400}
 .covergrid button>.stand{margin-top:auto;font-size:12px;color:var(--muted)}
 .covergrid button>.cta{margin-top:0!important}
-@media (max-width:760px){.plangrid{grid-template-columns:minmax(0,1fr)}}
 #home{align-self:flex-start;font-size:13px;padding:6px 12px}
 .modes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;max-width:520px}
 .modes button{min-width:0;padding-left:4px;padding-right:4px}
@@ -314,12 +314,15 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
         <span class="cta">Öffnen →</span>
       </button>
     </div>
-    <button type="button" id="goPlan">Wochenplan GVG und SVS</button>
+    <div class="planlinks">
+      <button type="button" id="goPlanGvg">Wochenplan GVG</button>
+      <button type="button" id="goPlanSvs">Wochenplan SVS</button>
+    </div>
   </section>
 
   <section id="plan" aria-labelledby="planTitle">
     <button type="button" id="planBack">← Startseite</button>
-    <h2 id="planTitle">Wochenplan GVG und SVS</h2>
+    <h2 id="planTitle"></h2>
     <p class="muted">GVG und SVS wechseln sich jede Woche ab.</p>
     <p id="planNow" role="status"></p>
     <div class="plangrid" id="planGrid"></div>
@@ -725,6 +728,9 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Wochenplan GVG":["Weekly plan GVG","Plan săptămânal GVG"],
+  "Wochenplan SVS":["Weekly plan SVS","Plan săptămânal SVS"],
+  "Diese Woche, heute Tag {d}":["This week, today is day {d}","Săptămâna aceasta, azi ziua {d}"],
   "Wochenplan GVG und SVS":["Weekly plan GVG and SVS","Plan săptămânal GVG și SVS"],
   "GVG und SVS wechseln sich jede Woche ab.":["GVG and SVS alternate every week.","GVG și SVS alternează săptămânal."],
   "Noch keine Woche gespeichert":["No week saved yet","Nicio săptămână salvată"],
@@ -2291,8 +2297,10 @@ $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
 function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) renderStart(); window.scrollTo(0, 0); }
+let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
-$("goPlan").onclick = () => showPlan(true);
+$("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
+$("goPlanSvs").onclick = () => { planGame = "svs"; showPlan(true); };
 $("planBack").onclick = () => showPlan(false);
 for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { setMode(g); showTab("table"); showCover(false); };
 $("home").onclick = () => showCover(true);
@@ -2337,19 +2345,15 @@ function renderStart() {
     if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
   }
   for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:clockAt(startHour(t))});
-  $("planNow").textContent = day === 7 ? T("Diese Woche: {e}", {e:PLAN[now].title}) : T("Diese Woche: {e}, heute Tag {d}", {e:PLAN[now].title, d:day});
-  $("planGrid").replaceChildren(...[now, now === "gvg" ? "svs" : "gvg"].map(g => {
-    const col = document.createElement("div"), e = PLAN[g];
-    col.className = "plancol";
-    col.append(cell("h3", e.title + " · " + (g === now ? T("Diese Woche") : T("Nächste Woche"))));
-    for (let d = 1; d <= 6; d++) {
-      const box = document.createElement("div"), tasks = d === 6 ? e.final : e.days[d - 1];
-      box.className = "planday" + (g === now && d === day ? " today" : "");
-      box.append(cell("h4", (d === 6 ? T("Tag 6: PvP") : T("Tag {d}: Vorbereitung", {d})) + (g === now && d === day ? " · " + T("Heute") : "")),
-        ...(tasks.length ? tasks.map(x => cell("p", T(x))) : [cell("p", T("Aufgaben folgen."), "muted")]));
-      col.append(box);
-    }
-    return col;
+  const g = planGame, e = PLAN[g], live = g === now;
+  $("planTitle").textContent = T("Wochenplan " + e.title);
+  $("planNow").textContent = !live ? T("Nächste Woche") : day === 7 ? T("Diese Woche") : T("Diese Woche, heute Tag {d}", {d:day});
+  $("planGrid").replaceChildren(...[1, 2, 3, 4, 5, 6].map(d => {
+    const box = document.createElement("div"), tasks = d === 6 ? e.final : e.days[d - 1], today = live && d === day;
+    box.className = "planday" + (today ? " today" : "");
+    box.append(cell("h4", (d === 6 ? T("Tag 6: PvP") : T("Tag {d}: Vorbereitung", {d})) + (today ? " · " + T("Heute") : "")),
+      ...(tasks.length ? tasks.map(x => cell("p", T(x))) : [cell("p", T("Aufgaben folgen."), "muted")]));
+    return box;
   }));
 }
 function translate() {
