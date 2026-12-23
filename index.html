@@ -223,6 +223,10 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
 .covergrid b{font-family:'Chakra Petch',system-ui,sans-serif;font-size:clamp(20px,2.1vw,28px);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
 .covergrid span{font-size:14px;font-weight:400}
 @media (max-width:760px){.covergrid{grid-template-columns:minmax(0,1fr);gap:10px}.covergrid button{min-height:96px}}
+/* Moduswechsel nur über die Startseite: hier steht nur der gewählte Modus als Überschrift */
+.modes button{pointer-events:none}
+.modes button[aria-pressed="false"]{display:none}
+.modes{grid-template-columns:minmax(0,1fr)!important}
 #home{align-self:flex-start;font-size:13px;padding:6px 12px}
 .modes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;max-width:520px}
 .modes button{min-width:0;padding-left:4px;padding-right:4px}
@@ -258,9 +262,9 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
   <section class="box">
     <button type="button" id="home">← Startseite</button>
     <div class="modes" role="group" aria-label="Spielmodus">
-      <button id="modeGvg" aria-pressed="true">GVG</button>
-      <button id="modeSvs" aria-pressed="false">SVS</button>
-      <button id="modeShadow" aria-pressed="false">Schattenfront</button>
+      <button id="modeGvg" tabindex="-1" aria-pressed="true">GVG</button>
+      <button id="modeSvs" tabindex="-1" aria-pressed="false">SVS</button>
+      <button id="modeShadow" tabindex="-1" aria-pressed="false">Schattenfront</button>
     </div>
     <p class="muted">Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.</p>
     <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
