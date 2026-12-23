@@ -4866,7 +4866,7 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) renderStart(); window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan"); if (on) renderStart(); window.scrollTo(0, 0); }
 let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
