@@ -265,6 +265,28 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 .modes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;max-width:520px}
 .modes button{min-width:0;padding-left:4px;padding-right:4px}
 .modes button[aria-pressed="true"],.modes button[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
+
+/* Tagesplan: aufklappbar */
+.planday summary{display:flex;justify-content:space-between;align-items:center;gap:8px;list-style:none;color:var(--fg);min-height:28px}
+.planday summary::-webkit-details-marker{display:none}
+.planday summary h4::before{content:"▸";display:inline-block;width:1.2em;color:var(--accent)}
+.planday[open] summary h4::before{content:"▾"}
+.planday .badge{font-size:12px}
+.planday ul{margin:8px 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.planday li::marker{color:var(--accent)}
+/* Heute-Knopf und Modustitel */
+#todayBtn{width:100%;max-width:1060px;font-weight:700;border-color:var(--accent);color:var(--accent);padding:12px 16px}
+.modes button[aria-pressed="true"],.modes button[aria-pressed="true"]:hover{background:none;border:0;clip-path:none;color:var(--accent);text-align:left;padding:0;font-size:22px;letter-spacing:.08em;text-transform:uppercase}
+/* Unterseiten: kleinerer Kopf */
+main:not(.oncover) header{--pic:110px}
+@media (max-width:760px){
+main:not(.oncover) header{--pic:64px}
+#cover>.covergrid,#cover>.planlinks{display:contents}
+#cover>.covergrid>button,#cover>.planlinks>button,#todayBtn{width:100%;max-width:520px}
+#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
+#cover>.planlinks>button{margin:-8px 0 8px}
+}
+@media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -287,6 +309,7 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
   <section id="cover" aria-labelledby="coverTitle">
     <p class="tagline">Die Kommandozentrale der Frontier Fellowship</p>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
+    <button type="button" id="todayBtn" hidden></button>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <span class="wk" id="wk-gvg"></span>
@@ -731,6 +754,7 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Heute: {g}, Tag {d}. Aufgaben ansehen →":["Today: {g}, day {d}. View tasks →","Azi: {g}, ziua {d}. Vezi sarcinile →"],
   "Punkte und Events":["Points and events","Puncte și evenimente"],
   "Eingenommenes zentrales Gewölbe: 2 Punkte pro Sekunde.":["Captured central vault: 2 points per second.","Seif central ocupat: 2 puncte pe secundă."],
   "Eingenommenes kleines Gewölbe: 1 Punkt pro Sekunde.":["Captured small vault: 1 point per second.","Seif mic ocupat: 1 punct pe secundă."],
@@ -2348,6 +2372,7 @@ function showPlan(on) { const main = document.querySelector("main"); main.classL
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
 $("goPlanSvs").onclick = () => { planGame = "svs"; showPlan(true); };
 $("goPlanShadow").onclick = () => { planGame = "shadow"; showPlan(true); };
+$("todayBtn").onclick = () => { planGame = eventOfWeek(); showPlan(true); };
 $("planBack").onclick = () => showPlan(false);
 for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { setMode(g); showTab("table"); showCover(false); };
 $("home").onclick = () => showCover(true);
@@ -2479,6 +2504,8 @@ function renderStart() {
       : T(n === 1 ? "1 Woche gespeichert, „{name}“" : "{n} Wochen gespeichert, zuletzt „{name}“", {n, name:list[n - 1].name});
     if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
   }
+  $("todayBtn").hidden = day > 6;
+  $("todayBtn").textContent = T("Heute: {g}, Tag {d}. Aufgaben ansehen →", {g:PLAN[now].title, d:day});
   for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:clockAt(startHour(t))});
   $("planAlt").hidden = planGame === "shadow";
   if (planGame === "shadow") return renderShadowInfo();
@@ -2486,11 +2513,14 @@ function renderStart() {
   $("planTitle").textContent = T("Wochenplan " + e.title);
   $("planNow").textContent = !live ? T("Nächste Woche") : day === 7 ? T("Diese Woche") : T("Diese Woche, heute Tag {d}", {d:day});
   $("planGrid").replaceChildren(...[1, 2, 3, 4, 5, 6].map(d => {
-    const box = document.createElement("div"), tasks = d === 6 ? e.final : e.days[d - 1], today = live && d === day;
+    const box = document.createElement("details"), tasks = d === 6 ? e.final : e.days[d - 1], today = live && d === day;
     box.className = "planday" + (today ? " today" : "");
+    box.open = today || ((!live || day > 6) && d === 1);
     const head = d === 6 ? T("Tag 6: PvP") : T("Tag {d}: Vorbereitung", {d});
-    box.append(cell("h4", head + (today ? " · " + T("Heute") : "")),
-      ...(tasks.length ? tasks.map(x => cell("p", T(x))) : [cell("p", T("Aufgaben folgen."), "muted")]));
+    const sum = document.createElement("summary"), list = document.createElement("ul");
+    sum.append(cell("h4", head + (today ? " · " + T("Heute") : "")), cell("span", tasks.length ? String(tasks.length) : "", "badge count"));
+    list.append(...(tasks.length ? tasks.map(x => cell("li", T(x))) : [cell("li", T("Aufgaben folgen."), "muted")]));
+    box.append(sum, list);
     if (tasks.length) box.append(copyDayButton([e.title + " – " + head, ...tasks.map(x => "• " + T(x))].join("\n")));
     return box;
   }));
