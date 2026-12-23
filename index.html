@@ -239,6 +239,26 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
 .modes button{pointer-events:none}
 .modes button[aria-pressed="false"]{display:none}
 .modes{grid-template-columns:minmax(0,1fr)!important}
+main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!important}
+#plan{display:flex;flex-direction:column;gap:12px}
+#plan h2,#plan p{margin:0}
+#planBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+#planNow{font-weight:700;color:var(--accent)}
+.plangrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.plancol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.plancol h3,.planday h4{margin:0}
+.planday{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:10px 12px}
+.planday h4{font-size:14px}
+.planday.today{border:2px solid var(--accent)}
+.planday.today h4{color:var(--accent)}
+#goPlan{margin-top:4px;font-weight:700}
+.wk{display:block;min-height:1.6em;font-size:12px;font-weight:700;color:var(--muted)}
+.wk.live{color:var(--accent)}
+.covergrid button>.wk{margin-bottom:-10px}
+.seg small{display:block;font-size:11px;font-weight:400}
+.covergrid button>.stand{margin-top:auto;font-size:12px;color:var(--muted)}
+.covergrid button>.cta{margin-top:0!important}
+@media (max-width:760px){.plangrid{grid-template-columns:minmax(0,1fr)}}
 #home{align-self:flex-start;font-size:13px;padding:6px 12px}
 .modes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;max-width:520px}
 .modes button{min-width:0;padding-left:4px;padding-right:4px}
@@ -267,27 +287,42 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <div class="covergrid">
       <button type="button" id="goGvg">
+        <span class="wk" id="wk-gvg"></span>
         <span class="ctag">Gildenduell zwischen 2 Gilden</span>
         <b>GVG</b>
         <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
         <span class="facts"><span>Die Vorbereitung wird in Kämpfen über Ressourcen entschieden.</span><span>4 Duelle: 2 Prisma, 2 Garnison.</span><span>Je eins davon auf unserem und auf dem Gegnerserver.</span></span>
+        <span class="stand" id="stand-gvg"></span>
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goSvs">
+        <span class="wk" id="wk-svs"></span>
         <span class="ctag">Server gegen Server</span>
         <b>SVS</b>
         <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
         <span class="facts"><span>Wer die ersten 5 Tage verliert, verteidigt.</span><span>Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.</span><span>Gelingt das nicht, gewinnen die Verteidiger.</span></span>
+        <span class="stand" id="stand-svs"></span>
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadow">
+        <span class="wk"></span>
         <span class="ctag">4 Gilden, ein Match</span>
         <b>Schattenfront</b>
-        <span class="strip"><span class="seg ">Team A 18 UTC</span><span class="seg ">Team B 23 UTC</span></span>
+        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small id="localA"></small></span><span class="seg "><span>Team B 23 UTC</span><small id="localB"></small></span></span>
         <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
+        <span class="stand" id="stand-shadow"></span>
         <span class="cta">Öffnen →</span>
       </button>
     </div>
+    <button type="button" id="goPlan">Wochenplan GVG und SVS</button>
+  </section>
+
+  <section id="plan" aria-labelledby="planTitle">
+    <button type="button" id="planBack">← Startseite</button>
+    <h2 id="planTitle">Wochenplan GVG und SVS</h2>
+    <p class="muted">GVG und SVS wechseln sich jede Woche ab.</p>
+    <p id="planNow" role="status"></p>
+    <div class="plangrid" id="planGrid"></div>
   </section>
 
   <section class="box">
@@ -690,6 +725,19 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Wochenplan GVG und SVS":["Weekly plan GVG and SVS","Plan săptămânal GVG și SVS"],
+  "GVG und SVS wechseln sich jede Woche ab.":["GVG and SVS alternate every week.","GVG și SVS alternează săptămânal."],
+  "Noch keine Woche gespeichert":["No week saved yet","Nicio săptămână salvată"],
+  "1 Woche gespeichert, „{name}“":["1 week saved, “{name}”","1 săptămână salvată, „{name}”"],
+  "{n} Wochen gespeichert, zuletzt „{name}“":["{n} weeks saved, latest “{name}”","{n} săptămâni salvate, ultima „{name}”"],
+  "Diese Woche":["This week","Săptămâna aceasta"],
+  "Nächste Woche":["Next week","Săptămâna viitoare"],
+  "bei dir {time}":["your time {time}","la tine {time}"],
+  "Diese Woche: {e}":["This week: {e}","Săptămâna aceasta: {e}"],
+  "Diese Woche: {e}, heute Tag {d}":["This week: {e}, today is day {d}","Săptămâna aceasta: {e}, azi ziua {d}"],
+  "Tag {d}: Vorbereitung":["Day {d}: preparation","Ziua {d}: pregătire"],
+  "Heute":["Today","Azi"],
+  "Aufgaben folgen.":["Tasks to follow.","Sarcinile urmează."],
   "Die Kommandozentrale der Frontier Fellowship":["The command centre of the Frontier Fellowship","Centrul de comandă al Frontier Fellowship"],
   "Gildenduell zwischen 2 Gilden":["Guild duel between 2 guilds","Duel între 2 bresle"],
   "5 Tage Vorbereitung":["5 days of preparation","5 zile de pregătire"],
@@ -1915,7 +1963,7 @@ function makeLineup() {
     }).filter(Boolean);
     const subs = subNames(team);
     if (subs.length) vaults.push(T_RESERVE() + " (" + subs.length + "): " + subs.join(", "));
-    if (vaults.length) blocks.push(["Team " + TL(team), ...vaults].join("\n"));
+    if (vaults.length) blocks.push(["Team " + TL(team) + " (" + zoneTimes(team) + ")", ...vaults].join("\n"));
   }
   if (!blocks.length) { $("lineMsg").textContent = T("Trage zuerst Spieler oder Kommandanten ein."); return; }
   $("lineText").value = [t.title, ...blocks, ...(TEAMS.some(x => commanders(x).length && $("lineTeams").value.includes(x)) ? ["★ = " + t.cmd] : []), t.tail].join("\n\n");
@@ -2242,7 +2290,10 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) renderStart(); window.scrollTo(0, 0); }
+function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
+$("goPlan").onclick = () => showPlan(true);
+$("planBack").onclick = () => showPlan(false);
 for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { setMode(g); showTab("table"); showCover(false); };
 $("home").onclick = () => showCover(true);
 
@@ -2262,8 +2313,48 @@ function showFiles() {
 }
 $("files").addEventListener("change", showFiles);
 $("reset").addEventListener("click", () => setTimeout(showFiles));
+/* GVG und SVS wechseln wöchentlich; die Woche ab Montag, 21.12.2026 (UTC) war GVG */
+const WEEK_ANCHOR = Date.UTC(2026, 11, 21);
+const eventOfWeek = () => Math.floor((Date.now() - WEEK_ANCHOR) / 6048e5) % 2 ? "svs" : "gvg";
+const eventDay = () => (new Date().getUTCDay() + 6) % 7 + 1;   /* 1 = Montag, 7 = Sonntag */
+function clockAt(hour, zone) {
+  const now = new Date(), at = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hour));
+  return at.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit", ...(zone ? {timeZone:zone} : {})});
+}
+const startHour = t => t === "A" ? 18 : 23;
+const zoneTimes = t => "DE " + clockAt(startHour(t), "Europe/Berlin") + ", RO " + clockAt(startHour(t), "Europe/Bucharest");
+/* Aufgaben je Tag; wird gefüllt, sobald die Screenshots da sind */
+const PLAN = {
+  gvg:{title:"GVG", days:[[], [], [], [], []], final:["4 Duelle: 2 Prisma, 2 Garnison.", "Je eins davon auf unserem und auf dem Gegnerserver."]},
+  svs:{title:"SVS", days:[[], [], [], [], []], final:["Wer die ersten 5 Tage verliert, verteidigt.", "Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.", "Gelingt das nicht, gewinnen die Verteidiger."]}
+};
+function renderStart() {
+  const now = eventOfWeek(), day = eventDay();
+  for (const g of ["gvg", "svs", "shadow"]) {
+    const list = readStore("-wochen" + mode(g), []), n = Array.isArray(list) ? list.length : 0;
+    $("stand-" + g).textContent = !n ? T("Noch keine Woche gespeichert")
+      : T(n === 1 ? "1 Woche gespeichert, „{name}“" : "{n} Wochen gespeichert, zuletzt „{name}“", {n, name:list[n - 1].name});
+    if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
+  }
+  for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:clockAt(startHour(t))});
+  $("planNow").textContent = day === 7 ? T("Diese Woche: {e}", {e:PLAN[now].title}) : T("Diese Woche: {e}, heute Tag {d}", {e:PLAN[now].title, d:day});
+  $("planGrid").replaceChildren(...[now, now === "gvg" ? "svs" : "gvg"].map(g => {
+    const col = document.createElement("div"), e = PLAN[g];
+    col.className = "plancol";
+    col.append(cell("h3", e.title + " · " + (g === now ? T("Diese Woche") : T("Nächste Woche"))));
+    for (let d = 1; d <= 6; d++) {
+      const box = document.createElement("div"), tasks = d === 6 ? e.final : e.days[d - 1];
+      box.className = "planday" + (g === now && d === day ? " today" : "");
+      box.append(cell("h4", (d === 6 ? T("Tag 6: PvP") : T("Tag {d}: Vorbereitung", {d})) + (g === now && d === day ? " · " + T("Heute") : "")),
+        ...(tasks.length ? tasks.map(x => cell("p", T(x))) : [cell("p", T("Aufgaben folgen."), "muted")]));
+      col.append(box);
+    }
+    return col;
+  }));
+}
 function translate() {
   showFiles();
+  renderStart();
   document.documentElement.lang = lang; $("lang").value = lang;
   for (const [n, k] of nodes) n.nodeValue = (n.nodeValue.startsWith(" ") ? " " : "") + T(k);
   for (const [el, a, k] of attrs) el.setAttribute(a, T(k));
