@@ -2426,6 +2426,7 @@ const PLAN = {
     "Verlorene eigene Kampfschiffe (T1 bis T7) zählen auch."]},
   svs:{title:"SVS", days:[[], [], [], [], []], final:["Wer die ersten 5 Tage verliert, verteidigt.", "Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.", "Gelingt das nicht, gewinnen die Verteidiger."]}
 };
+PLAN.svs.days = PLAN.gvg.days; // Tage 1 bis 5 sind bei SVS dieselben wie bei GVG
 // Ein Tag als Ankündigungstext; ohne Zwischenablage wird er zum Markieren eingeblendet
 function copyDayButton(text) {
   const b = document.createElement("button");
