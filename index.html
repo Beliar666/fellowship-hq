@@ -728,6 +728,14 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Bau-Beschleuniger (Build Speedups) verbrauchen, zählt je 1 Minute.":["Use Build Speedups, counted per 1 minute.","Folosește Build Speedups, se numără fiecare minut."],
+  "Schiffbau-Beschleuniger (Shipbuilding Speedup) verbrauchen, zählt je 1 Minute.":["Use Shipbuilding Speedups, counted per 1 minute.","Folosește Shipbuilding Speedups, se numără fiecare minut."],
+  "Handelslieferung (Trade Shipping) 3-mal abschließen.":["Complete trade shipping 3 times.","Finalizează trade shipping de 3 ori."],
+  "Rally starten und 1 Deliverer Ark besiegen.":["Launch a rally and defeat 1 Deliverer Ark.","Pornește un rally și învinge 1 Deliverer Ark."],
+  "Ascendancy Minions besiegen, Level 1 bis 60 (je 10 Level eine eigene Aufgabe).":["Defeat Ascendancy Minions, level 1 to 60 (a separate task per 10 levels).","Învinge Ascendancy Minions, nivel 1–60 (o sarcină separată la fiecare 10 niveluri)."],
+  "Per Rally Tribute Vessels (Lv. 1 bis 60) besiegen und Belohnungen holen.":["Rally and defeat Tribute Vessels (Lv. 1 to 60) to earn rewards.","Învinge Tribute Vessels (Lv. 1–60) prin rally și ia recompensele."],
+  "Rally starten und das Sacred Tribute Vessel einmal besiegen.":["Launch a rally and defeat the Sacred Tribute Vessel once.","Pornește un rally și învinge Sacred Tribute Vessel o dată."],
+  "Freiwillig, kostet Geld: Credits über Packs erhalten.":["Optional, costs money: earn Credits through packs.","Opțional, costă bani: obține Credits prin pachete."],
   "Wochenplan GVG":["Weekly plan GVG","Plan săptămânal GVG"],
   "Wochenplan SVS":["Weekly plan SVS","Plan săptămânal SVS"],
   "Diese Woche, heute Tag {d}":["This week, today is day {d}","Săptămâna aceasta, azi ziua {d}"],
@@ -2333,7 +2341,15 @@ const startHour = t => t === "A" ? 18 : 23;
 const zoneTimes = t => "DE " + clockAt(startHour(t), "Europe/Berlin") + ", RO " + clockAt(startHour(t), "Europe/Bucharest");
 /* Aufgaben je Tag; wird gefüllt, sobald die Screenshots da sind */
 const PLAN = {
-  gvg:{title:"GVG", days:[[], [], [], [], []], final:["4 Duelle: 2 Prisma, 2 Garnison.", "Je eins davon auf unserem und auf dem Gegnerserver."]},
+  gvg:{title:"GVG", days:[[
+    "Bau-Beschleuniger (Build Speedups) verbrauchen, zählt je 1 Minute.",
+    "Schiffbau-Beschleuniger (Shipbuilding Speedup) verbrauchen, zählt je 1 Minute.",
+    "Handelslieferung (Trade Shipping) 3-mal abschließen.",
+    "Rally starten und 1 Deliverer Ark besiegen.",
+    "Ascendancy Minions besiegen, Level 1 bis 60 (je 10 Level eine eigene Aufgabe).",
+    "Per Rally Tribute Vessels (Lv. 1 bis 60) besiegen und Belohnungen holen.",
+    "Rally starten und das Sacred Tribute Vessel einmal besiegen.",
+    "Freiwillig, kostet Geld: Credits über Packs erhalten."], [], [], [], []], final:["4 Duelle: 2 Prisma, 2 Garnison.", "Je eins davon auf unserem und auf dem Gegnerserver."]},
   svs:{title:"SVS", days:[[], [], [], [], []], final:["Wer die ersten 5 Tage verliert, verteidigt.", "Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.", "Gelingt das nicht, gewinnen die Verteidiger."]}
 };
 function renderStart() {
