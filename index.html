@@ -288,6 +288,8 @@ main:not(.oncover) header{--pic:64px}
 }
 @media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
 
+#tomorrowRow{width:100%;max-width:1060px;justify-content:center}
+@media (max-width:760px){#tomorrowRow{max-width:520px}}
 /* Schiffe als Deko links und rechts */
 .fleet{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .ship{position:absolute;width:clamp(150px,calc((100vw - 1060px)/2),360px);animation:drift 11s ease-in-out infinite alternate}
@@ -324,6 +326,7 @@ main:not(.oncover) header{--pic:64px}
     <p class="tagline">Die Kommandozentrale der Frontier Fellowship</p>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <button type="button" id="todayBtn" hidden></button>
+    <div class="row" id="tomorrowRow" hidden></div>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <span class="wk" id="wk-gvg"></span>
@@ -768,6 +771,9 @@ main:not(.oncover) header{--pic:64px}
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Morgen":["Tomorrow","Mâine"],
+  "Ankündigung für morgen ({g}, Tag {d}):":["Announcement for tomorrow ({g}, day {d}):","Anunț pentru mâine ({g}, ziua {d}):"],
+  "Ausführlich kopieren":["Copy full","Copiază complet"],
   "Bau-Beschleuniger":["Build speedups","Speedups construcție"],
   "Schiffbau-Beschleuniger":["Ship speedups","Speedups nave"],
   "3x Handelslieferung":["3x trade shipping","3x trade shipping"],
@@ -2455,6 +2461,20 @@ function sfLeft(t) {
   const min = Math.floor((sfNext(t) - Date.now()) / 60000), h = Math.floor(min / 60);
   return h >= 24 ? T("in {d} T. {h} Std.", {d:Math.floor(h / 24), h:h % 24}) : T("in {h} Std. {m} Min.", {h, m:min % 60});
 }
+// Ankündigung für morgen; sonntags ist das Tag 1 des nächsten Events, samstags gibt es keine
+function renderTomorrow(now, day) {
+  const g = day === 7 ? (now === "gvg" ? "svs" : "gvg") : now, d = day === 7 ? 1 : day + 1;
+  const e = PLAN[g], tasks = d === 7 ? [] : d === 6 ? e.final : e.days[d - 1], row = $("tomorrowRow");
+  row.hidden = !tasks.length;
+  if (!tasks.length) return;
+  const head = T("Morgen") + ", " + e.title + " " + (d === 6 ? T("Tag 6: PvP") : T("Tag ") + d);
+  row.replaceChildren(cell("span", T("Ankündigung für morgen ({g}, Tag {d}):", {g:e.title, d}), "muted"),
+    copyDayButton(head + ": " + tasks.map(x => SHORT[x]).filter(Boolean).map(x => T(x)).join(" • "), "Kurz kopieren"),
+    copyDayButton([head, ...tasks.map(x => "• " + T(x))].join("\n"), "Ausführlich kopieren"));
+}
+// Bleibt die Seite über den Tageswechsel (00:00 UTC) offen, wird neu gezeichnet
+let shownDay = eventDay();
+setInterval(() => { if (eventDay() !== shownDay) { shownDay = eventDay(); renderStart(); } }, 30000);
 function tickShadow() { document.querySelectorAll("[data-left]").forEach(x => { x.textContent = (x.dataset.name ? x.dataset.name + " " : "") + sfLeft(x.dataset.left); }); }
 setInterval(tickShadow, 30000);
 const zoneTimes = t => "DE " + clockAt(startHour(t), "Europe/Berlin") + ", RO " + clockAt(startHour(t), "Europe/Bucharest");
@@ -2600,6 +2620,7 @@ function renderStart() {
       : T(n === 1 ? "1 Woche gespeichert, „{name}“" : "{n} Wochen gespeichert, zuletzt „{name}“", {n, name:list[n - 1].name});
     if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
   }
+  renderTomorrow(now, day);
   $("todayBtn").hidden = day > 6;
   $("todayBtn").textContent = T("Heute: {g}, Tag {d}. Aufgaben ansehen →", {g:PLAN[now].title, d:day});
   tickShadow();
