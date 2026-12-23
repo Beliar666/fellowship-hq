@@ -299,6 +299,9 @@ main:not(.oncover) header{--pic:64px}
 #lockMsg{margin:0;min-height:1.4em}
 main:not(.frei) :is(#goGvg,#goSvs,#goShadow,#coverTitle){display:none!important}
 main:not(.frei) #cover>.planlinks>button{margin:0}
+/* Kopieren nur für Admins */
+main:not(.frei) :is(.copyday,#tomorrowRow){display:none!important}
+main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
 #shareBtn{grid-area:share;justify-self:start;align-self:center}
 #shareBox{box-sizing:border-box;width:min(320px,calc(100vw - 32px));max-height:90vh;overflow:auto;padding:20px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
 #shareBox[open]{display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -4899,7 +4902,7 @@ $("lockForm").onsubmit = async e => {
   if (await lockHash($("lockInput").value.trim().toUpperCase()) !== LOCK_HASH) { $("lockMsg").textContent = T("Falsches Passwort."); $("lockInput").select(); return; }
   unlocked = true;
   try { localStorage.setItem(KEY + "-frei", LOCK_HASH); } catch {}
-  $("lockBox").close(); renderAdmin(); showCover(true);
+  $("lockBox").close(); renderAdmin();
 };
 $("home").onclick = () => showCover(true);
 
