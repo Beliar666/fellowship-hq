@@ -172,16 +172,16 @@ main.nodays .dayUI,main:not(.nodays) .single{display:none}
   </header>
 
   <section class="box">
-    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
-      <input type="file" id="files" accept="video/*,image/*" multiple>
-      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
-    </label>
-    <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
     <div class="modes" role="group" aria-label="Spielmodus">
       <button id="modeGvg" aria-pressed="true">GVG</button>
       <button id="modeSvs" aria-pressed="false">SVS</button>
       <button id="modeShadow" aria-pressed="false">Schattenfront</button>
     </div>
+    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
+      <input type="file" id="files" accept="video/*,image/*" multiple>
+      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
+    </label>
+    <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
     
     <label class="single">Dieses Video ist von
       <select id="team"><option value="A">Team A</option><option value="B">Team B</option><option value="">Ohne Team</option></select>
