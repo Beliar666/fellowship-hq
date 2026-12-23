@@ -5036,7 +5036,7 @@ function renderShadowInfo() {
   }));
 }
 // Der QR-Code zeigt auf die Adresse, unter der die Seite gerade läuft; sonst auf die GitHub-Seite
-const SHARE_URL = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, "") : "https://beliar666.github.io/ff-test-calculator/";
+const SHARE_URL = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname.replace(/index\.html$/, "") : "https://beliar666.github.io/fellowship-hq/";
 {
   const q = qrcode(0, "M");
   q.addData(SHARE_URL); q.make();
