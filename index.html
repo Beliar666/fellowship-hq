@@ -333,7 +333,7 @@ main:not(.oncover) header{--pic:64px}
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
-        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small id="localA"></small><small data-left="A"></small></span><span class="seg "><span>Team B 23 UTC</span><small id="localB"></small><small data-left="B"></small></span></span>
+        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small data-left="A"></small></span><span class="seg "><span>Team B 23 UTC</span><small data-left="B"></small></span></span>
         <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
         <span class="stand" id="stand-shadow"></span>
         <span class="cta">Öffnen →</span>
@@ -2437,7 +2437,6 @@ function sfNext(t, now = new Date()) {
   if (d <= now) d.setUTCDate(d.getUTCDate() + 7);
   return d;
 }
-const sfLocal = t => sfNext(t).toLocaleDateString($("lang").value, {weekday:"short"}) + " " + clockAt(startHour(t));
 function sfLeft(t) {
   const min = Math.floor((sfNext(t) - Date.now()) / 60000), h = Math.floor(min / 60);
   return h >= 24 ? T("in {d} T. {h} Std.", {d:Math.floor(h / 24), h:h % 24}) : T("in {h} Std. {m} Min.", {h, m:min % 60});
@@ -2566,7 +2565,7 @@ function renderShadowInfo() {
   const boxes = [
     ["Das Match", ["4 Gilden kämpfen gegeneinander um 2 zentrale und 8 kleinere Gewölbe.", "Die meisten Punkte gewinnen.", "Die anderen belegen Platz 2, 3 und 4."].map(x => T(x))],
     ["Punkte und Events", ["Eingenommenes zentrales Gewölbe: 2 Punkte pro Sekunde.", "Eingenommenes kleines Gewölbe: 1 Punkt pro Sekunde.", "Nach 10 Minuten starten Events: Drifting Vault.", "Wer einen Drifting Vault bis zum Ende hält, bekommt einen extremen Punkteboost."].map(x => T(x))],
-    ["Teams und Zeiten", [T("Immer freitags (UTC)."), ...["A", "B"].map(t => "Team " + TL(t) + ", " + T("bei dir {time}", {time:sfLocal(t)}))]]
+    ["Teams und Zeiten", [T("Immer freitags (UTC)."), "Team " + TL("A"), "Team " + TL("B")]]
   ];
   $("planTitle").textContent = T("Infos Schattenfront");
   $("planNow").textContent = "";
@@ -2589,7 +2588,6 @@ function renderStart() {
   }
   $("todayBtn").hidden = day > 6;
   $("todayBtn").textContent = T("Heute: {g}, Tag {d}. Aufgaben ansehen →", {g:PLAN[now].title, d:day});
-  for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:sfLocal(t)});
   tickShadow();
   $("planAlt").hidden = planGame === "shadow";
   if (planGame === "shadow") return renderShadowInfo();
