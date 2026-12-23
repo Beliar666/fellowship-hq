@@ -284,7 +284,7 @@ main:not(.oncover) header{--pic:110px}
 main:not(.oncover) header{--pic:64px}
 #cover>.covergrid,#cover>.planlinks{display:contents}
 #cover>.covergrid>button,#cover>.planlinks>button,#todayBtn{width:100%;max-width:520px}
-#todayBtn{order:7}#shareBox{order:8}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
+#shareBox{order:7}#todayBtn{order:8}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
 #cover>.planlinks>button{margin:-8px 0 8px}
 }
 @media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
@@ -365,7 +365,6 @@ main:not(.oncover) header{--pic:64px}
       <button type="button" id="goPlanSvs">Wochenplan SVS</button>
       <button type="button" id="goPlanShadow">Infos Schattenfront</button>
     </div>
-    <button type="button" id="todayBtn" hidden></button>
     <section id="shareBox" aria-labelledby="shareTitle">
       <h2 id="shareTitle">App teilen</h2>
       <div id="qr" role="img"></div>
@@ -373,6 +372,7 @@ main:not(.oncover) header{--pic:64px}
       <p id="shareUrl"></p>
       <button type="button" id="copyUrl">Link kopieren</button>
     </section>
+    <button type="button" id="todayBtn" hidden></button>
   </section>
 
   <section id="plan" aria-labelledby="planTitle">
