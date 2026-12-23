@@ -216,13 +216,25 @@ input[type=number]{background:var(--bg);border:1px solid var(--line);border-radi
 }
 main.nodays .dayUI,main:not(.nodays) .single{display:none}
 main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!important}
-#cover{display:flex;flex-direction:column;gap:16px;align-items:center;padding:12px 0}
-#cover h2{margin:0;font-size:18px;letter-spacing:.08em}
-.covergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:960px}
-.covergrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:200px;min-width:0;padding:20px 12px;border:2px solid var(--accent)}
-.covergrid b{font-family:'Chakra Petch',system-ui,sans-serif;font-size:clamp(20px,2.1vw,28px);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
-.covergrid span{font-size:14px;font-weight:400;line-height:1.45;white-space:normal;text-wrap:balance}
-@media (max-width:760px){.covergrid{grid-template-columns:minmax(0,1fr);gap:10px}.covergrid button{min-height:96px}}
+#cover{display:flex;flex-direction:column;gap:14px;align-items:center;padding:4px 0 24px}
+#cover h2{margin:6px 0 0;font-size:18px;letter-spacing:.08em;text-align:center}
+.tagline{margin:0;text-align:center;font-size:15px;color:var(--muted)}
+.covergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:100%;max-width:1060px}
+.covergrid button{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;min-width:0;padding:20px 18px;border:2px solid var(--accent);text-align:left;font-weight:400}
+.covergrid button:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.covergrid button>span,.covergrid button b{display:block;text-align:left}
+.ctag{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);min-height:2.8em}
+.covergrid b{margin-top:-14px;font-family:'Chakra Petch',system-ui,sans-serif;font-size:clamp(22px,2.4vw,32px);letter-spacing:.04em;text-transform:uppercase;overflow-wrap:anywhere}
+.covergrid button>.strip{display:flex;gap:4px}
+.seg{flex:1;display:grid;place-items:center;border:1px solid var(--line);padding:6px 4px;font-size:12px;line-height:1.3;text-align:center;font-weight:700}
+.seg.long{flex:1.8}
+.seg.hot{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.covergrid button>.facts{display:flex;flex-direction:column;gap:8px}
+.facts span{position:relative;padding-left:16px;font-size:14px;line-height:1.45}
+.facts span::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--accent);transform:rotate(45deg)}
+.covergrid button>.cta{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;text-align:right;font-weight:700;color:var(--accent);letter-spacing:.06em}
+@media (max-width:860px){.covergrid{grid-template-columns:minmax(0,1fr);max-width:520px}.ctag{min-height:0}}
+@media (prefers-reduced-motion:reduce){.covergrid button:hover{transform:none}}
 /* Moduswechsel nur über die Startseite: hier steht nur der gewählte Modus als Überschrift */
 .modes button{pointer-events:none}
 .modes button[aria-pressed="false"]{display:none}
@@ -251,11 +263,30 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
   </header>
 
   <section id="cover" aria-labelledby="coverTitle">
+    <p class="tagline">Die Kommandozentrale der Frontier Fellowship</p>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <div class="covergrid">
-      <button type="button" id="goGvg"><b>GVG</b><span>Gildenduell zwischen 2 Gilden. 5 Tage Vorbereitung in Kämpfen, die über Ressourcen entschieden werden. Am 6. Tag folgt das PvP mit 4 Duellen: je ein Prisma- und ein Garnisonsduell auf unserem Server und auf dem Gegnerserver.</span></button>
-      <button type="button" id="goSvs"><b>SVS</b><span>Server gegen Server. 5 Tage Vorbereitung auf das PvP am 6. Tag. Der Verlierer der ersten 5 Tage verteidigt und muss den angreifenden Server abwehren. Die Angreifer gewinnen, wenn sie den mittleren Stern einnehmen und 2 Stunden halten, sonst gewinnen die Verteidiger.</span></button>
-      <button type="button" id="goShadow"><b>Schattenfront</b><span>4 Gilden kämpfen um 2 zentrale und 8 kleinere Gewölbe. Die Gilde mit den meisten Punkten gewinnt, die anderen belegen Platz 2, 3 und 4.</span></button>
+      <button type="button" id="goGvg">
+        <span class="ctag">Gildenduell zwischen 2 Gilden</span>
+        <b>GVG</b>
+        <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
+        <span class="facts"><span>Die Vorbereitung wird in Kämpfen über Ressourcen entschieden.</span><span>4 Duelle: 2 Prisma, 2 Garnison.</span><span>Je eins davon auf unserem und auf dem Gegnerserver.</span></span>
+        <span class="cta">Öffnen →</span>
+      </button>
+      <button type="button" id="goSvs">
+        <span class="ctag">Server gegen Server</span>
+        <b>SVS</b>
+        <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
+        <span class="facts"><span>Wer die ersten 5 Tage verliert, verteidigt.</span><span>Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.</span><span>Gelingt das nicht, gewinnen die Verteidiger.</span></span>
+        <span class="cta">Öffnen →</span>
+      </button>
+      <button type="button" id="goShadow">
+        <span class="ctag">4 Gilden, ein Match</span>
+        <b>Schattenfront</b>
+        <span class="strip"><span class="seg ">Team A 18 UTC</span><span class="seg ">Team B 23 UTC</span></span>
+        <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
+        <span class="cta">Öffnen →</span>
+      </button>
     </div>
   </section>
 
@@ -659,10 +690,23 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
-  "Server gegen Server. 5 Tage Vorbereitung auf das PvP am 6. Tag. Der Verlierer der ersten 5 Tage verteidigt und muss den angreifenden Server abwehren. Die Angreifer gewinnen, wenn sie den mittleren Stern einnehmen und 2 Stunden halten, sonst gewinnen die Verteidiger.":["Server versus server. 5 days of preparation for the PvP on day 6. The loser of the first 5 days defends and has to fend off the attacking server. The attackers win if they capture the central star and hold it for 2 hours, otherwise the defenders win.","Server contra server. 5 zile de pregătire pentru PvP în ziua 6. Cel care pierde primele 5 zile apără și trebuie să respingă serverul atacator. Atacatorii câștigă dacă ocupă steaua din mijloc și o țin 2 ore, altfel câștigă apărătorii."],
-  "Gildenduell zwischen 2 Gilden. 5 Tage Vorbereitung in Kämpfen, die über Ressourcen entschieden werden. Am 6. Tag folgt das PvP mit 4 Duellen: je ein Prisma- und ein Garnisonsduell auf unserem Server und auf dem Gegnerserver.":["A duel between 2 guilds. 5 days of preparation in contests decided by resources. Day 6 is PvP with 4 duels: one prism and one garrison duel on our server and on the opponent's server.","Duel între 2 bresle. 5 zile de pregătire în lupte decise de resurse. În ziua 6 urmează PvP cu 4 dueluri: câte un duel de prismă și unul de garnizoană pe serverul nostru și pe serverul adversar."],
+  "Die Kommandozentrale der Frontier Fellowship":["The command centre of the Frontier Fellowship","Centrul de comandă al Frontier Fellowship"],
+  "Gildenduell zwischen 2 Gilden":["Guild duel between 2 guilds","Duel între 2 bresle"],
+  "5 Tage Vorbereitung":["5 days of preparation","5 zile de pregătire"],
+  "Tag 6: PvP":["Day 6: PvP","Ziua 6: PvP"],
+  "Die Vorbereitung wird in Kämpfen über Ressourcen entschieden.":["Preparation is decided in contests over resources.","Pregătirea se decide în lupte pentru resurse."],
+  "4 Duelle: 2 Prisma, 2 Garnison.":["4 duels: 2 prism, 2 garrison.","4 dueluri: 2 de prismă, 2 de garnizoană."],
+  "Je eins davon auf unserem und auf dem Gegnerserver.":["One of each on our server and on the opponent's.","Câte unul pe serverul nostru și pe cel advers."],
+  "Server gegen Server":["Server versus server","Server contra server"],
+  "Wer die ersten 5 Tage verliert, verteidigt.":["Whoever loses the first 5 days defends.","Cine pierde primele 5 zile apără."],
+  "Angreifer: den mittleren Stern einnehmen und 2 Stunden halten.":["Attackers: capture the central star and hold it for 2 hours.","Atacatorii: ocupă steaua din mijloc și o țin 2 ore."],
+  "Gelingt das nicht, gewinnen die Verteidiger.":["If they fail, the defenders win.","Dacă nu reușesc, câștigă apărătorii."],
+  "4 Gilden, ein Match":["4 guilds, one match","4 bresle, un meci"],
+  "2 zentrale und 8 kleinere Gewölbe.":["2 central and 8 smaller vaults.","2 seifuri centrale și 8 mai mici."],
+  "Die meisten Punkte gewinnen.":["The most points win.","Cele mai multe puncte câștigă."],
+  "Die anderen belegen Platz 2, 3 und 4.":["The others take 2nd, 3rd and 4th place.","Celelalte ocupă locurile 2, 3 și 4."],
+  "Öffnen →":["Open →","Deschide →"],
   "Wähle deinen Modus":["Choose your mode","Alege modul"],
-  "4 Gilden kämpfen um 2 zentrale und 8 kleinere Gewölbe. Die Gilde mit den meisten Punkten gewinnt, die anderen belegen Platz 2, 3 und 4.":["4 guilds fight for 2 central and 8 smaller vaults. The guild with the most points wins, the others take 2nd, 3rd and 4th place.","4 bresle luptă pentru 2 seifuri centrale și 8 mai mici. Breasla cu cele mai multe puncte câștigă, celelalte ocupă locurile 2, 3 și 4."],
   "← Startseite":["← Start page","← Pagina de start"],
   "Zuerst werden diese Standardnamen aussortiert. Sind dann noch mehr Namen als Teamplätze da, folgen die mit der geringsten Kampfkraft.":["These default names are sorted out first. If there are still more names than team places, those with the lowest combat power follow.","Mai întâi sunt scoase aceste nume standard. Dacă rămân mai multe nume decât locuri, urmează cei cu cea mai mică putere de luptă."],
   "Ohne Kampfkraft: {n}. Trage die Werte ein und verteile neu, damit die Reihenfolge stimmt.":["Without combat power: {n}. Enter the values and split again so the order is right.","Fără putere de luptă: {n}. Introdu valorile și împarte din nou pentru ordinea corectă."],
