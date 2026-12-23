@@ -331,9 +331,9 @@ main:not(.oncover) header{--pic:64px}
       </button>
       <button type="button" id="goShadow">
         <span class="wk"></span>
-        <span class="ctag">4 Gilden, ein Match</span>
+        <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
-        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small id="localA"></small></span><span class="seg "><span>Team B 23 UTC</span><small id="localB"></small></span></span>
+        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small id="localA"></small><small data-left="A"></small></span><span class="seg "><span>Team B 23 UTC</span><small id="localB"></small><small data-left="B"></small></span></span>
         <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
         <span class="stand" id="stand-shadow"></span>
         <span class="cta">Öffnen →</span>
@@ -754,12 +754,41 @@ main:not(.oncover) header{--pic:64px}
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fertig. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, mark the columns once, done. Everything is read on your device.", "Alege un video sau capturi, marchează o dată coloanele, gata. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Markiere die Bereiche neu oder nimm ein schärferes Video.": ["No entries found. Mark the areas again or use a sharper video.", "Nicio intrare. Marchează din nou zonele sau folosește un video mai clar."], 
+  "Bau-Beschleuniger":["Build speedups","Speedups construcție"],
+  "Schiffbau-Beschleuniger":["Ship speedups","Speedups nave"],
+  "3x Handelslieferung":["3x trade shipping","3x trade shipping"],
+  "Champion-Fragmente":["Champion fragments","Fragmente Champions"],
+  "Champion-Power":["Champion Power","Power Champions"],
+  "Training Manual, Memory, Weapon Prism":["Training Manual, Memory, Weapon Prism","Training Manual, Memory, Weapon Prism"],
+  "Waffen-Fragmente":["Weapon fragments","Fragmente arme"],
+  "Gilden-Assists und Spenden":["Guild assists and donations","Assists și donații breaslă"],
+  "Forschungs-Beschleuniger":["Tech speedups","Speedups tehnologie"],
+  "Component, Beacon, Echo-Items":["Component, Beacon, Echo items","Component, Beacon, iteme Echo"],
+  "Legendäre Ruine graben":["Dig a Legendary Ruin","Excavează ruină Legendary"],
+  "Ruine plündern":["Plunder a ruin","Jefuiește o ruină"],
+  "Kartensuche":["Map search","Map search"],
+  "Flagship-Power":["Flagship Power","Power flagship"],
+  "Blueprints":["Blueprints","Blueprints"],
+  "4 Duelle: 2 Prisma, 2 Garnison":["4 duels: 2 Prism, 2 Garrison","4 dueluri: 2 Prisma, 2 Garnizoană"],
+  "Glory holen":["Earn Glory","Câștigă Glory"],
+  "War Prism angreifen":["Attack the War Prism","Atacă War Prism"],
+  "Letzter Treffer":["Last hit","Ultima lovitură"],
+  "Ascendancy Shrine":["Ascendancy Shrine","Ascendancy Shrine"],
+  "Gegner T1-T7 zerstören":["Destroy enemy T1-T7","Distruge T1-T7 inamice"],
+  "War Fortress besetzen":["Hold War Fortresses","Ocupă War Fortress"],
+  "Kampf um den Main-Stern":["Fight for the Main Star","Lupta pentru Main Star"],
+  "Verlierer verteidigt":["Loser defends","Învinsul apără"],
+  "Main-Stern 2 Std. halten":["Hold the Main Star 2 h","Țineți Main Star 2 h"],
+  "Kurz kopieren":["Copy short","Copiază scurt"],
+  "Immer freitags (UTC).":["Every Friday (UTC).","În fiecare vineri (UTC)."],
+  "in {d} T. {h} Std.":["in {d} d {h} h","în {d} z {h} h"],
+  "in {h} Std. {m} Min.":["in {h} h {m} min","în {h} h {m} min"],
   "Heute: {g}, Tag {d}. Aufgaben ansehen →":["Today: {g}, day {d}. View tasks →","Azi: {g}, ziua {d}. Vezi sarcinile →"],
   "Punkte und Events":["Points and events","Puncte și evenimente"],
   "Eingenommenes zentrales Gewölbe: 2 Punkte pro Sekunde.":["Captured central vault: 2 points per second.","Seif central ocupat: 2 puncte pe secundă."],
   "Eingenommenes kleines Gewölbe: 1 Punkt pro Sekunde.":["Captured small vault: 1 point per second.","Seif mic ocupat: 1 punct pe secundă."],
-  "Nach 10 Minuten starten Events: Drifting Walls.":["After 10 minutes, events start: Drifting Walls.","După 10 minute încep evenimente: Drifting Walls."],
-  "Wer sie bis zum Ende hält, bekommt einen extremen Punkteboost.":["Holding them until the end gives a huge points boost.","Cine le ține până la final primește un boost uriaș de puncte."],
+  "Nach 10 Minuten starten Events: Drifting Vault.":["After 10 minutes, events start: Drifting Vault.","După 10 minute încep evenimente: Drifting Vault."],
+  "Wer einen Drifting Vault bis zum Ende hält, bekommt einen extremen Punkteboost.":["Holding a Drifting Vault until the end gives a huge points boost.","Cine ține un Drifting Vault până la final primește un boost uriaș de puncte."],
   "Infos Schattenfront":["Shadow Front info","Informații Shadow Front"],
   "Das Match":["The match","Meciul"],
   "Teams und Zeiten":["Teams and times","Echipe și ore"],
@@ -825,7 +854,7 @@ const I18N = {"Video oder Screenshots wählen, einmal die Spalten markieren, fer
   "Wer die ersten 5 Tage verliert, verteidigt.":["Whoever loses the first 5 days defends.","Cine pierde primele 5 zile apără."],
   "Angreifer: den Main-Stern einnehmen und 2 Stunden halten.":["Attackers: capture the Main Star and hold it for 2 hours.","Atacatorii: ocupă Main Star și o țin 2 ore."],
   "Gelingt das nicht, gewinnen die Verteidiger.":["If they fail, the defenders win.","Dacă nu reușesc, câștigă apărătorii."],
-  "4 Gilden, ein Match":["4 guilds, one match","4 bresle, un meci"],
+  "4 Gilden, immer freitags":["4 guilds, every Friday","4 bresle, în fiecare vineri"],
   "2 zentrale und 8 kleinere Gewölbe.":["2 central and 8 smaller vaults.","2 seifuri centrale și 8 mai mici."],
   "Die meisten Punkte gewinnen.":["The most points win.","Cele mai multe puncte câștigă."],
   "Die anderen belegen Platz 2, 3 und 4.":["The others take 2nd, 3rd and 4th place.","Celelalte ocupă locurile 2, 3 și 4."],
@@ -2402,6 +2431,19 @@ function clockAt(hour, zone) {
   return at.toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit", ...(zone ? {timeZone:zone} : {})});
 }
 const startHour = t => t === "A" ? 18 : 23;
+// Schattenfront ist immer freitags; nächster Start in UTC
+function sfNext(t, now = new Date()) {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + (5 - now.getUTCDay() + 7) % 7, startHour(t)));
+  if (d <= now) d.setUTCDate(d.getUTCDate() + 7);
+  return d;
+}
+const sfLocal = t => sfNext(t).toLocaleDateString($("lang").value, {weekday:"short"}) + " " + clockAt(startHour(t));
+function sfLeft(t) {
+  const min = Math.floor((sfNext(t) - Date.now()) / 60000), h = Math.floor(min / 60);
+  return h >= 24 ? T("in {d} T. {h} Std.", {d:Math.floor(h / 24), h:h % 24}) : T("in {h} Std. {m} Min.", {h, m:min % 60});
+}
+function tickShadow() { document.querySelectorAll("[data-left]").forEach(x => { x.textContent = (x.dataset.name ? x.dataset.name + " " : "") + sfLeft(x.dataset.left); }); }
+setInterval(tickShadow, 30000);
 const zoneTimes = t => "DE " + clockAt(startHour(t), "Europe/Berlin") + ", RO " + clockAt(startHour(t), "Europe/Bucharest");
 /* Aufgaben je Tag; wird gefüllt, sobald die Screenshots da sind */
 const PLAN = {
@@ -2466,6 +2508,45 @@ const PLAN = {
   svs:{title:"SVS", days:[[], [], [], [], []], final:["Großer Kampf um den Main-Stern auf dem Server, der die ersten 5 Tage verloren hat.", "Wer die ersten 5 Tage verliert, verteidigt.", "Angreifer: den Main-Stern einnehmen und 2 Stunden halten.", "Gelingt das nicht, gewinnen die Verteidiger."]}
 };
 PLAN.svs.days = PLAN.gvg.days; // Tage 1 bis 5 sind bei SVS dieselben wie bei GVG
+// Kurzfassung je Aufgabe für die Ankündigung im Spiel; "" wird weggelassen
+const SHORT = {
+  "Bau-Beschleuniger (Build Speedups) verbrauchen, zählt je 1 Minute.":"Bau-Beschleuniger",
+  "Schiffbau-Beschleuniger (Shipbuilding Speedup) verbrauchen, zählt je 1 Minute.":"Schiffbau-Beschleuniger",
+  "Handelslieferung (Trade Shipping) 3-mal abschließen.":"3x Handelslieferung",
+  "Rally starten und 1 Deliverer Ark besiegen.":"Deliverer Ark",
+  "Ascendancy Minions besiegen, Level 1 bis 60 (je 10 Level eine eigene Aufgabe).":"Ascendancy Minions",
+  "Per Rally Tribute Vessels (Lv. 1 bis 60) besiegen und Belohnungen holen.":"Tribute Vessels",
+  "Rally starten und das Sacred Tribute Vessel einmal besiegen.":"Sacred Tribute Vessel",
+  "Freiwillig, kostet Geld: Credits über Packs erhalten.":"",
+  "Champion-Fragmente (legendär und episch) nutzen: Champions freischalten, Wall of Honor aktivieren oder befördern.":"Champion-Fragmente",
+  "Power durch Leveln, Freischalten oder Befördern von Champions erhöhen.":"Champion-Power",
+  "Legendary Training Manual, Venturous Memory und Weapon Prism ausgeben.":"Training Manual, Memory, Weapon Prism",
+  "Weapon Energy Cores verbrauchen.":"Weapon Energy Cores",
+  "Waffen-Fragmente (episch und legendär) verbrauchen.":"Waffen-Fragmente",
+  "Commissions abschließen, jede Qualität zählt: Common bis Legendary.":"Commissions",
+  "Commerce Guild Assists abschließen und an die Commerce Guild spenden.":"Gilden-Assists und Spenden",
+  "Forschungs-Beschleuniger (Technology Speedups) verbrauchen, zählt je 1 Minute.":"Forschungs-Beschleuniger",
+  "Computational Component, Deep Space Beacon, Echo Module und Echoes of Deep Space ausgeben.":"Component, Beacon, Echo-Items",
+  "Eine legendäre Ruine ausgraben.":"Legendäre Ruine graben",
+  "Eine Ruine erfolgreich plündern.":"Ruine plündern",
+  "Kartensuche (Map Search) durchführen.":"Kartensuche",
+  "Flagship-Power erhöhen: Flagship upgraden, freischalten oder aufsteigen lassen oder Flagship-Komponenten entwickeln.":"Flagship-Power",
+  "Flagship Blueprints verbrauchen.":"Blueprints",
+  "Prismatic Core ausgeben.":"Prismatic Core",
+  "4 Duelle: 2 Prisma, 2 Garnison.":"4 Duelle: 2 Prisma, 2 Garnison",
+  "Je eins davon auf unserem und auf dem Gegnerserver.":"",
+  "Glory von der gegnerischen Commerce Guild verdienen.":"Glory holen",
+  "War Prism Schaden zufügen, zählt je 100 Schaden.":"War Prism angreifen",
+  "Dem War Prism den letzten Treffer geben.":"Letzter Treffer",
+  "Am Ascendancy Shrine legendäre Flagship-Komponenten-Fragmente erbeuten.":"Ascendancy Shrine",
+  "Gegnerische Kampfschiffe zerstören, T1 bis T7 (je Stufe eine eigene Aufgabe).":"Gegner T1-T7 zerstören",
+  "In War Fortresses stationieren, zählt je 2 Minuten.":"War Fortress besetzen",
+  "Verlorene eigene Kampfschiffe (T1 bis T7) zählen auch.":"",
+  "Großer Kampf um den Main-Stern auf dem Server, der die ersten 5 Tage verloren hat.":"Kampf um den Main-Stern",
+  "Wer die ersten 5 Tage verliert, verteidigt.":"Verlierer verteidigt",
+  "Angreifer: den Main-Stern einnehmen und 2 Stunden halten.":"Main-Stern 2 Std. halten",
+  "Gelingt das nicht, gewinnen die Verteidiger.":""
+};
 // Ein Tag als Ankündigungstext; ohne Zwischenablage wird er zum Markieren eingeblendet
 function copyDayButton(text, label = "Tag kopieren") {
   const b = document.createElement("button");
@@ -2474,6 +2555,7 @@ function copyDayButton(text, label = "Tag kopieren") {
     try { await navigator.clipboard.writeText(text); b.textContent = T("Text kopiert."); }
     catch {
       const a = document.createElement("textarea");
+      a.style.flexBasis = "100%";
       a.value = text; a.readOnly = true; a.rows = 8; b.after(a); a.select(); b.disabled = true;
     }
   };
@@ -2483,15 +2565,16 @@ function copyDayButton(text, label = "Tag kopieren") {
 function renderShadowInfo() {
   const boxes = [
     ["Das Match", ["4 Gilden kämpfen gegeneinander um 2 zentrale und 8 kleinere Gewölbe.", "Die meisten Punkte gewinnen.", "Die anderen belegen Platz 2, 3 und 4."].map(x => T(x))],
-    ["Punkte und Events", ["Eingenommenes zentrales Gewölbe: 2 Punkte pro Sekunde.", "Eingenommenes kleines Gewölbe: 1 Punkt pro Sekunde.", "Nach 10 Minuten starten Events: Drifting Walls.", "Wer sie bis zum Ende hält, bekommt einen extremen Punkteboost."].map(x => T(x))],
-    ["Teams und Zeiten", ["A", "B"].map(t => "Team " + TL(t) + ", " + T("bei dir {time}", {time:clockAt(startHour(t))}))]
+    ["Punkte und Events", ["Eingenommenes zentrales Gewölbe: 2 Punkte pro Sekunde.", "Eingenommenes kleines Gewölbe: 1 Punkt pro Sekunde.", "Nach 10 Minuten starten Events: Drifting Vault.", "Wer einen Drifting Vault bis zum Ende hält, bekommt einen extremen Punkteboost."].map(x => T(x))],
+    ["Teams und Zeiten", [T("Immer freitags (UTC)."), ...["A", "B"].map(t => "Team " + TL(t) + ", " + T("bei dir {time}", {time:sfLocal(t)}))]]
   ];
   $("planTitle").textContent = T("Infos Schattenfront");
-  $("planNow").textContent = T("Weitere Infos folgen.");
+  $("planNow").textContent = "";
   $("planGrid").replaceChildren(...boxes.map(([name, lines]) => {
     const box = document.createElement("div");
     box.className = "planday";
     box.append(cell("h4", T(name)), ...lines.map(x => cell("p", x)),
+      ...(name === "Teams und Zeiten" ? ["A", "B"].map(t => { const x = cell("p", "Team " + t + " " + sfLeft(t), "muted"); x.dataset.left = t; x.dataset.name = "Team " + t; return x; }) : []),
       copyDayButton(["Schattenfront – " + T(name), ...lines.map(x => "• " + x)].join("\n"), "Infos kopieren"));
     return box;
   }));
@@ -2506,7 +2589,8 @@ function renderStart() {
   }
   $("todayBtn").hidden = day > 6;
   $("todayBtn").textContent = T("Heute: {g}, Tag {d}. Aufgaben ansehen →", {g:PLAN[now].title, d:day});
-  for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:clockAt(startHour(t))});
+  for (const t of ["A", "B"]) $("local" + t).textContent = T("bei dir {time}", {time:sfLocal(t)});
+  tickShadow();
   $("planAlt").hidden = planGame === "shadow";
   if (planGame === "shadow") return renderShadowInfo();
   const g = planGame, e = PLAN[g], live = g === now;
@@ -2521,7 +2605,13 @@ function renderStart() {
     sum.append(cell("h4", head + (today ? " · " + T("Heute") : "")), cell("span", tasks.length ? String(tasks.length) : "", "badge count"));
     list.append(...(tasks.length ? tasks.map(x => cell("li", T(x))) : [cell("li", T("Aufgaben folgen."), "muted")]));
     box.append(sum, list);
-    if (tasks.length) box.append(copyDayButton([e.title + " – " + head, ...tasks.map(x => "• " + T(x))].join("\n")));
+    if (tasks.length) {
+      const row = document.createElement("div");
+      row.className = "row";
+      row.append(copyDayButton([e.title + " – " + head, ...tasks.map(x => "• " + T(x))].join("\n")),
+        copyDayButton(e.title + " " + (d === 6 ? T("Tag 6: PvP") : T("Tag ") + d) + ": " + tasks.map(x => SHORT[x]).filter(Boolean).map(x => T(x)).join(" • "), "Kurz kopieren"));
+      box.append(row);
+    }
     return box;
   }));
 }
