@@ -326,7 +326,6 @@ main:not(.oncover) header{--pic:64px}
     <p class="tagline">Die Kommandozentrale der Frontier Fellowship</p>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <button type="button" id="todayBtn" hidden></button>
-    <div class="row" id="tomorrowRow" hidden></div>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <span class="wk" id="wk-gvg"></span>
@@ -368,6 +367,7 @@ main:not(.oncover) header{--pic:64px}
     <h2 id="planTitle"></h2>
     <p class="muted" id="planAlt">GVG und SVS wechseln sich jede Woche ab.</p>
     <p id="planNow" role="status"></p>
+    <div class="row" id="tomorrowRow" hidden></div>
     <div class="plangrid" id="planGrid"></div>
   </section>
 
@@ -2465,8 +2465,8 @@ function sfLeft(t) {
 function renderTomorrow(now, day) {
   const g = day === 7 ? (now === "gvg" ? "svs" : "gvg") : now, d = day === 7 ? 1 : day + 1;
   const e = PLAN[g], tasks = d === 7 ? [] : d === 6 ? e.final : e.days[d - 1], row = $("tomorrowRow");
-  row.hidden = !tasks.length;
-  if (!tasks.length) return;
+  row.hidden = !tasks.length || planGame !== g; // nur im passenden Wochenplan
+  if (row.hidden) return;
   const head = T("Morgen") + ", " + e.title + " " + (d === 6 ? T("Tag 6: PvP") : T("Tag ") + d);
   row.replaceChildren(cell("span", T("Ankündigung für morgen ({g}, Tag {d}):", {g:e.title, d}), "muted"),
     copyDayButton(head + ": " + tasks.map(x => SHORT[x]).filter(Boolean).map(x => T(x)).join(" • "), "Kurz kopieren"),
