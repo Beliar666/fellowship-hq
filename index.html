@@ -4025,7 +4025,25 @@ const readStore = (k, fallback) => { try { const v = JSON.parse(localStorage.get
 const writeStore = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); } catch {} };
 aliases = readStore("-namen", {}); weeks = readStore("-wochen" + mode(), []);
 try { const m = localStorage.getItem(KEY + "-ziel"); if (m !== null) $("minBox").value = m; } catch {}
-const known = n => { const k = norm(n); return Object.prototype.hasOwnProperty.call(aliases, k) ? aliases[k] : n; };
+/* gelesene Namen mit der Mitgliederliste abgleichen: gleiche Schreibweise oder höchstens 1-2 Lesefehler */
+function distance(a, b) {
+  let row = [...Array(b.length + 1).keys()];
+  for (let i = 1; i <= a.length; i++) {
+    const next = [i];
+    for (let j = 1; j <= b.length; j++) next[j] = Math.min(next[j - 1] + 1, row[j] + 1, row[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    row = next;
+  }
+  return row[b.length];
+}
+function memberName(n) {
+  const k = norm(n), list = GUILD.flatMap(g => g.members.map(m => m[0]));
+  const exact = list.find(m => norm(m) === k);
+  if (exact) return exact;
+  const max = k.length >= 10 ? 2 : k.length >= 6 ? 1 : 0, digits = t => t.replace(/\D/g, "");
+  const near = max ? list.filter(m => digits(norm(m)) === digits(k) && distance(norm(m), k) <= max) : [];
+  return near.length === 1 ? near[0] : n;
+}
+const known = n => { const k = norm(n); return Object.prototype.hasOwnProperty.call(aliases, k) ? aliases[k] : memberName(n); };
 function learn(from, to) {
   if (!from || !to || from === to) return;
   for (const k in aliases) if (aliases[k] === from) aliases[k] = to;
