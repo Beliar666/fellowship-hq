@@ -3315,6 +3315,66 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Admin-Name": ["Admin name", "Nume admin"],
+  "Admin-Name (leer = Hauptkonto)": ["Admin name (empty = main account)", "Nume admin (gol = contul principal)"],
+  "Mitglied wählen": ["Choose member", "Alege membrul"],
+  "{name} steht jetzt unter {rank}.": ["{name} is now listed under {rank}.", "{name} este acum la {rank}."],
+  "{name} entfernt.": ["{name} removed.", "{name} eliminat."],
+  "Der Name ist zu lang.": ["The name is too long.", "Numele este prea lung."],
+  "Bitte einen Namen eingeben.": ["Please enter a name.", "Introdu un nume."],
+  "Früherer Stand zurückgeholt.": ["Earlier version restored.", "Versiune anterioară restaurată."],
+  "Keine neuen Anmeldungen.": ["No new sign-ups.", "Nicio înscriere nouă."],
+  "{n} Namen in die Aufstellung übernommen (Main Vault).": ["{n} names added to the line-up (Main Vault).", "{n} nume adăugate în formație (Main Vault)."],
+  "Aufstellung zurückgezogen.": ["Line-up withdrawn.", "Formație retrasă."],
+  "Aufstellung veröffentlicht. Alle sehen sie auf der Startseite.": ["Line-up published. Everyone sees it on the start page.", "Formație publicată. Toți o văd pe prima pagină."],
+  "Die Aufstellung ist noch leer.": ["The line-up is still empty.", "Formația este încă goală."],
+  "Noch kein früherer Stand": ["No earlier version yet", "Încă nicio versiune anterioară"],
+  "Stand wählen": ["Choose version", "Alege versiunea"],
+  "Aufstellung & Ziele": ["Line-up & goals", "Formație și ținte"],
+  "Niemand abgemeldet.": ["Nobody is absent.", "Nimeni absent."],
+  "bis {d}": ["until {d}", "până la {d}"],
+  "Gelöscht.": ["Deleted.", "Șters."],
+  "Bitte Titel und Text ausfüllen.": ["Please enter title and text.", "Completează titlul și textul."],
+  "Bitte Text und Datum ausfüllen.": ["Please enter text and date.", "Completează textul și data."],
+  "Gespeichert. Alle sehen die Änderung.": ["Saved. Everyone sees the change.", "Salvat. Toți văd modificarea."],
+  "Bitte warten …": ["Please wait …", "Așteaptă …"],
+  "Online gibt es einen neueren Stand. Lade ihn zuerst.": ["There is a newer version online. Load it first.", "Există o versiune mai nouă online. Încarc-o întâi."],
+  "Keine Verbindung zum Speicher.": ["No connection to storage.", "Fără conexiune la stocare."],
+  "Keine Verbindung zum Speicher. Es wird weiter versucht.": ["No connection to storage. Retrying.", "Fără conexiune la stocare. Se reîncearcă."],
+  "Abgeglichen um {t}. Änderungen gehen automatisch an alle Admins.": ["Synced at {t}. Changes reach all admins automatically.", "Sincronizat la {t}. Modificările ajung automat la toți adminii."],
+  "Überschriebene Listen zurückholen": ["Restore overwritten lists", "Restaurează listele suprascrise"],
+  "Die Listen werden mit allen Admins abgeglichen.": ["Lists are synced with all admins.", "Listele se sincronizează cu toți adminii."],
+  "Automatischer Abgleich": ["Automatic sync", "Sincronizare automată"],
+  "Wirklich zurückholen?": ["Really restore?", "Sigur restaurezi?"],
+  "Diesen Stand zurückholen": ["Restore this version", "Restaurează versiunea"],
+  "Früherer Stand": ["Earlier version", "Versiune anterioară"],
+  "{name} wirklich entfernen?": ["Really remove {name}?", "Sigur elimini {name}?"],
+  "Entfernen": ["Remove", "Elimină"],
+  "Mitglied": ["Member", "Membru"],
+  "Rang": ["Rank", "Rang"],
+  "Name (neu oder Rang ändern)": ["Name (new or change rank)", "Nume (nou sau schimbă rangul)"],
+  "Mitglieder pflegen": ["Manage members", "Gestionează membrii"],
+  "Zurückziehen": ["Withdraw", "Retrage"],
+  "Aufstellung für Member": ["Line-up for members", "Formația pentru membri"],
+  "In die Aufstellung übernehmen": ["Add to line-up", "Adaugă în formație"],
+  "Schattenfront-Anmeldungen {d}": ["Shadowfront sign-ups {d}", "Înscrieri Shadowfront {d}"],
+  "Schattenfront-Anmeldungen": ["Shadowfront sign-ups", "Înscrieri Shadowfront"],
+  "Guide speichern": ["Save guide", "Salvează ghidul"],
+  "Text auf Englisch (freiwillig)": ["Text in English (optional)", "Text în engleză (opțional)"],
+  "Titel auf Englisch (freiwillig)": ["Title in English (optional)", "Titlu în engleză (opțional)"],
+  "Text des Guides": ["Guide text", "Textul ghidului"],
+  "Titel": ["Title", "Titlu"],
+  "Veröffentlichen": ["Publish", "Publică"],
+  "Sichtbar bis": ["Visible until", "Vizibil până la"],
+  "Englisch (freiwillig) – sehen alle mit anderer Sprache": ["English (optional) – shown to everyone not using German", "Engleză (opțional) – pentru cei care nu folosesc germana"],
+  "Text für alle auf der Startseite": ["Text for everyone on the start page", "Text pentru toți pe prima pagină"],
+  "Ankündigung schreiben": ["Write announcement", "Scrie un anunț"],
+  "Frühere Stände": ["Earlier versions", "Versiuni anterioare"],
+  "Abwesenheiten": ["Absences", "Absențe"],
+  "Aufstellung": ["Line-up", "Formație"],
+  "Anmeldungen": ["Sign-ups", "Înscrieri"],
+  "Guide hinzufügen": ["Add guide", "Adaugă ghid"],
+  "← Admin-Übersicht": ["← Admin overview", "← Panou admin"],
   "Bitte ein gültiges Datum wählen.": ["Please choose valid dates.", "Alege date valide."],
   "Das hat nicht geklappt. Bitte später erneut versuchen.": ["That didn’t work. Please try again later.", "Nu a mers. Încearcă mai târziu."],
   "Gespeichert. Danke!": ["Saved. Thank you!", "Salvat. Mulțumim!"],
@@ -3489,6 +3549,66 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Admin-Name": ["Nom admin", "Nombre de admin", "Nome admin", "Nome de admin", "Nazwa admina", "Yönetici adı", "Имя админа", "管理员名", "管理者名", "관리자 이름", "Beheerdersnaam"],
+  "Admin-Name (leer = Hauptkonto)": ["Nom admin (vide = compte principal)", "Nombre de admin (vacío = cuenta principal)", "Nome admin (vuoto = account principale)", "Nome de admin (vazio = conta principal)", "Nazwa admina (puste = konto główne)", "Yönetici adı (boş = ana hesap)", "Имя админа (пусто = основной)", "管理员名（留空为主账号）", "管理者名（空欄はメイン）", "관리자 이름(비우면 기본 계정)", "Beheerdersnaam (leeg = hoofdaccount)"],
+  "Mitglied wählen": ["Choisir un membre", "Elegir miembro", "Scegli membro", "Escolher membro", "Wybierz członka", "Üye seç", "Выбери участника", "选择成员", "メンバーを選ぶ", "멤버 선택", "Kies lid"],
+  "{name} steht jetzt unter {rank}.": ["{name} est maintenant en {rank}.", "{name} ahora está en {rank}.", "{name} ora è in {rank}.", "{name} agora está em {rank}.", "{name} jest teraz w {rank}.", "{name} artık {rank} listesinde.", "{name} теперь в {rank}.", "{name} 现在属于 {rank}。", "{name} は {rank} になりました。", "{name} 님은 이제 {rank}입니다.", "{name} staat nu onder {rank}."],
+  "{name} entfernt.": ["{name} retiré.", "{name} eliminado.", "{name} rimosso.", "{name} removido.", "Usunięto: {name}.", "{name} kaldırıldı.", "{name} убран.", "已移除 {name}。", "{name} を削除しました。", "{name} 님을 제거했습니다.", "{name} verwijderd."],
+  "Der Name ist zu lang.": ["Le nom est trop long.", "El nombre es demasiado largo.", "Il nome è troppo lungo.", "O nome é longo demais.", "Imię jest za długie.", "Ad çok uzun.", "Имя слишком длинное.", "名字太长。", "名前が長すぎます。", "이름이 너무 깁니다.", "De naam is te lang."],
+  "Bitte einen Namen eingeben.": ["Saisis un nom.", "Introduce un nombre.", "Inserisci un nome.", "Digite um nome.", "Wpisz imię.", "Bir ad gir.", "Введи имя.", "请输入名字。", "名前を入力してください。", "이름을 입력하세요.", "Vul een naam in."],
+  "Früherer Stand zurückgeholt.": ["Version précédente restaurée.", "Versión anterior restaurada.", "Versione precedente ripristinata.", "Versão anterior restaurada.", "Przywrócono wcześniejszą wersję.", "Önceki sürüm geri getirildi.", "Прошлая версия восстановлена.", "已恢复历史版本。", "過去の状態に戻しました。", "이전 버전을 복원했습니다.", "Eerdere versie teruggehaald."],
+  "Keine neuen Anmeldungen.": ["Aucune nouvelle inscription.", "No hay inscripciones nuevas.", "Nessuna nuova iscrizione.", "Sem novas inscrições.", "Brak nowych zapisów.", "Yeni kayıt yok.", "Новых записей нет.", "没有新报名。", "新しい登録はありません。", "새 신청이 없습니다.", "Geen nieuwe aanmeldingen."],
+  "{n} Namen in die Aufstellung übernommen (Main Vault).": ["{n} noms ajoutés à la composition (Main Vault).", "{n} nombres añadidos a la alineación (Main Vault).", "{n} nomi aggiunti alla formazione (Main Vault).", "{n} nomes adicionados à escalação (Main Vault).", "Dodano do składu: {n} (Main Vault).", "Kadroya {n} ad eklendi (Main Vault).", "Добавлено в состав: {n} (Main Vault).", "已将 {n} 个名字加入阵容（Main Vault）。", "{n} 名を編成に追加しました（Main Vault）。", "{n}명을 편성에 추가했습니다(Main Vault).", "{n} namen toegevoegd aan de opstelling (Main Vault)."],
+  "Aufstellung zurückgezogen.": ["Composition retirée.", "Alineación retirada.", "Formazione ritirata.", "Escalação retirada.", "Skład wycofany.", "Kadro geri çekildi.", "Состав отозван.", "阵容已撤回。", "編成を取り下げました。", "편성을 내렸습니다.", "Opstelling ingetrokken."],
+  "Aufstellung veröffentlicht. Alle sehen sie auf der Startseite.": ["Composition publiée. Visible par tous sur l’accueil.", "Alineación publicada. Todos la ven en el inicio.", "Formazione pubblicata. Tutti la vedono nella home.", "Escalação publicada. Todos a veem na página inicial.", "Skład opublikowany. Widzą go wszyscy na stronie głównej.", "Kadro yayınlandı. Herkes ana sayfada görür.", "Состав опубликован и виден всем на главной.", "阵容已发布，所有人可在首页看到。", "編成を公開しました。トップページで全員が見られます。", "편성을 게시했습니다. 시작 화면에서 모두 볼 수 있습니다.", "Opstelling gepubliceerd. Iedereen ziet die op de startpagina."],
+  "Die Aufstellung ist noch leer.": ["La composition est encore vide.", "La alineación está vacía.", "La formazione è ancora vuota.", "A escalação ainda está vazia.", "Skład jest jeszcze pusty.", "Kadro henüz boş.", "Состав пока пуст.", "阵容还是空的。", "編成はまだ空です。", "편성이 아직 비어 있습니다.", "De opstelling is nog leeg."],
+  "Noch kein früherer Stand": ["Aucune version précédente", "Aún no hay versiones", "Ancora nessuna versione", "Ainda não há versões", "Brak wcześniejszych wersji", "Henüz önceki sürüm yok", "Прошлых версий пока нет", "暂无历史版本", "過去の状態はまだありません", "이전 버전 없음", "Nog geen eerdere versie"],
+  "Stand wählen": ["Choisir une version", "Elegir versión", "Scegli versione", "Escolher versão", "Wybierz wersję", "Sürüm seç", "Выбери версию", "选择版本", "状態を選ぶ", "버전 선택", "Kies versie"],
+  "Aufstellung & Ziele": ["Composition et objectifs", "Alineación y metas", "Formazione e obiettivi", "Escalação e metas", "Skład i cele", "Kadro ve hedefler", "Состав и цели", "阵容与目标", "編成と目標", "편성과 목표", "Opstelling en doelen"],
+  "Niemand abgemeldet.": ["Personne n’est absent.", "Nadie ausente.", "Nessun assente.", "Ninguém ausente.", "Nikt nie zgłosił nieobecności.", "Kimse devamsız değil.", "Никто не отсутствует.", "无人请假。", "不在の人はいません。", "부재자가 없습니다.", "Niemand afgemeld."],
+  "bis {d}": ["jusqu’au {d}", "hasta {d}", "fino al {d}", "até {d}", "do {d}", "{d} tarihine kadar", "до {d}", "至 {d}", "{d} まで", "{d}까지", "tot {d}"],
+  "Gelöscht.": ["Supprimé.", "Eliminado.", "Eliminato.", "Excluído.", "Usunięto.", "Silindi.", "Удалено.", "已删除。", "削除しました。", "삭제했습니다.", "Verwijderd."],
+  "Bitte Titel und Text ausfüllen.": ["Saisis le titre et le texte.", "Rellena el título y el texto.", "Inserisci titolo e testo.", "Preencha o título e o texto.", "Uzupełnij tytuł i tekst.", "Başlık ve metin gir.", "Заполни заголовок и текст.", "请填写标题和内容。", "タイトルと本文を入力してください。", "제목과 내용을 입력하세요.", "Vul titel en tekst in."],
+  "Bitte Text und Datum ausfüllen.": ["Saisis le texte et la date.", "Rellena el texto y la fecha.", "Inserisci testo e data.", "Preencha o texto e a data.", "Uzupełnij tekst i datę.", "Metin ve tarih gir.", "Заполни текст и дату.", "请填写内容和日期。", "本文と日付を入力してください。", "내용과 날짜를 입력하세요.", "Vul tekst en datum in."],
+  "Gespeichert. Alle sehen die Änderung.": ["Enregistré. Tout le monde voit le changement.", "Guardado. Todos ven el cambio.", "Salvato. Tutti vedono la modifica.", "Salvo. Todos veem a alteração.", "Zapisano. Wszyscy widzą zmianę.", "Kaydedildi. Herkes değişikliği görür.", "Сохранено. Все видят изменение.", "已保存，所有人都能看到。", "保存しました。全員に表示されます。", "저장했습니다. 모두에게 보입니다.", "Opgeslagen. Iedereen ziet de wijziging."],
+  "Bitte warten …": ["Patiente …", "Espera …", "Attendi …", "Aguarde …", "Proszę czekać …", "Lütfen bekle …", "Подождите …", "请稍候…", "お待ちください…", "잠시만요…", "Even wachten …"],
+  "Online gibt es einen neueren Stand. Lade ihn zuerst.": ["Une version plus récente est en ligne. Charge-la d’abord.", "Hay una versión más nueva en línea. Cárgala primero.", "Online c’è una versione più recente. Caricala prima.", "Há uma versão mais nova online. Carregue-a primeiro.", "Online jest nowsza wersja. Najpierw ją wczytaj.", "Çevrimiçi daha yeni bir sürüm var. Önce onu yükle.", "В сети есть более новая версия. Сначала загрузи её.", "线上有更新的版本，请先载入。", "オンラインに新しい版があります。先に読み込んでください。", "온라인에 최신 버전이 있습니다. 먼저 불러오세요.", "Er staat online een nieuwere versie. Laad die eerst."],
+  "Keine Verbindung zum Speicher.": ["Pas de connexion au stockage.", "Sin conexión con el almacenamiento.", "Nessuna connessione all’archivio.", "Sem ligação ao armazenamento.", "Brak połączenia z pamięcią.", "Depoya bağlantı yok.", "Нет связи с хранилищем.", "无法连接存储。", "ストレージに接続できません。", "저장소에 연결할 수 없습니다.", "Geen verbinding met de opslag."],
+  "Keine Verbindung zum Speicher. Es wird weiter versucht.": ["Pas de connexion au stockage. Nouvel essai.", "Sin conexión con el almacenamiento. Reintentando.", "Nessuna connessione all’archivio. Nuovo tentativo.", "Sem ligação ao armazenamento. A tentar de novo.", "Brak połączenia z pamięcią. Ponawiam.", "Depoya bağlantı yok. Tekrar deneniyor.", "Нет связи с хранилищем. Повторяем.", "无法连接存储，正在重试。", "ストレージに接続できません。再試行します。", "저장소에 연결할 수 없습니다. 다시 시도합니다.", "Geen verbinding met de opslag. Nieuwe poging volgt."],
+  "Abgeglichen um {t}. Änderungen gehen automatisch an alle Admins.": ["Synchronisé à {t}. Les changements arrivent chez tous les admins.", "Sincronizado a las {t}. Los cambios llegan a todos los admins.", "Sincronizzato alle {t}. Le modifiche arrivano a tutti gli admin.", "Sincronizado às {t}. As alterações chegam a todos os admins.", "Zsynchronizowano o {t}. Zmiany trafiają do wszystkich adminów.", "{t} itibarıyla eşitlendi. Değişiklikler tüm yöneticilere gider.", "Синхронизировано в {t}. Изменения получают все админы.", "已于 {t} 同步。更改会自动发给所有管理员。", "{t} に同期しました。変更は全管理者に反映されます。", "{t}에 동기화됨. 변경 사항은 모든 관리자에게 전달됩니다.", "Gesynchroniseerd om {t}. Wijzigingen gaan automatisch naar alle beheerders."],
+  "Überschriebene Listen zurückholen": ["Restaurer les listes écrasées", "Recuperar listas sobrescritas", "Recupera liste sovrascritte", "Recuperar listas substituídas", "Przywróć nadpisane listy", "Üzerine yazılan listeleri getir", "Вернуть перезаписанные списки", "找回被覆盖的列表", "上書きされたリストを戻す", "덮어쓴 목록 복원", "Overschreven lijsten terughalen"],
+  "Die Listen werden mit allen Admins abgeglichen.": ["Les listes sont synchronisées entre admins.", "Las listas se sincronizan con todos los admins.", "Le liste si sincronizzano con tutti gli admin.", "As listas são sincronizadas entre admins.", "Listy są synchronizowane między adminami.", "Listeler tüm yöneticilerle eşitlenir.", "Списки синхронизируются между админами.", "列表会与所有管理员同步。", "リストは全管理者と同期されます。", "목록은 모든 관리자와 동기화됩니다.", "Lijsten worden met alle beheerders gesynchroniseerd."],
+  "Automatischer Abgleich": ["Synchronisation automatique", "Sincronización automática", "Sincronizzazione automatica", "Sincronização automática", "Automatyczna synchronizacja", "Otomatik eşitleme", "Автосинхронизация", "自动同步", "自動同期", "자동 동기화", "Automatisch synchroniseren"],
+  "Wirklich zurückholen?": ["Vraiment restaurer ?", "¿Restaurar de verdad?", "Ripristinare davvero?", "Restaurar mesmo?", "Na pewno przywrócić?", "Geri getirilsin mi?", "Точно восстановить?", "确定恢复？", "本当に戻しますか？", "정말 복원할까요?", "Echt terughalen?"],
+  "Diesen Stand zurückholen": ["Restaurer cette version", "Restaurar esta versión", "Ripristina questa versione", "Restaurar esta versão", "Przywróć tę wersję", "Bu sürümü geri getir", "Восстановить эту версию", "恢复此版本", "この状態に戻す", "이 버전 복원", "Deze versie terughalen"],
+  "Früherer Stand": ["Version précédente", "Versión anterior", "Versione precedente", "Versão anterior", "Wcześniejsza wersja", "Önceki sürüm", "Прошлая версия", "历史版本", "過去の状態", "이전 버전", "Eerdere versie"],
+  "{name} wirklich entfernen?": ["Vraiment retirer {name} ?", "¿Quitar a {name}?", "Rimuovere davvero {name}?", "Remover mesmo {name}?", "Na pewno usunąć {name}?", "{name} kaldırılsın mı?", "Точно убрать {name}?", "确定移除 {name}？", "{name} を削除しますか？", "{name} 님을 제거할까요?", "{name} echt verwijderen?"],
+  "Entfernen": ["Retirer", "Quitar", "Rimuovi", "Remover", "Usuń", "Kaldır", "Убрать", "移除", "削除", "제거", "Verwijderen"],
+  "Mitglied": ["Membre", "Miembro", "Membro", "Membro", "Członek", "Üye", "Участник", "成员", "メンバー", "멤버", "Lid"],
+  "Rang": ["Rang", "Rango", "Grado", "Cargo", "Ranga", "Rütbe", "Ранг", "等级", "ランク", "등급", "Rang"],
+  "Name (neu oder Rang ändern)": ["Nom (nouveau ou changer de rang)", "Nombre (nuevo o cambiar rango)", "Nome (nuovo o cambia grado)", "Nome (novo ou mudar cargo)", "Imię (nowe lub zmiana rangi)", "Ad (yeni veya rütbe değiştir)", "Имя (новое или смена ранга)", "名字（新增或改等级）", "名前（新規またはランク変更）", "이름(신규 또는 등급 변경)", "Naam (nieuw of rang wijzigen)"],
+  "Mitglieder pflegen": ["Gérer les membres", "Gestionar miembros", "Gestisci membri", "Gerir membros", "Zarządzaj członkami", "Üyeleri yönet", "Управление участниками", "管理成员", "メンバー管理", "멤버 관리", "Leden beheren"],
+  "Zurückziehen": ["Retirer", "Retirar", "Ritira", "Retirar", "Wycofaj", "Geri çek", "Отозвать", "撤回", "取り下げる", "내리기", "Intrekken"],
+  "Aufstellung für Member": ["Composition pour les membres", "Alineación para miembros", "Formazione per i membri", "Escalação para membros", "Skład dla członków", "Üyeler için kadro", "Состав для участников", "给成员看的阵容", "メンバー向け編成", "멤버용 편성", "Opstelling voor leden"],
+  "In die Aufstellung übernehmen": ["Ajouter à la composition", "Pasar a la alineación", "Aggiungi alla formazione", "Adicionar à escalação", "Dodaj do składu", "Kadroya ekle", "Добавить в состав", "加入阵容", "編成に追加", "편성에 추가", "Toevoegen aan opstelling"],
+  "Schattenfront-Anmeldungen {d}": ["Inscriptions Shadowfront {d}", "Inscripciones Shadowfront {d}", "Iscrizioni Shadowfront {d}", "Inscrições Shadowfront {d}", "Zapisy na Shadowfront {d}", "Shadowfront kayıtları {d}", "Записи на Shadowfront {d}", "Shadowfront 报名 {d}", "Shadowfront 参加登録 {d}", "Shadowfront 참가 신청 {d}", "Shadowfront-aanmeldingen {d}"],
+  "Schattenfront-Anmeldungen": ["Inscriptions Shadowfront", "Inscripciones Shadowfront", "Iscrizioni Shadowfront", "Inscrições Shadowfront", "Zapisy na Shadowfront", "Shadowfront kayıtları", "Записи на Shadowfront", "Shadowfront 报名", "Shadowfront 参加登録", "Shadowfront 참가 신청", "Shadowfront-aanmeldingen"],
+  "Guide speichern": ["Enregistrer le guide", "Guardar guía", "Salva guida", "Salvar guia", "Zapisz poradnik", "Rehberi kaydet", "Сохранить гайд", "保存攻略", "ガイドを保存", "가이드 저장", "Gids opslaan"],
+  "Text auf Englisch (freiwillig)": ["Texte en anglais (facultatif)", "Texto en inglés (opcional)", "Testo in inglese (facoltativo)", "Texto em inglês (opcional)", "Tekst po angielsku (opcjonalnie)", "İngilizce metin (isteğe bağlı)", "Текст на английском (по желанию)", "英文内容（可选）", "英語の本文（任意）", "영어 내용(선택)", "Tekst in het Engels (optioneel)"],
+  "Titel auf Englisch (freiwillig)": ["Titre en anglais (facultatif)", "Título en inglés (opcional)", "Titolo in inglese (facoltativo)", "Título em inglês (opcional)", "Tytuł po angielsku (opcjonalnie)", "İngilizce başlık (isteğe bağlı)", "Заголовок на английском (по желанию)", "英文标题（可选）", "英語のタイトル（任意）", "영어 제목(선택)", "Titel in het Engels (optioneel)"],
+  "Text des Guides": ["Texte du guide", "Texto de la guía", "Testo della guida", "Texto do guia", "Treść poradnika", "Rehber metni", "Текст гайда", "攻略内容", "ガイドの本文", "가이드 내용", "Tekst van de gids"],
+  "Titel": ["Titre", "Título", "Titolo", "Título", "Tytuł", "Başlık", "Заголовок", "标题", "タイトル", "제목", "Titel"],
+  "Veröffentlichen": ["Publier", "Publicar", "Pubblica", "Publicar", "Opublikuj", "Yayınla", "Опубликовать", "发布", "公開する", "게시", "Publiceren"],
+  "Sichtbar bis": ["Visible jusqu’au", "Visible hasta", "Visibile fino al", "Visível até", "Widoczne do", "Şu tarihe kadar", "Видно до", "显示至", "表示期限", "표시 기한", "Zichtbaar tot"],
+  "Englisch (freiwillig) – sehen alle mit anderer Sprache": ["Anglais (facultatif) – pour les autres langues", "Inglés (opcional) – para los demás idiomas", "Inglese (facoltativo) – per le altre lingue", "Inglês (opcional) – para os outros idiomas", "Angielski (opcjonalnie) – dla innych języków", "İngilizce (isteğe bağlı) – diğer diller için", "Английский (по желанию) – для других языков", "英文（可选）——其他语言用户看到", "英語（任意）― 他の言語の人に表示", "영어(선택) – 다른 언어 사용자에게 표시", "Engels (optioneel) – voor andere talen"],
+  "Text für alle auf der Startseite": ["Texte pour tous sur l’accueil", "Texto para todos en el inicio", "Testo per tutti nella home", "Texto para todos na página inicial", "Tekst dla wszystkich na stronie głównej", "Ana sayfada herkese metin", "Текст для всех на главной", "首页上所有人可见的内容", "トップページに全員向けの文章", "시작 화면에 모두에게 보일 글", "Tekst voor iedereen op de startpagina"],
+  "Ankündigung schreiben": ["Écrire une annonce", "Escribir anuncio", "Scrivi un annuncio", "Escrever anúncio", "Napisz ogłoszenie", "Duyuru yaz", "Написать объявление", "撰写公告", "お知らせを書く", "공지 작성", "Aankondiging schrijven"],
+  "Frühere Stände": ["Versions précédentes", "Versiones anteriores", "Versioni precedenti", "Versões anteriores", "Wcześniejsze wersje", "Önceki sürümler", "Прошлые версии", "历史版本", "過去の状態", "이전 버전", "Eerdere versies"],
+  "Abwesenheiten": ["Absences", "Ausencias", "Assenze", "Ausências", "Nieobecności", "Devamsızlıklar", "Отсутствия", "请假", "不在", "부재", "Afwezigheden"],
+  "Aufstellung": ["Composition", "Alineación", "Formazione", "Escalação", "Skład", "Kadro", "Состав", "阵容", "編成", "편성", "Opstelling"],
+  "Anmeldungen": ["Inscriptions", "Inscripciones", "Iscrizioni", "Inscrições", "Zapisy", "Kayıtlar", "Записи", "报名", "参加登録", "참가 신청", "Aanmeldingen"],
+  "Guide hinzufügen": ["Ajouter un guide", "Añadir guía", "Aggiungi guida", "Adicionar guia", "Dodaj poradnik", "Rehber ekle", "Добавить гайд", "添加攻略", "ガイドを追加", "가이드 추가", "Gids toevoegen"],
+  "← Admin-Übersicht": ["← Vue admin", "← Panel de admin", "← Pannello admin", "← Painel admin", "← Panel admina", "← Yönetici paneli", "← Обзор админа", "← 管理总览", "← 管理トップ", "← 관리자 개요", "← Beheeroverzicht"],
   "Bitte ein gültiges Datum wählen.": ["Choisis des dates valides.", "Elige fechas válidas.", "Scegli date valide.", "Escolha datas válidas.", "Wybierz poprawne daty.", "Geçerli tarih seç.", "Выбери правильные даты.", "请选择有效日期。", "正しい日付を選んでください。", "올바른 날짜를 선택하세요.", "Kies geldige datums."],
   "Das hat nicht geklappt. Bitte später erneut versuchen.": ["Échec. Réessaie plus tard.", "No ha funcionado. Inténtalo más tarde.", "Non ha funzionato. Riprova più tardi.", "Não funcionou. Tente mais tarde.", "Nie udało się. Spróbuj później.", "Olmadı. Daha sonra tekrar dene.", "Не получилось. Попробуй позже.", "没有成功，请稍后再试。", "失敗しました。後でもう一度お試しください。", "실패했습니다. 나중에 다시 시도하세요.", "Dat is niet gelukt. Probeer het later opnieuw."],
   "Gespeichert. Danke!": ["Enregistré. Merci !", "Guardado. ¡Gracias!", "Salvato. Grazie!", "Salvo. Obrigado!", "Zapisano. Dziękujemy!", "Kaydedildi. Teşekkürler!", "Сохранено. Спасибо!", "已保存，谢谢！", "保存しました。ありがとう！", "저장했습니다. 감사합니다!", "Opgeslagen. Bedankt!"],
@@ -5418,11 +5538,11 @@ const validItems = (doc, keys) => doc && Array.isArray(doc.data.items) ? doc.dat
 function showOnline() {
   renderNext(); renderGuides(); renderMember(); fillMemberPick();
   const list = (box, items, label, remove) => $(box).replaceChildren(...items.map((x, i) => {
-    const li = cell("li", ""), b = cell("button", "Löschen"); b.type = "button";
-    b.onclick = () => { if (b.dataset.sure) return remove(x); b.dataset.sure = 1; b.textContent = "Wirklich löschen?"; };
+    const li = cell("li", ""), b = cell("button", T("Löschen")); b.type = "button";
+    b.onclick = () => { if (b.dataset.sure) return remove(x); b.dataset.sure = 1; b.textContent = T("Wirklich löschen?"); };
     li.append(cell("span", label(x)), b); return li;
   }));
-  list("newsList", online.news || NEWS, x => x.text + " (bis " + x.until.slice(0, 10) + ")", x => changeItems("news", items => items.filter(y => y.text !== x.text || y.until !== x.until)));
+  list("newsList", online.news || NEWS, x => x.text + " (" + T("bis {d}", {d:x.until.slice(0, 10)}) + ")", x => changeItems("news", items => items.filter(y => y.text !== x.text || y.until !== x.until)));
   list("guideList", online.guides || [], x => x.title, x => changeItems("guides", items => items.filter(y => y.title !== x.title || y.text !== x.text)));
 }
 async function loadOnline() {
@@ -5432,7 +5552,10 @@ async function loadOnline() {
   }
   showOnline();
 }
-let cloudBusy = false, syncBusy = false, idToken = null;
+let cloudBusy = false, syncBusy = false, idToken = null, syncNote = null;
+function showSync() {
+  if (syncNote) $("syncState").textContent = T(syncNote[0], syncNote[1] && {t:syncNote[1].toLocaleTimeString(lang, {hour:"2-digit", minute:"2-digit"})});
+}
 /* Abgleich der Listen: jeder Teil einzeln, damit GVG und SVS sich nicht gegenseitig überschreiben */
 const SECTIONS = {gvg:"gvg", shadow:"single", svs:"svs", extra:null};
 const canonical = () => parseBackup(JSON.stringify(allData()));
@@ -5477,16 +5600,16 @@ async function syncLists() {
       cloudPut(signKey() + "-sync", JSON.stringify(base));
     }
     try { await loadAdminData(token); } catch {}
-    $("syncState").textContent = "Abgeglichen um " + new Date().toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"}) + " Uhr. Änderungen gehen automatisch an alle Admins.";
-  } catch (e) { if (e.message !== "auth") $("syncState").textContent = "Keine Verbindung zum Speicher. Es wird weiter versucht."; idToken = null; }
+    syncNote = ["Abgeglichen um {t}. Änderungen gehen automatisch an alle Admins.", new Date()]; showSync();
+  } catch (e) { if (e.message !== "auth") { syncNote = ["Keine Verbindung zum Speicher. Es wird weiter versucht."]; showSync(); } idToken = null; }
   syncBusy = false;
 }
 async function cloudAction(action) {
   if (cloudBusy) return false;
-  cloudBusy = true; $("cloudMsg").textContent = "Bitte warten …";
+  cloudBusy = true; $("cloudMsg").textContent = T("Bitte warten …");
   let ok = false;
   try { await action(await cloudToken()); ok = true; }
-  catch (e) { $("cloudMsg").textContent = e.message === "newer" ? "Online gibt es einen neueren Stand. Lade ihn zuerst." : e.message === "auth" ? "" : "Keine Verbindung zum Speicher."; }
+  catch (e) { $("cloudMsg").textContent = e.message === "newer" ? T("Online gibt es einen neueren Stand. Lade ihn zuerst.") : e.message === "auth" ? "" : T("Keine Verbindung zum Speicher."); }
   cloudBusy = false;
   return ok;
 }
@@ -5496,7 +5619,7 @@ const changeItems = (name, change) => cloudAction(async token => {
   const items = change(doc && Array.isArray(doc.data.items) ? doc.data.items : name === "news" ? NEWS : []);
   await cloudWrite("public/" + name, {items}, token);
   online[name] = items; showOnline();
-  $("cloudMsg").textContent = "Gespeichert. Alle sehen die Änderung.";
+  $("cloudMsg").textContent = T("Gespeichert. Alle sehen die Änderung.");
 });
 function initCloud() {
   if (!CLOUD) return;
@@ -5505,12 +5628,12 @@ function initCloud() {
   $("newsUntil").value = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
   $("newsSave").onclick = async () => {
     const text = $("newsText").value.trim(), day = $("newsUntil").value;
-    if (!text || !day) return $("cloudMsg").textContent = "Bitte Text und Datum ausfüllen.";
+    if (!text || !day) return $("cloudMsg").textContent = T("Bitte Text und Datum ausfüllen.");
     if (await changeItems("news", items => [...items.filter(n => Date.parse(n.until) > Date.now()), {text, en:$("newsTextEn").value.trim(), until:day + "T23:59:59Z"}])) $("newsText").value = $("newsTextEn").value = "";
   };
   $("guideSave").onclick = async () => {
     const title = $("guideTitle").value.trim(), text = $("guideText").value.trim();
-    if (!title || !text) return $("cloudMsg").textContent = "Bitte Titel und Text ausfüllen.";
+    if (!title || !text) return $("cloudMsg").textContent = T("Bitte Titel und Text ausfüllen.");
     if (await changeItems("guides", items => [...items, {title, text, titleEn:$("guideTitleEn").value.trim(), textEn:$("guideTextEn").value.trim()}])) $("guideTitle").value = $("guideText").value = $("guideTitleEn").value = $("guideTextEn").value = "";
   };
   $("syncUndo").onclick = () => {
@@ -5636,18 +5759,18 @@ const newestSignups = () => {
 };
 function renderAdminData() {
   const list = newestSignups(), names = c => list.filter(x => x.choice === c).map(x => x.name);
-  $("signupList").replaceChildren(...[["18", "18:00 UTC"], ["23", "23:00 UTC"], ["no", "Kann nicht"]].map(([c, label]) => cell("p", label + " (" + names(c).length + "): " + (names(c).join(", ") || "–"))));
-  $("signupTitle").textContent = "Schattenfront-Anmeldungen " + shortDay(sfDate());
+  $("signupList").replaceChildren(...[["18", "18:00 UTC"], ["23", "23:00 UTC"], ["no", T("Kann nicht")]].map(([c, label]) => cell("p", label + " (" + names(c).length + "): " + (names(c).join(", ") || "–"))));
+  $("signupTitle").textContent = T("Schattenfront-Anmeldungen {d}", {d:shortDay(sfDate())});
   const today = isoDay(new Date()), away = adminData.absences.filter(x => x.to >= today).sort((a, b) => a.from < b.from ? -1 : 1);
   $("absenceList").replaceChildren(...away.map(x => {
-    const li = cell("li", ""), b = cell("button", "Löschen"); b.type = "button";
-    b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = "Wirklich löschen?"; return; }
-      cloudAction(async token => { await deleteEntry("absences", x.id, token); adminData.absences = adminData.absences.filter(y => y.id !== x.id); renderAdminData(); $("cloudMsg").textContent = "Gelöscht."; }); };
+    const li = cell("li", ""), b = cell("button", T("Löschen")); b.type = "button";
+    b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich löschen?"); return; }
+      cloudAction(async token => { await deleteEntry("absences", x.id, token); adminData.absences = adminData.absences.filter(y => y.id !== x.id); renderAdminData(); $("cloudMsg").textContent = T("Gelöscht."); }); };
     li.append(cell("span", x.name + ": " + shortDay(x.from) + " – " + shortDay(x.to)), b); return li;
   }));
-  if (!away.length) $("absenceList").replaceChildren(cell("li", "Niemand abgemeldet."));
-  const sel = $("historyPick"), cur = sel.value, label = {gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele"};
-  sel.replaceChildren(new Option(adminData.history.length ? "Stand wählen" : "Noch kein früherer Stand", ""), ...adminData.history.map(x => new Option(label[x.name] + " · " + new Date(x.at).toLocaleString("de-DE", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}), x.at + "|" + x.name)));
+  if (!away.length) $("absenceList").replaceChildren(cell("li", T("Niemand abgemeldet.")));
+  const sel = $("historyPick"), cur = sel.value, label = {gvg:"GVG", shadow:T("Schattenfront"), svs:"SVS", extra:T("Aufstellung & Ziele")};
+  sel.replaceChildren(new Option(T(adminData.history.length ? "Stand wählen" : "Noch kein früherer Stand"), ""), ...adminData.history.map(x => new Option(label[x.name] + " · " + new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}), x.at + "|" + x.name)));
   sel.value = adminData.history.some(x => x.at + "|" + x.name === cur) ? cur : "";
 }
 async function loadAdminData(token) {
@@ -5681,16 +5804,16 @@ function initOnlineAdmin() {
   $("memberRemove").onclick = () => {
     const name = $("memberOld").value, b = $("memberRemove");
     if (!name) return;
-    if (b.dataset.sure !== name) { b.dataset.sure = name; b.textContent = name + " wirklich entfernen?"; return; }
-    delete b.dataset.sure; b.textContent = "Entfernen"; changeMember(name, "", "1");
+    if (b.dataset.sure !== name) { b.dataset.sure = name; b.textContent = T("{name} wirklich entfernen?", {name}); return; }
+    delete b.dataset.sure; b.textContent = T("Entfernen"); changeMember(name, "", "1");
   };
   $("lineupPublish").onclick = () => {
     sync();
     const items = TEAMS.flatMap(t => [...VAULT_NAMES.map((vault, i) => ({team:t, vault, names:vaultNames(t, i).join(", ")})), {team:t, vault:"Reserve", names:rosterNames(rosters[t + "R"]).join(", ")}]).filter(x => x.names).map(x => ({...x, week:sfDate()}));
-    if (!items.length) return $("cloudMsg").textContent = "Die Aufstellung ist noch leer.";
-    cloudAction(async token => { await cloudWrite("public/lineup", {items}, token); online.lineup = items; renderMember(); $("cloudMsg").textContent = "Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."; });
+    if (!items.length) return $("cloudMsg").textContent = T("Die Aufstellung ist noch leer.");
+    cloudAction(async token => { await cloudWrite("public/lineup", {items}, token); online.lineup = items; renderMember(); $("cloudMsg").textContent = T("Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."); });
   };
-  $("lineupHide").onclick = () => cloudAction(async token => { await cloudWrite("public/lineup", {items:[]}, token); online.lineup = []; renderMember(); $("cloudMsg").textContent = "Aufstellung zurückgezogen."; });
+  $("lineupHide").onclick = () => cloudAction(async token => { await cloudWrite("public/lineup", {items:[]}, token); online.lineup = []; renderMember(); $("cloudMsg").textContent = T("Aufstellung zurückgezogen."); });
   $("signupTake").onclick = () => {
     let added = 0;
     for (const [t, c] of [["A", "18"], ["B", "23"]]) {
@@ -5701,31 +5824,36 @@ function initOnlineAdmin() {
       const field = $("roster" + t);
       field.value = [field.value.trim(), ...fresh].filter(Boolean).join("\n"); field.oninput();
     }
-    $("cloudMsg").textContent = added ? added + " Namen in die Aufstellung übernommen (Main Vault)." : "Keine neuen Anmeldungen.";
+    $("cloudMsg").textContent = added ? T("{n} Namen in die Aufstellung übernommen (Main Vault).", {n:added}) : T("Keine neuen Anmeldungen.");
   };
   $("historyRestore").onclick = () => {
     const pick = $("historyPick").value, b = $("historyRestore");
     const entry = adminData.history.find(x => x.at + "|" + x.name === pick);
     if (!entry) return;
-    if (b.dataset.sure !== pick) { b.dataset.sure = pick; b.textContent = "Wirklich zurückholen?"; return; }
-    delete b.dataset.sure; b.textContent = "Diesen Stand zurückholen";
+    if (b.dataset.sure !== pick) { b.dataset.sure = pick; b.textContent = T("Wirklich zurückholen?"); return; }
+    delete b.dataset.sure; b.textContent = T("Diesen Stand zurückholen");
     takeSection(entry.name, entry.part); renderStart(); syncLists();
-    $("cloudMsg").textContent = "Früherer Stand zurückgeholt.";
+    $("cloudMsg").textContent = T("Früherer Stand zurückgeholt.");
   };
 }
 async function changeMember(name, rank, gone) {
-  if (!name) return $("cloudMsg").textContent = "Bitte einen Namen eingeben.";
-  if (name.length > 40) return $("cloudMsg").textContent = "Der Name ist zu lang.";
+  if (!name) return $("cloudMsg").textContent = T("Bitte einen Namen eingeben.");
+  if (name.length > 40) return $("cloudMsg").textContent = T("Der Name ist zu lang.");
   await cloudAction(async token => {
     const doc = await cloudRead("public/members", token);
     const items = (doc && Array.isArray(doc.data.items) ? doc.data.items : []).filter(x => x.name !== name).concat({name, rank, gone});
     await cloudWrite("public/members", {items}, token);
     applyMembers(items); fillMemberPick(); $("memberNew").value = "";
-    $("cloudMsg").textContent = gone ? name + " entfernt." : name + " steht jetzt unter " + rank + ".";
+    $("cloudMsg").textContent = gone ? T("{name} entfernt.", {name}) : T("{name} steht jetzt unter {rank}.", {name, rank});
   });
 }
+function translateAdmin() {
+  if (!CLOUD) return;
+  showOnline(); renderAdminData(); showSync(); $("cloudMsg").textContent = "";
+  for (const [id, key] of [["memberRemove", "Entfernen"], ["historyRestore", "Diesen Stand zurückholen"]]) { delete $(id).dataset.sure; $(id).textContent = T(key); }
+}
 function fillMemberPick() {
-  $("memberOld").replaceChildren(new Option("Mitglied wählen", ""), ...allMembers().map(n => new Option(n, n)));
+  $("memberOld").replaceChildren(new Option(T("Mitglied wählen"), ""), ...allMembers().map(n => new Option(n, n)));
 }
 let unlocked = false;
 try { unlocked = CLOUD ? !!cloudGet(signKey()) : localStorage.getItem(KEY + "-frei") === LOCK_HASH; } catch {}
@@ -5764,7 +5892,7 @@ $("lockForm").onsubmit = async e => {
   e.preventDefault();
   let ok = false;
   try { ok = CLOUD ? await cloudLogin($("lockInput").value, $("lockUser").value) : await lockHash($("lockInput").value.trim().toUpperCase()) === LOCK_HASH; }
-  catch { $("lockMsg").textContent = "Keine Verbindung zum Speicher."; return; }
+  catch { $("lockMsg").textContent = T("Keine Verbindung zum Speicher."); return; }
   if (!ok) { $("lockMsg").textContent = T("Falsches Passwort."); $("lockInput").select(); return; }
   unlocked = true;
   if (!CLOUD) cloudPut("-frei", LOCK_HASH);
@@ -6024,7 +6152,7 @@ function renderStart() {
 }
 function translate() {
   showFiles();
-  renderStart(); queueMicrotask(renderLead); queueMicrotask(renderMember);
+  renderStart(); queueMicrotask(renderLead); queueMicrotask(renderMember); queueMicrotask(translateAdmin);
   document.documentElement.lang = lang; $("lang").value = lang;
   for (const [n, k] of nodes) n.nodeValue = (n.nodeValue.startsWith(" ") ? " " : "") + T(k);
   for (const [el, a, k] of attrs) el.setAttribute(a, T(k));
