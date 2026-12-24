@@ -1,4 +1,4 @@
-const CACHE = "video-tabelle-v185";
+const CACHE = "video-tabelle-v186";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "manifest.webmanifest", "icon-192.png"]))); self.skipWaiting(); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -8,7 +8,7 @@ self.addEventListener("fetch", e => {
   if (!own && u.hostname !== "cdn.jsdelivr.net" && u.hostname !== "cdnjs.cloudflare.com") return;
   e.respondWith((async () => {
     const c = await caches.open(CACHE), hit = await c.match(e.request);
-    if (hit && !own) return hit;
+    if (hit && (!own || u.pathname.includes("/img/"))) return hit;
     try { const r = await fetch(e.request); if (r.ok) c.put(e.request, r.clone()); return r; }
     catch (err) { if (hit) return hit; throw err; }
   })());
