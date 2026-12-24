@@ -5316,18 +5316,19 @@ async function lockHash(text) {
 }
 /* Online-Speicher (nur in der Web-App): Firebase prüft das Admin-Passwort */
 const CLOUD = {"key":"AIzaSyCs7zNBta0C0u29h9Hfpr_Sxi0YT5Fg5CQ","project":"frontier-fellowship-hq","email":"admin@fellowship-hq.app"};
+const signKey = () => "-cloud-" + (CLOUD ? CLOUD.project : "");
 const cloudGet = k => { try { return localStorage.getItem(KEY + k) || ""; } catch { return ""; } };
 const cloudPut = (k, v) => { try { v ? localStorage.setItem(KEY + k, v) : localStorage.removeItem(KEY + k); } catch {} };
 const docUrl = path => "https://firestore.googleapis.com/v1/projects/" + CLOUD.project + "/databases/(default)/documents/" + path + "?key=" + CLOUD.key;
 async function cloudLogin(password) {
   const r = await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + CLOUD.key, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({email:CLOUD.email, password, returnSecureToken:true})});
   if (!r.ok) return false;
-  cloudPut("-cloud", (await r.json()).refreshToken);
+  cloudPut(signKey(), (await r.json()).refreshToken);
   return true;
 }
 async function cloudToken() {
-  const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + CLOUD.key, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"grant_type=refresh_token&refresh_token=" + encodeURIComponent(cloudGet("-cloud"))});
-  if (r.status === 400) { cloudPut("-cloud", ""); unlocked = false; renderAdmin(); showCover(true); $("lockBox").showModal(); throw new Error("auth"); }
+  const r = await fetch("https://securetoken.googleapis.com/v1/token?key=" + CLOUD.key, {method:"POST", headers:{"Content-Type":"application/x-www-form-urlencoded"}, body:"grant_type=refresh_token&refresh_token=" + encodeURIComponent(cloudGet(signKey()))});
+  if (r.status === 400) { cloudPut(signKey(), ""); unlocked = false; renderAdmin(); showCover(true); $("lockBox").showModal(); throw new Error("auth"); }
   if (!r.ok) throw new Error("net");
   return (await r.json()).id_token;
 }
@@ -5397,8 +5398,8 @@ function initCloud() {
   };
   $("cloudSave").onclick = () => cloudAction(async token => {
     sync();
-    const seen = cloudGet("-cloudstand");
-    cloudPut("-cloudstand", await cloudWrite("admin/data", allData(), token, seen ? "&currentDocument.updateTime=" + encodeURIComponent(seen) : "&currentDocument.exists=false"));
+    const seen = cloudGet(signKey() + "-stand");
+    cloudPut(signKey() + "-stand", await cloudWrite("admin/data", allData(), token, seen ? "&currentDocument.updateTime=" + encodeURIComponent(seen) : "&currentDocument.exists=false"));
     $("cloudMsg").textContent = "Listen online gespeichert.";
   });
   /* Laden ersetzt die Listen auf diesem Gerät, darum erst beim zweiten Tippen */
@@ -5410,7 +5411,7 @@ function initCloud() {
       if (!doc) return $("cloudMsg").textContent = "Noch nichts online gespeichert.";
       pendingBackup = parseBackup(JSON.stringify(doc.data));
       applyBackup(); renderStart();
-      cloudPut("-cloudstand", doc.time);
+      cloudPut(signKey() + "-stand", doc.time);
       $("cloudMsg").textContent = "Listen geladen.";
     });
   };
@@ -5418,7 +5419,7 @@ function initCloud() {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) loadOnline(); });
 }
 let unlocked = false;
-try { unlocked = CLOUD ? !!cloudGet("-cloud") : localStorage.getItem(KEY + "-frei") === LOCK_HASH; } catch {}
+try { unlocked = CLOUD ? !!cloudGet(signKey()) : localStorage.getItem(KEY + "-frei") === LOCK_HASH; } catch {}
 const openMode = g => { setMode(g); showTab("table"); showCover(false); };
 for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { if (unlocked) openMode(g); };
 /* Admin-Knopf oben rechts: zeigt GVG, SVS und Schattenfront, erneutes Tippen sperrt wieder */
@@ -5443,7 +5444,7 @@ $("eventsBack").onclick = () => showCover(true);
 $("adminBack").onclick = () => showCover(true);
 $("adminLock").onclick = () => {
   unlocked = false;
-  cloudPut("-frei", ""); cloudPut("-cloud", "");
+  cloudPut("-frei", ""); cloudPut(signKey(), "");
   renderAdmin(); showCover(true);
 };
 $("lockClose").onclick = () => $("lockBox").close();
