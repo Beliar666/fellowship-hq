@@ -375,6 +375,9 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #navGrid #goEvents,#navGrid #goGilde{grid-column:span 9}
 #navGrid #goGuides{grid-column:span 6}
 #navGrid [id^="goPlan"]{grid-column:span 8}
+#navGrid button.live{border-color:#ff8a3d;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{box-shadow:0 0 4px 1px rgba(255,138,61,.4)}50%{box-shadow:0 0 16px 6px rgba(255,138,61,.95)}}
+@media (prefers-reduced-motion:reduce){#navGrid button.live{animation:none;box-shadow:0 0 12px 4px rgba(255,138,61,.85)}}
 #gvgTime,#svsTime,#sfTime{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 #navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
 #navGrid button svg{flex:none}
@@ -5129,7 +5132,13 @@ function weekTime(now, anchor, id) {
   const which = running ? T("Diese Woche") + "\n" : own ? "" : T("Nächste Woche") + "\n";
   $(id).textContent = which + T("alle 2 Wochen") + "\n" + T(running ? "endet in" : "beginnt in") + " " + (d ? d + " d " : "") + (h ? h + " h" : min % 60 + " min");
 }
+function renderGlow(now) { // leuchtet: Event läuft oder beginnt in unter 1 Stunde
+  const soon = EVENTS.filter(e => nextStart(e, now) - now < 36e5);
+  $("goEvents").classList.toggle("live", soon.length > 0);
+  $("goPlanShadow").classList.toggle("live", soon.some(e => e.name.startsWith("Shadowfront")));
+}
 function renderNext() {
+  renderGlow(new Date());
   const now = new Date(), [e, t] = EVENTS.map(e => [e, nextStart(e, now)]).sort((a, b) => a[1] - b[1])[0];
   const min = Math.ceil((t - now) / 60000), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
   const left = min <= 0 ? T("läuft jetzt") : (d ? d + " d " : "") + (h ? h + " h " : "") + min % 60 + " min";
