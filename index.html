@@ -380,6 +380,8 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 @media (prefers-reduced-motion:reduce){#navGrid button.live{animation:none;box-shadow:0 0 12px 4px rgba(255,138,61,.85)}}
 #navGrid small.full{display:block;font-size:12px;font-weight:400;color:#f5c451;margin-top:-3px}
 #navGrid small.sub{display:block;font-size:11px;font-weight:400;color:#fff;margin-top:-2px}
+#admin .modeicon{width:54px;height:54px;object-fit:contain;align-self:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#admin .when{font-size:13px;color:#f5c451}
 #gvgTime,#svsTime,#sfTime{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 #navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
 #navGrid button svg{flex:none}
@@ -486,24 +488,29 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <div class="covergrid">
       <button type="button" id="goGvg">
+        <img class="modeicon" data-from="goPlanGvg" alt="">
         <span class="wk" id="wk-gvg"></span>
-        <span class="ctag">Gildenduell zwischen 2 Gilden</span>
+        <span class="ctag">Gilde gegen Gilde</span>
         <b>GVG</b>
         <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
         <span class="facts"><span>Die Vorbereitung wird in Kämpfen über Ressourcen entschieden.</span><span>4 Duelle: 2 Prisma, 2 Garnison.</span><span>Je eins davon auf unserem und auf dem Gegnerserver.</span></span>
+        <span class="when" id="gvgTimeA"></span>
         <span class="stand" id="stand-gvg"></span>
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goSvs">
+        <img class="modeicon" data-from="goPlanSvs" alt="">
         <span class="wk" id="wk-svs"></span>
         <span class="ctag">Server gegen Server</span>
         <b>SVS</b>
         <span class="strip"><span class="seg long">5 Tage Vorbereitung</span><span class="seg hot">Tag 6: PvP</span></span>
         <span class="facts"><span>Großer Kampf um den Main-Stern auf dem Server, der die ersten 5 Tage verloren hat.</span><span>Wer die ersten 5 Tage verliert, verteidigt.</span><span>Angreifer: den Main-Stern einnehmen und 2 Stunden halten.</span><span>Gelingt das nicht, gewinnen die Verteidiger.</span></span>
+        <span class="when" id="svsTimeA"></span>
         <span class="stand" id="stand-svs"></span>
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadow">
+        <img class="modeicon" data-from="goPlanShadow" alt="">
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
@@ -5168,6 +5175,7 @@ function weekTime(now, anchor, id) {
   const running = now >= start && now < end, target = running ? end : start > now ? start : start + 2 * week;
   const min = Math.ceil((target - now) / 60000), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60);
   const which = running ? T("Diese Woche") + "\n" : own ? "" : T("Nächste Woche") + "\n";
+  $(id + "A").textContent = T("alle 2 Wochen") + " · " + T(running ? "endet in" : "beginnt in") + " " + (d ? d + " d " : "") + (h ? h + " h" : min % 60 + " min");
   $(id).textContent = which + T("alle 2 Wochen") + "\n" + T(running ? "endet in" : "beginnt in") + " " + (d ? d + " d " : "") + (h ? h + " h" : min % 60 + " min");
 }
 function renderGlow(now) { // leuchtet: Event läuft oder beginnt in unter 1 Stunde
@@ -5501,6 +5509,7 @@ const SHARE_URL = /\.github\.io$/.test(location.hostname) ? location.origin + lo
     catch { const r = document.createRange(); r.selectNodeContents($("shareUrl")); getSelection().removeAllRanges(); getSelection().addRange(r); }
   };
 }
+for (const i of document.querySelectorAll("#admin .modeicon")) i.src = document.querySelector("#" + i.dataset.from + " img").src;
 const TODAY = { // Thema und Kurztext je Tag für den Heute-Balken
   gvg:[["Bauen, Schiffe & Rallys", "Beschleuniger verbrauchen, Handel 3-mal, Rallys starten"],
     ["Champions & Waffen", "Fragmente und Material verbrauchen, Commissions abschließen"],
