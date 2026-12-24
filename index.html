@@ -402,7 +402,9 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #adminNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 #adminNav button{min-height:56px}
 #adminNav button[hidden]{display:none}
-#headBtn{grid-column:1/-1;border:2px solid #f5c451;color:#f5c451;font-weight:700}
+#headBtn[hidden],#admin:has(#cloudAdmin[hidden]) #headBtn{display:none}
+@media (max-width:860px){#headBtn{max-width:520px}}
+#headBtn{width:100%;max-width:1060px;min-height:56px;border:2px solid #f5c451;color:#f5c451;font-weight:700}
 #subBack{align-self:flex-start;font-size:13px;padding:6px 12px}
 #adminNav[hidden],#subBack[hidden]{display:none}
 #cloudAdmin section[data-sub]:not(.open){display:none}
@@ -518,6 +520,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
   <section id="admin" aria-labelledby="coverTitle">
     <button type="button" id="adminBack">← Startseite</button>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
+    <button type="button" id="headBtn" data-open="head" hidden><span aria-hidden="true">👑</span> Head-Admin</button>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <img class="modeicon" data-from="goPlanGvg" alt="">
@@ -554,7 +557,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
     </div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
-      <nav id="adminNav"><button type="button" id="headBtn" data-open="head" hidden><span aria-hidden="true">👑</span> Head-Admin</button><button type="button" data-open="news"><span aria-hidden="true">📣</span> Ankündigungen</button><button type="button" data-open="guide"><span aria-hidden="true">📘</span> Guide hinzufügen</button><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button></nav>
+      <nav id="adminNav"><button type="button" data-open="news"><span aria-hidden="true">📣</span> Ankündigungen</button><button type="button" data-open="guide"><span aria-hidden="true">📘</span> Guide hinzufügen</button><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button></nav>
       <section class="infobox" data-sub="head"><h3>Zugänge R4 · R5</h3>
         <p>Passwörter werden hier nicht gespeichert. Neue Konten legst du in der Firebase-Konsole an.</p>
         <input type="text" id="accessName" maxlength="40" placeholder="Name im Spiel" autocapitalize="off">
@@ -5912,7 +5915,7 @@ function openSub(key) {
 function initOnlineAdmin() {
   $("accessAdd").onclick = addAccess; $("accessAll").onclick = addAllAccess; renderAccess();
   for (const b of $("adminNav").children) b.onclick = () => openSub(b.dataset.open);
-  $("subBack").onclick = () => openSub("");
+  $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => openSub("head");
   $("memberAdd").onclick = () => changeMember($("memberNew").value.trim(), $("memberRank").value, "");
   $("memberRemove").onclick = () => {
     const name = $("memberOld").value, b = $("memberRemove");
