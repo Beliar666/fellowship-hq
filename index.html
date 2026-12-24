@@ -538,8 +538,9 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <textarea id="guideText" rows="6" maxlength="5000" placeholder="Text des Guides"></textarea>
         <button type="button" id="guideSave">Guide speichern</button>
         <ul id="guideList" class="cllist"></ul></section>
-      <section class="infobox"><h3>Listen online sichern</h3>
-        <div class="row"><button type="button" id="cloudSave">Online speichern</button><button type="button" id="cloudLoad">Online laden</button></div></section>
+      <section class="infobox"><h3>Automatischer Abgleich</h3>
+        <p id="syncState" role="status">Die Listen werden mit allen Admins abgeglichen.</p>
+        <button type="button" id="syncUndo" hidden>Überschriebene Listen zurückholen</button></section>
       <p id="cloudMsg" role="status"></p>
     </div>
     <button type="button" id="adminLock">Admin sperren</button>
@@ -5367,7 +5368,53 @@ async function loadOnline() {
   }
   showOnline();
 }
-let cloudBusy = false, loadArmed = 0;
+let cloudBusy = false, syncBusy = false, idToken = null;
+/* Abgleich der Listen: jeder Teil einzeln, damit GVG und SVS sich nicht gegenseitig überschreiben */
+const SECTIONS = {gvg:"gvg", shadow:"single", svs:"svs", extra:null};
+const canonical = () => parseBackup(JSON.stringify(allData()));
+const section = (data, name) => name === "gvg" ? {rows:data.rows, weeks:data.weeks, tables:data.tables, checked:data.checked}
+  : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps} : data[SECTIONS[name]];
+const isEmpty = (part, name) => name === "extra"
+  ? !Object.keys(part.aliases || {}).length && !/"[^"]+":"[^"]+"|\["[^"]|,"[^"]+"\]/.test(JSON.stringify(part.rosters || {}))
+  : !["rows", "weeks", "tables"].some(k => part && (part[k] || []).length);
+const typing = () => { const a = document.activeElement; return !!a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== "checkbox" && a.type !== "button" || !$("stop").hidden; };
+function takeSection(name, incoming) {
+  const data = JSON.parse(JSON.stringify(allData()));
+  if (name === "gvg" || name === "extra") Object.assign(data, incoming); else data[SECTIONS[name]] = incoming;
+  const keep = pendingBackup, text = $("backupMsg").textContent;
+  pendingBackup = parseBackup(JSON.stringify(data)); applyBackup();
+  pendingBackup = keep; $("backupMsg").textContent = text;
+}
+async function syncLists() {
+  if (!CLOUD || !unlocked || syncBusy || typing() || !cloudGet(signKey())) return;
+  syncBusy = true;
+  try {
+    if (!idToken || idToken.until < Date.now()) idToken = {value:await cloudToken(), until:Date.now() + 45 * 6e4};
+    const token = idToken.value;
+    let base = {}; try { base = JSON.parse(cloudGet(signKey() + "-sync")) || {}; } catch {}
+    for (const name in SECTIONS) {
+      const remote = await cloudRead("admin/sync-" + name, token);
+      if (!unlocked || typing()) break;
+      sync();
+      const data = canonical(), part = section(data, name), local = JSON.stringify(part), seen = base[name];
+      try {
+        if (remote && (!seen || seen.time !== remote.time)) {
+          const changedHere = seen ? local !== seen.local : !isEmpty(part, name);
+          if (changedHere && local !== JSON.stringify(remote.data)) { cloudPut(signKey() + "-alt", JSON.stringify(allData())); $("syncUndo").hidden = false; }
+          takeSection(name, remote.data);
+          base[name] = {time:remote.time, local:JSON.stringify(section(canonical(), name))};
+          renderStart();
+        } else if (remote ? local !== seen.local : !isEmpty(part, name)) {
+          const condition = remote ? "&currentDocument.updateTime=" + encodeURIComponent(remote.time) : "&currentDocument.exists=false";
+          base[name] = {time:await cloudWrite("admin/sync-" + name, part, token, condition), local};
+        }
+      } catch (e) { if (e.message !== "newer") throw e; }
+      cloudPut(signKey() + "-sync", JSON.stringify(base));
+    }
+    $("syncState").textContent = "Abgeglichen um " + new Date().toLocaleTimeString("de-DE", {hour:"2-digit", minute:"2-digit"}) + " Uhr. Änderungen gehen automatisch an alle Admins.";
+  } catch (e) { if (e.message !== "auth") $("syncState").textContent = "Keine Verbindung zum Speicher. Es wird weiter versucht."; idToken = null; }
+  syncBusy = false;
+}
 async function cloudAction(action) {
   if (cloudBusy) return false;
   cloudBusy = true; $("cloudMsg").textContent = "Bitte warten …";
@@ -5400,27 +5447,19 @@ function initCloud() {
     if (!title || !text) return $("cloudMsg").textContent = "Bitte Titel und Text ausfüllen.";
     if (await changeItems("guides", items => [...items, {title, text}])) $("guideTitle").value = $("guideText").value = "";
   };
-  $("cloudSave").onclick = () => cloudAction(async token => {
-    sync();
-    const seen = cloudGet(signKey() + "-stand");
-    cloudPut(signKey() + "-stand", await cloudWrite("admin/data", allData(), token, seen ? "&currentDocument.updateTime=" + encodeURIComponent(seen) : "&currentDocument.exists=false"));
-    $("cloudMsg").textContent = "Listen online gespeichert.";
-  });
-  /* Laden ersetzt die Listen auf diesem Gerät, darum erst beim zweiten Tippen */
-  $("cloudLoad").onclick = () => {
-    if (!loadArmed) { $("cloudMsg").textContent = "Die Listen auf diesem Gerät werden ersetzt. Zum Bestätigen noch einmal tippen."; loadArmed = setTimeout(() => { loadArmed = 0; $("cloudMsg").textContent = ""; }, 6000); return; }
-    clearTimeout(loadArmed); loadArmed = 0;
-    cloudAction(async token => {
-      const doc = await cloudRead("admin/data", token);
-      if (!doc) return $("cloudMsg").textContent = "Noch nichts online gespeichert.";
-      pendingBackup = parseBackup(JSON.stringify(doc.data));
-      applyBackup(); renderStart();
-      cloudPut(signKey() + "-stand", doc.time);
-      $("cloudMsg").textContent = "Listen geladen.";
-    });
+  $("syncUndo").onclick = () => {
+    const old = cloudGet(signKey() + "-alt");
+    if (!old) return;
+    pendingBackup = parseBackup(old); applyBackup(); renderStart();
+    cloudPut(signKey() + "-alt", ""); $("syncUndo").hidden = true; syncLists();
   };
+  $("syncUndo").hidden = !cloudGet(signKey() + "-alt");
   loadOnline();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadOnline(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadOnline(); syncLists(); } });
+  /* Mitglieder bekommen Ankündigungen und Guides, Admins zusätzlich die Listen */
+  setInterval(() => { if (!document.hidden) loadOnline(); }, 60000);
+  setInterval(() => { if (!document.hidden) syncLists(); }, 15000);
+  setTimeout(syncLists, 0);
 }
 let unlocked = false;
 try { unlocked = CLOUD ? !!cloudGet(signKey()) : localStorage.getItem(KEY + "-frei") === LOCK_HASH; } catch {}
@@ -5448,7 +5487,7 @@ $("eventsBack").onclick = () => showCover(true);
 $("adminBack").onclick = () => showCover(true);
 $("adminLock").onclick = () => {
   unlocked = false;
-  cloudPut("-frei", ""); cloudPut(signKey(), "");
+  cloudPut("-frei", ""); cloudPut(signKey(), ""); idToken = null;
   renderAdmin(); showCover(true);
 };
 $("lockClose").onclick = () => $("lockBox").close();
@@ -5463,7 +5502,7 @@ $("lockForm").onsubmit = async e => {
   unlocked = true;
   if (!CLOUD) cloudPut("-frei", LOCK_HASH);
   $("lockInput").value = "";
-  $("lockBox").close(); renderAdmin(); showAdmin();
+  $("lockBox").close(); renderAdmin(); showAdmin(); syncLists();
 };
 $("home").onclick = () => unlocked ? showAdmin() : showCover(true);
 
