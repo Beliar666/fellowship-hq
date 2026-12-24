@@ -565,6 +565,9 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <div class="row"><select id="accessRank" aria-label="Rang"><option>R4</option><option>R5</option></select><button type="button" id="accessAdd">Zugang freigeben</button></div>
         <button type="button" id="accessAll">Alle R4 und R5 freigeben</button>
         <ul id="accessList" class="cllist"></ul></section>
+      <section class="infobox" data-sub="head"><h3>Protokoll</h3>
+        <p>Wer hat wann was geändert. Nur für den Head-Admin.</p>
+        <ul id="logList" class="cllist"></ul></section>
       <section class="infobox" data-sub="news"><h3>Ankündigung schreiben</h3>
         <textarea id="newsText" rows="4" maxlength="600" placeholder="Text für alle auf der Startseite"></textarea>
         <textarea id="newsTextEn" rows="3" maxlength="600" placeholder="Englisch (freiwillig) – sehen alle mit anderer Sprache"></textarea>
@@ -3332,6 +3335,23 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Zugang entzogen": ["Access revoked", "Acces revocat"],
+  "Zugang freigegeben": ["Access granted", "Acces acordat"],
+  "Früheren Stand zurückgeholt": ["Earlier version restored", "Versiune anterioară restaurată"],
+  "Abwesenheit gelöscht": ["Absence deleted", "Absență ștearsă"],
+  "Mitglied entfernt": ["Member removed", "Membru eliminat"],
+  "Mitglied geändert": ["Member changed", "Membru modificat"],
+  "Aufstellung zurückgezogen": ["Lineup withdrawn", "Formație retrasă"],
+  "Aufstellung veröffentlicht": ["Lineup published", "Formație publicată"],
+  "Guide gelöscht": ["Guide deleted", "Ghid șters"],
+  "Guide gespeichert": ["Guide saved", "Ghid salvat"],
+  "Ankündigung gelöscht": ["Announcement deleted", "Anunț șters"],
+  "Ankündigung gespeichert": ["Announcement saved", "Anunț salvat"],
+  "Liste geändert": ["List changed", "Listă modificată"],
+  "Das Protokoll konnte nicht geladen werden.": ["The log could not be loaded.", "Jurnalul nu a putut fi încărcat."],
+  "Noch keine Einträge.": ["No entries yet.", "Încă nu există intrări."],
+  "Wer hat wann was geändert. Nur für den Head-Admin.": ["Who changed what and when. Head admin only.", "Cine, ce și când a modificat. Doar pentru head admin."],
+  "Protokoll": ["Log", "Jurnal"],
   "{n} Zugänge freigegeben.": ["{n} access entries added.", "{n} accesuri acordate."],
   "Alle R4 und R5 freigeben": ["Enable all R4 and R5", "Activează toți R4 și R5"],
   "Zugang freigeben": ["Grant access", "Acordă acces"],
@@ -3580,6 +3600,23 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Zugang entzogen": ["Accès retiré", "Acceso retirado", "Accesso revocato", "Acesso revogado", "Odebrano dostęp", "Erişim kaldırıldı", "Доступ отозван", "已撤销权限", "アクセスを取り消し", "접근 해제", "Toegang ingetrokken"],
+  "Zugang freigegeben": ["Accès accordé", "Acceso concedido", "Accesso concesso", "Acesso concedido", "Przyznano dostęp", "Erişim verildi", "Доступ выдан", "已开通权限", "アクセスを許可", "접근 허용", "Toegang verleend"],
+  "Früheren Stand zurückgeholt": ["Ancienne version restaurée", "Versión anterior restaurada", "Versione precedente ripristinata", "Versão anterior restaurada", "Przywrócono wcześniejszy stan", "Önceki sürüm geri yüklendi", "Восстановлена прежняя версия", "已恢复早期版本", "以前の状態に復元", "이전 상태 복원", "Eerdere versie hersteld"],
+  "Abwesenheit gelöscht": ["Absence supprimée", "Ausencia eliminada", "Assenza eliminata", "Ausência excluída", "Usunięto nieobecność", "Devamsızlık silindi", "Отсутствие удалено", "缺席记录已删除", "不在届を削除", "부재 삭제", "Afwezigheid verwijderd"],
+  "Mitglied entfernt": ["Membre retiré", "Miembro eliminado", "Membro rimosso", "Membro removido", "Usunięto członka", "Üye çıkarıldı", "Участник удалён", "成员已移除", "メンバーを削除", "멤버 제거", "Lid verwijderd"],
+  "Mitglied geändert": ["Membre modifié", "Miembro modificado", "Membro modificato", "Membro alterado", "Zmieniono członka", "Üye değiştirildi", "Участник изменён", "成员已修改", "メンバーを変更", "멤버 변경", "Lid gewijzigd"],
+  "Aufstellung zurückgezogen": ["Composition retirée", "Alineación retirada", "Formazione ritirata", "Escalação retirada", "Wycofano skład", "Kadro geri çekildi", "Состав отозван", "阵容已撤回", "編成を取り下げ", "편성 철회", "Opstelling ingetrokken"],
+  "Aufstellung veröffentlicht": ["Composition publiée", "Alineación publicada", "Formazione pubblicata", "Escalação publicada", "Opublikowano skład", "Kadro yayınlandı", "Состав опубликован", "阵容已发布", "編成を公開", "편성 공개", "Opstelling gepubliceerd"],
+  "Guide gelöscht": ["Guide supprimé", "Guía eliminada", "Guida eliminata", "Guia excluído", "Usunięto poradnik", "Rehber silindi", "Гайд удалён", "攻略已删除", "ガイドを削除", "가이드 삭제", "Gids verwijderd"],
+  "Guide gespeichert": ["Guide enregistré", "Guía guardada", "Guida salvata", "Guia salvo", "Zapisano poradnik", "Rehber kaydedildi", "Гайд сохранён", "攻略已保存", "ガイドを保存", "가이드 저장", "Gids opgeslagen"],
+  "Ankündigung gelöscht": ["Annonce supprimée", "Anuncio eliminado", "Annuncio eliminato", "Anúncio excluído", "Usunięto ogłoszenie", "Duyuru silindi", "Объявление удалено", "公告已删除", "お知らせを削除", "공지 삭제", "Aankondiging verwijderd"],
+  "Ankündigung gespeichert": ["Annonce enregistrée", "Anuncio guardado", "Annuncio salvato", "Anúncio salvo", "Zapisano ogłoszenie", "Duyuru kaydedildi", "Объявление сохранено", "公告已保存", "お知らせを保存", "공지 저장", "Aankondiging opgeslagen"],
+  "Liste geändert": ["Liste modifiée", "Lista modificada", "Elenco modificato", "Lista alterada", "Zmieniono listę", "Liste değiştirildi", "Список изменён", "列表已修改", "リストを変更", "목록 변경", "Lijst gewijzigd"],
+  "Das Protokoll konnte nicht geladen werden.": ["Impossible de charger le journal.", "No se pudo cargar el registro.", "Impossibile caricare il registro.", "Não foi possível carregar o registro.", "Nie udało się wczytać dziennika.", "Kayıt yüklenemedi.", "Не удалось загрузить журнал.", "无法加载日志。", "ログを読み込めませんでした。", "기록을 불러올 수 없습니다.", "Het logboek kon niet worden geladen."],
+  "Noch keine Einträge.": ["Aucune entrée pour l’instant.", "Aún no hay entradas.", "Ancora nessuna voce.", "Ainda não há registros.", "Brak wpisów.", "Henüz kayıt yok.", "Записей пока нет.", "暂无记录。", "まだ記録はありません。", "아직 기록이 없습니다.", "Nog geen vermeldingen."],
+  "Wer hat wann was geändert. Nur für den Head-Admin.": ["Qui a modifié quoi et quand. Réservé au head admin.", "Quién cambió qué y cuándo. Solo para el head admin.", "Chi ha modificato cosa e quando. Solo per l’head admin.", "Quem alterou o quê e quando. Só para o head admin.", "Kto, co i kiedy zmienił. Tylko dla head admina.", "Kim neyi ne zaman değiştirdi. Yalnızca baş admin için.", "Кто, что и когда изменил. Только для главного админа.", "谁在何时修改了什么。仅限总管理员。", "誰がいつ何を変更したか。ヘッド管理者専用。", "누가 언제 무엇을 변경했는지. 총관리자 전용.", "Wie wat wanneer heeft gewijzigd. Alleen voor de hoofdbeheerder."],
+  "Protokoll": ["Journal", "Registro", "Registro", "Registro", "Dziennik", "Kayıt", "Журнал", "日志", "ログ", "기록", "Logboek"],
   "{n} Zugänge freigegeben.": ["{n} accès accordés.", "{n} accesos concedidos.", "{n} accessi concessi.", "{n} acessos concedidos.", "Przyznano dostępów: {n}.", "{n} erişim verildi.", "Выдано доступов: {n}.", "已开通 {n} 个访问权限。", "{n} 件のアクセスを許可しました。", "{n}건의 접근을 허용했습니다.", "{n} toegangen gegeven."],
   "Alle R4 und R5 freigeben": ["Activer tous les R4 et R5", "Activar todos los R4 y R5", "Abilita tutti gli R4 e R5", "Liberar todos os R4 e R5", "Włącz wszystkich R4 i R5", "Tüm R4 ve R5’leri etkinleştir", "Включить всех R4 и R5", "开通全部 R4 和 R5", "R4・R5 全員を許可", "R4·R5 전원 허용", "Alle R4 en R5 toelaten"],
   "Zugang freigeben": ["Donner l’accès", "Dar acceso", "Concedi accesso", "Conceder acesso", "Przyznaj dostęp", "Erişim ver", "Выдать доступ", "开通访问", "アクセスを許可", "접근 허용", "Toegang geven"],
@@ -5647,6 +5684,7 @@ async function syncLists() {
           if (remote) await keepHistory(name, remote.data, token);
           const condition = remote ? "&currentDocument.updateTime=" + encodeURIComponent(remote.time) : "&currentDocument.exists=false";
           base[name] = {time:await cloudWrite("admin/sync-" + name, part, token, condition), local};
+          await logList(name, token);
         }
       } catch (e) { if (e.message !== "newer") throw e; }
       cloudPut(signKey() + "-sync", JSON.stringify(base));
@@ -5668,8 +5706,11 @@ async function cloudAction(action) {
 /* immer erst den aktuellen Stand holen, damit zwei Admins sich nichts überschreiben */
 const changeItems = (name, change) => cloudAction(async token => {
   const doc = await cloudRead("public/" + name, token);
-  const items = change(doc && Array.isArray(doc.data.items) ? doc.data.items : name === "news" ? NEWS : []);
+  const before = doc && Array.isArray(doc.data.items) ? doc.data.items : name === "news" ? NEWS : [];
+  const old = before.map(x => JSON.stringify(x)), items = change(before.slice());
   await cloudWrite("public/" + name, {items}, token);
+  const now = items.map(x => JSON.stringify(x)), added = items.find((x, i) => !old.includes(now[i])), gone = old.map(x => JSON.parse(x)).find((x, i) => !now.includes(old[i])), hit = added || gone;
+  if (hit) await logAction((name === "news" ? "Ankündigung " : "Guide ") + (added ? "gespeichert" : "gelöscht"), (hit.title || hit.text || "").slice(0, 60), token);
   online[name] = items; showOnline();
   $("cloudMsg").textContent = T("Gespeichert. Alle sehen die Änderung.");
 });
@@ -5835,7 +5876,7 @@ function renderAccess() {
   $("accessList").replaceChildren(...accessItems.map(x => {
     const li = cell("li", ""), b = cell("button", T("Entziehen")); b.type = "button";
     b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich entziehen?"); return; }
-      cloudAction(async token => { await deleteEntry("access", encodeURIComponent(x.id), token); accessItems = accessItems.filter(y => y.id !== x.id); renderAccess(); $("cloudMsg").textContent = T("Zugang entzogen."); }); };
+      cloudAction(async token => { await deleteEntry("access", encodeURIComponent(x.id), token); await logAction("Zugang entzogen", x.name, token); accessItems = accessItems.filter(y => y.id !== x.id); renderAccess(); $("cloudMsg").textContent = T("Zugang entzogen."); }); };
     li.append(cell("span", x.rank + " · " + x.name + " (" + x.id.split("@")[0] + ")"), b); return li;
   }));
   if (!accessItems.length) $("accessList").replaceChildren(cell("li", T("Noch keine Zugänge.")));
@@ -5848,6 +5889,7 @@ async function addAccess() {
     if (!r.ok) throw new Error("net");
     accessItems = accessItems.filter(x => x.id !== email).concat({id:email, name, rank}); renderAccess();
     $("accessName").value = $("accessUser").value = "";
+    await logAction("Zugang freigegeben", name, token);
     $("cloudMsg").textContent = T("Zugang für {name} freigegeben.", {name});
   });
 }
@@ -5860,8 +5902,36 @@ async function addAllAccess() {
       if (!r.ok) throw new Error("net");
       accessItems = accessItems.concat({id:x.email, name:x.name, rank:x.rank}); renderAccess();
     }
+    if (list.length) await logAction("Zugang freigegeben", list.map(x => x.name).join(", "), token);
     $("cloudMsg").textContent = T("{n} Zugänge freigegeben.", {n:list.length});
   });
+}
+/* ---- Protokoll: schreiben dürfen alle Admins, lesen nur der Head-Admin; die Uhrzeit setzt der Server ---- */
+let logItems = null;
+async function logAction(action, detail, token) {
+  try {
+    await fetch(collUrl("log"), {method:"POST", headers:{Authorization:"Bearer " + token, "Content-Type":"application/json"}, body:JSON.stringify({fields:{who:{stringValue:signedEmail()}, action:{stringValue:action}, detail:{stringValue:String(detail || "").slice(0, 120)}}})});
+  } catch {}
+}
+function logList(section, token) {
+  const key = signKey() + "-log-" + section;
+  if (Date.now() - Number(cloudGet(key) || 0) < 6e5) return;
+  cloudPut(key, String(Date.now()));
+  return logAction("Liste geändert", {gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele"}[section], token);
+}
+function renderLog() {
+  if (!logItems) return;
+  const who = x => x.who === CLOUD.email ? "Head-Admin" : (accessItems.find(a => a.id === x.who) || {}).name || x.who.split("@")[0];
+  const detail = d => d === "Schattenfront" || d === "Aufstellung & Ziele" ? T(d) : d;
+  $("logList").replaceChildren(...logItems.map(x => cell("li", new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + who(x) + " · " + T(x.action) + (x.detail ? ": " + detail(x.detail) : ""))));
+  if (!logItems.length) $("logList").replaceChildren(cell("li", T("Noch keine Einträge.")));
+}
+async function loadLog() {
+  if (!isHead()) return;
+  try {
+    logItems = (await listEntries("log", await cloudToken())).sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 200);
+    renderLog();
+  } catch { $("logList").replaceChildren(cell("li", T("Das Protokoll konnte nicht geladen werden."))); }
 }
 /* ---- Admin ---- */
 let adminData = {signups:[], absences:[], history:[]}, adminStamp = "";
@@ -5878,7 +5948,7 @@ function renderAdminData() {
   $("absenceList").replaceChildren(...away.map(x => {
     const li = cell("li", ""), b = cell("button", T("Löschen")); b.type = "button";
     b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich löschen?"); return; }
-      cloudAction(async token => { await deleteEntry("absences", x.id, token); adminData.absences = adminData.absences.filter(y => y.id !== x.id); renderAdminData(); $("cloudMsg").textContent = T("Gelöscht."); }); };
+      cloudAction(async token => { await deleteEntry("absences", x.id, token); await logAction("Abwesenheit gelöscht", x.name, token); adminData.absences = adminData.absences.filter(y => y.id !== x.id); renderAdminData(); $("cloudMsg").textContent = T("Gelöscht."); }); };
     li.append(cell("span", x.name + ": " + shortDay(x.from) + " – " + shortDay(x.to)), b); return li;
   }));
   if (!away.length) $("absenceList").replaceChildren(cell("li", T("Niemand abgemeldet.")));
@@ -5915,7 +5985,7 @@ function openSub(key) {
 function initOnlineAdmin() {
   $("accessAdd").onclick = addAccess; $("accessAll").onclick = addAllAccess; renderAccess();
   for (const b of $("adminNav").children) b.onclick = () => openSub(b.dataset.open);
-  $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => openSub("head");
+  $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => { openSub("head"); loadLog(); };
   $("memberAdd").onclick = () => changeMember($("memberNew").value.trim(), $("memberRank").value, "");
   $("memberRemove").onclick = () => {
     const name = $("memberOld").value, b = $("memberRemove");
@@ -5927,9 +5997,9 @@ function initOnlineAdmin() {
     sync();
     const items = TEAMS.flatMap(t => [...VAULT_NAMES.map((vault, i) => ({team:t, vault, names:vaultNames(t, i).join(", ")})), {team:t, vault:"Reserve", names:rosterNames(rosters[t + "R"]).join(", ")}]).filter(x => x.names).map(x => ({...x, week:sfDate()}));
     if (!items.length) return $("cloudMsg").textContent = T("Die Aufstellung ist noch leer.");
-    cloudAction(async token => { await cloudWrite("public/lineup", {items}, token); online.lineup = items; renderMember(); $("cloudMsg").textContent = T("Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."); });
+    cloudAction(async token => { await cloudWrite("public/lineup", {items}, token); await logAction("Aufstellung veröffentlicht", "", token); online.lineup = items; renderMember(); $("cloudMsg").textContent = T("Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."); });
   };
-  $("lineupHide").onclick = () => cloudAction(async token => { await cloudWrite("public/lineup", {items:[]}, token); online.lineup = []; renderMember(); $("cloudMsg").textContent = T("Aufstellung zurückgezogen."); });
+  $("lineupHide").onclick = () => cloudAction(async token => { await cloudWrite("public/lineup", {items:[]}, token); await logAction("Aufstellung zurückgezogen", "", token); online.lineup = []; renderMember(); $("cloudMsg").textContent = T("Aufstellung zurückgezogen."); });
   $("signupTake").onclick = () => {
     let added = 0;
     for (const [t, c] of [["A", "18"], ["B", "23"]]) {
@@ -5948,7 +6018,7 @@ function initOnlineAdmin() {
     if (!entry) return;
     if (b.dataset.sure !== pick) { b.dataset.sure = pick; b.textContent = T("Wirklich zurückholen?"); return; }
     delete b.dataset.sure; b.textContent = T("Diesen Stand zurückholen");
-    takeSection(entry.name, entry.part); renderStart(); syncLists();
+    takeSection(entry.name, entry.part); renderStart(); cloudToken().then(t => logAction("Früheren Stand zurückgeholt", {gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele"}[entry.name], t)).catch(() => {}); syncLists();
     $("cloudMsg").textContent = T("Früherer Stand zurückgeholt.");
   };
 }
@@ -5959,13 +6029,14 @@ async function changeMember(name, rank, gone) {
     const doc = await cloudRead("public/members", token);
     const items = (doc && Array.isArray(doc.data.items) ? doc.data.items : []).filter(x => x.name !== name).concat({name, rank, gone});
     await cloudWrite("public/members", {items}, token);
+    await logAction(gone ? "Mitglied entfernt" : "Mitglied geändert", gone ? name : name + " (" + rank + ")", token);
     applyMembers(items); fillMemberPick(); $("memberNew").value = "";
     $("cloudMsg").textContent = gone ? T("{name} entfernt.", {name}) : T("{name} steht jetzt unter {rank}.", {name, rank});
   });
 }
 function translateAdmin() {
   if (!CLOUD) return;
-  showOnline(); renderAdminData(); renderAccess(); showSync(); $("cloudMsg").textContent = "";
+  showOnline(); renderAdminData(); renderAccess(); renderLog(); showSync(); $("cloudMsg").textContent = "";
   for (const [id, key] of [["memberRemove", "Entfernen"], ["historyRestore", "Diesen Stand zurückholen"]]) { delete $(id).dataset.sure; $(id).textContent = T(key); }
 }
 function fillMemberPick() {
