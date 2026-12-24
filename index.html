@@ -4960,7 +4960,7 @@ function renderBook(box, list, at, empty) {
 const guideAt = {i:0}, guildAt = {i:0};
 const renderGuides = () => renderBook("guideBox", GUIDES, guideAt, "Noch keine Guides.");
 /* Gilde: fest eingebaut wie die Guides */
-const GUILD = [{"title":"Mitglieder","text":"Content coming soon."}];
+const GUILD = [{"title": "R3", "text": "Content coming soon."}, {"title": "R2", "text": "Content coming soon."}, {"title": "R1", "text": "Content coming soon."}];
 const renderGuild = () => renderBook("gildeBox", GUILD, guildAt, "Noch keine Guides.");
 queueMicrotask(() => { renderLead(); });
 function showGuild(on) { const main = document.querySelector("main"); if (on) renderGuild(); main.classList.toggle("ongilde", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
