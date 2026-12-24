@@ -265,6 +265,7 @@ main.onguides>:not(header):not(#guides),main:not(.onguides)>#guides{display:none
 .guidenav button[aria-pressed="true"],.guidenav button[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
 #guideBox article{border:1px solid var(--line);background:var(--card);padding:12px;min-width:0}
 #guideBox h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+.guidetext strong{color:var(--accent)}
 .guidetext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 @media (max-width:620px){#guideBox{grid-template-columns:minmax(0,1fr)}}
 #planNow{font-weight:700;color:var(--accent)}
@@ -4906,7 +4907,7 @@ $("goPlanShadow").onclick = () => { planGame = "shadow"; showPlan(true); };
 $("todayBtn").onclick = () => { planGame = eventOfWeek(); showPlan(true); };
 $("planBack").onclick = () => showPlan(false);
 /* Guides: fest in die Seite eingebaut, Titel und Text je Eintrag */
-const GUIDES = [{"title": "Event Times", "text": "SCHATTENFRONT\nImmer freitags.\nTeam A: 18:00 UTC\nTeam B: 23:00 UTC\n\nGVG und SVS\nWechseln sich jede Woche ab.\nTag 1 bis 5: Vorbereitung\nTag 6: PvP"}];
+const GUIDES = [{"title": "Event Times", "text": "**REVISED GUILD EVENT SCHEDULE**\n\nAll event times are listed in UTC.\n\n**ARMS RACE**\n• Stage A: **18:40 UTC**\n• Stage B: **23:40 UTC**\n• Duration: 10–15 minutes\n\n**SHADOWFRONT — EVERY FRIDAY**\n• Team 1: **18:00 UTC**\n• Team 2: **23:00 UTC**\n• Duration: 30 minutes\n\n**DEFEND THE TRADE ROUTE**\n• Start: **19:00 UTC**\n• Duration: 30 minutes\n\n**AROMABLOOM CHEST DEFENSE — EVERY SUNDAY**\n• Start: **18:00 UTC**\n• Duration: 30 minutes\n\n**IMPORTANT**\n\nPlease synchronize your local time with UTC to avoid missing any event.\n\nStay organized, stay prepared, and support your guild!"}];
 let guideAt = 0;
 function renderGuides() {
   if (!GUIDES.length) return $("guideBox").replaceChildren(cell("p", T("Noch keine Guides.")));
@@ -4917,7 +4918,9 @@ function renderGuides() {
     b.onclick = () => { guideAt = i; renderGuides(); };
     return b;
   }));
-  page.append(cell("h3", GUIDES[guideAt].title), cell("div", GUIDES[guideAt].text, "guidetext"));
+  const body = cell("div", "", "guidetext");
+  body.append(...GUIDES[guideAt].text.split("**").map((t, i) => i % 2 ? cell("strong", t) : document.createTextNode(t)));
+  page.append(cell("h3", GUIDES[guideAt].title), body);
   $("guideBox").replaceChildren(nav, page);
 }
 function showGuides(on) { const main = document.querySelector("main"); if (on) renderGuides(); main.classList.toggle("onguides", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
