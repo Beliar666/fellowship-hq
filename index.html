@@ -389,8 +389,11 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 .cllist{list-style:none;margin:0;padding:0}.cllist li{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}.cllist span{min-width:0;overflow-wrap:anywhere;white-space:pre-line}
 #memberBox{display:flex;flex-direction:column;gap:8px;width:100%;max-width:1060px}
 #memberBox[hidden]{display:none}
-#memberBox summary{cursor:pointer;font-weight:700;color:#f5c451}
-#memberBox details[open]{display:block}#memberBox details>*{margin-top:8px}
+.mtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+#memberBox .mtiles svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.mtiles small{display:block;font-size:11px;font-weight:400;color:#fff;margin-top:-2px}
+#memberBox .mtiles button[aria-expanded="true"]{background:#4a2d75;box-shadow:inset 0 -4px 0 #f5c451}
+#memberBox .infobox>*{margin-top:8px}#memberBox .infobox[hidden]{display:none}
 #memberBox select{width:100%;max-width:320px}
 #memberBox .row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 @media (max-width:760px){#memberBox{max-width:520px}}
@@ -405,7 +408,7 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #admin.sub #cloudAdmin>:not(.open):not(#subBack):not(#cloudMsg){display:none}
 .showpw{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;margin:6px 0;cursor:pointer}.showpw input{width:18px;height:18px;margin:0;flex:none}
 #gvgTime,#svsTime,#sfTime{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
-#navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
+#navGrid button,#memberBox .mtiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
 #navGrid button svg{flex:none}
 #goEvents small{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 @media (max-width:760px){#navGrid{max-width:520px}#navGrid [id^="goPlan"]{grid-column:1/-1}#navGrid #goEvents,#navGrid #goGuides,#navGrid #goGilde{font-size:12px;padding:10px 3px}#cover>#todayBtn{max-width:520px}#cover>#eventCard{max-width:520px}}
@@ -5701,6 +5704,8 @@ async function send(kind, coll, values) {
   say("Wird gesendet …");
   try { await addEntry(coll, values); say("Gespeichert. Danke!"); } catch { say("Das hat nicht geklappt. Bitte später erneut versuchen."); }
 }
+const MEMBER_ICONS = {"signup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"12\" y=\"10\" width=\"40\" height=\"48\" rx=\"6\" fill=\"#f5c451\" stroke=\"#8a5a10\" stroke-width=\"2\"/><rect x=\"17\" y=\"17\" width=\"30\" height=\"36\" rx=\"3\" fill=\"#fff7e0\"/><rect x=\"23\" y=\"5\" width=\"18\" height=\"11\" rx=\"3\" fill=\"#7b4fd6\" stroke=\"#3a2163\" stroke-width=\"2\"/><path d=\"M22 35l7 8 14-16\" fill=\"none\" stroke=\"#2fae62\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "absence": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"7\" y=\"12\" width=\"50\" height=\"44\" rx=\"7\" fill=\"#fff7e0\" stroke=\"#173f86\" stroke-width=\"2\"/><path d=\"M7 19a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v8H7z\" fill=\"#e8545a\"/><rect x=\"17\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><rect x=\"41\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><path d=\"M38 31a12 12 0 1 0 8 19 10 10 0 0 1-8-19z\" fill=\"#4b7be5\" stroke=\"#173f86\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "lineup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 5l23 8v17c0 15-10 24-23 29C19 54 9 45 9 30V13z\" fill=\"#7b4fd6\" stroke=\"#f5c451\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"23\" r=\"6\" fill=\"#fff7e0\"/><circle cx=\"21\" cy=\"38\" r=\"5\" fill=\"#5cc8ff\"/><circle cx=\"43\" cy=\"38\" r=\"5\" fill=\"#6fe0a0\"/><path d=\"M32 29L21 38M32 29l11 9\" stroke=\"#f5c451\" stroke-width=\"3\"/></svg>"};
+let memberOpen = "";
 /* nur neu aufbauen, wenn sich etwas geändert hat, damit Eingaben nicht verschwinden */
 let memberDrawn = "";
 function renderMember() {
@@ -5709,8 +5714,14 @@ function renderMember() {
   const stamp = JSON.stringify([lang, day, lineup, allMembers()]);
   if (stamp === memberDrawn) return;
   memberDrawn = stamp;
-  const open = [...$("memberBox").querySelectorAll("details")].map(d => d.open);
-  const block = (title, ...parts) => { const d = cell("details", ""); d.className = "infobox"; d.append(cell("summary", title), ...parts); return d; };
+  const block = (key, title, sub, ...parts) => {
+    const tile = cell("button", ""); tile.type = "button"; tile.id = "tile-" + key;
+    tile.innerHTML = MEMBER_ICONS[key];
+    tile.append(cell("span", title), cell("small", sub));
+    const panel = cell("div", ""); panel.className = "infobox"; panel.id = "panel-" + key;
+    panel.append(cell("h3", title), ...parts);
+    return {key, tile, panel};
+  };
   const msg = kind => { const p = cell("p", memberMsg[kind] ? T(memberMsg[kind]) : ""); p.id = kind + "Msg"; p.setAttribute("role", "status"); return p; };
   const choices = cell("div", "", "row");
   choices.append(...[["18", "18:00 UTC"], ["23", "23:00 UTC"], ["no", T("Kann nicht")]].map(([value, label]) => {
@@ -5728,14 +5739,17 @@ function renderMember() {
     send("absence", "absences", {name:memberName_, from:from.value, to:to.value});
   };
   const boxes = [
-    block(T("Schattenfront-Anmeldung") + " · " + shortDay(day), nameSelect(), choices, msg("signup")),
-    block(T("Abwesenheit melden"), nameSelect(), dates, report, msg("absence"))
+    block("signup", T("Schattenfront-Anmeldung"), shortDay(day), nameSelect(), choices, msg("signup")),
+    block("absence", T("Abwesenheit melden"), T("Von") + " – " + T("Bis"), nameSelect(), dates, report, msg("absence"))
   ];
-  if (lineup.length) boxes.push(block(T("Aufstellung Schattenfront") + " · " + shortDay(lineup[0].week), ...lineup.map(x => {
+  if (lineup.length) boxes.push(block("lineup", T("Aufstellung Schattenfront"), shortDay(lineup[0].week), ...lineup.map(x => {
     const p = cell("p", ""); p.append(cell("strong", "Team " + TL(x.team) + " · " + G(x.vault)), cell("span", "\n" + x.names)); return p;
   })));
-  boxes.forEach((d, i) => { d.open = !!open[i]; });
-  $("memberBox").replaceChildren(...boxes);
+  const show = () => { for (const x of boxes) { x.panel.hidden = x.key !== memberOpen; x.tile.setAttribute("aria-expanded", x.key === memberOpen); } };
+  for (const x of boxes) x.tile.onclick = () => { memberOpen = memberOpen === x.key ? "" : x.key; show(); };
+  const tiles = cell("div", "", "mtiles"); tiles.append(...boxes.map(x => x.tile));
+  show();
+  $("memberBox").replaceChildren(tiles, ...boxes.map(x => x.panel));
   $("memberBox").hidden = false;
 }
 /* Mitgliederliste: eingebaute Liste plus Änderungen der Admins */
