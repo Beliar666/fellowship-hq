@@ -258,11 +258,15 @@ main.onguides>:not(header):not(#guides),main:not(.onguides)>#guides{display:none
 #guides{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #guides h2{margin:0}
 #guidesBack{align-self:flex-start;font-size:13px;padding:6px 12px}
-#guideBox{display:flex;flex-direction:column;gap:8px}
-#guideBox p{margin:0;text-align:center;color:var(--muted)}
-#guideBox details{border:1px solid var(--line);background:var(--card);min-width:0}
-#guideBox summary{cursor:pointer;padding:10px 12px;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
-#guideBox .guidetext{margin:0 10px 10px;padding:10px;border:1px solid var(--line);background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+#guideBox{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}
+#guideBox>p{margin:0;grid-column:1/-1;text-align:center;color:var(--muted)}
+.guidenav{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:8px;min-width:0}
+.guidenav button{text-align:left;padding:8px 10px;font-weight:700;min-width:0;overflow-wrap:anywhere}
+.guidenav button[aria-pressed="true"],.guidenav button[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--on)}
+#guideBox article{border:1px solid var(--line);background:var(--card);padding:12px;min-width:0}
+#guideBox h3{margin:0 0 8px;font-size:15px;color:var(--accent)}
+.guidetext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+@media (max-width:620px){#guideBox{grid-template-columns:minmax(0,1fr)}}
 #planNow{font-weight:700;color:var(--accent)}
 .plangrid{display:flex;flex-direction:column;gap:8px}
 #plan{width:100%;max-width:720px;align-self:center}
@@ -4902,15 +4906,19 @@ $("goPlanShadow").onclick = () => { planGame = "shadow"; showPlan(true); };
 $("todayBtn").onclick = () => { planGame = eventOfWeek(); showPlan(true); };
 $("planBack").onclick = () => showPlan(false);
 /* Guides: fest in die Seite eingebaut, Titel und Text je Eintrag */
-const GUIDES = [];
+const GUIDES = [{"title": "Event Times", "text": "SCHATTENFRONT\nImmer freitags.\nTeam A: 18:00 UTC\nTeam B: 23:00 UTC\n\nGVG und SVS\nWechseln sich jede Woche ab.\nTag 1 bis 5: Vorbereitung\nTag 6: PvP"}];
+let guideAt = 0;
 function renderGuides() {
-  if (!GUIDES.length) return $("guideBox").replaceChildren(Object.assign(document.createElement("p"), {textContent:T("Noch keine Guides.")}));
-  $("guideBox").replaceChildren(...GUIDES.map(g => {
-    const d = document.createElement("details"), head = document.createElement("summary"), text = document.createElement("div");
-    head.textContent = g.title; text.className = "guidetext"; text.textContent = g.text;
-    d.append(head, text);
-    return d;
+  if (!GUIDES.length) return $("guideBox").replaceChildren(cell("p", T("Noch keine Guides.")));
+  const nav = document.createElement("nav"), page = document.createElement("article");
+  nav.className = "guidenav"; nav.setAttribute("aria-label", "Guides");
+  nav.append(...GUIDES.map((g, i) => {
+    const b = cell("button", g.title); b.type = "button"; b.setAttribute("aria-pressed", String(i === guideAt));
+    b.onclick = () => { guideAt = i; renderGuides(); };
+    return b;
   }));
+  page.append(cell("h3", GUIDES[guideAt].title), cell("div", GUIDES[guideAt].text, "guidetext"));
+  $("guideBox").replaceChildren(nav, page);
 }
 function showGuides(on) { const main = document.querySelector("main"); if (on) renderGuides(); main.classList.toggle("onguides", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
 $("goGuides").onclick = () => showGuides(true);
