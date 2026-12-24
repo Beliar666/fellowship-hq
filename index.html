@@ -3648,6 +3648,10 @@ let lang = (navigator.language || "de").slice(0, 2);
 try { lang = localStorage.getItem("videotabelle-sprache") || lang; } catch {}
 if (!LANGS.includes(lang)) lang = "en";
 const loc = () => LOCALE[lang];
+/* Spielbegriffe: auch ins Deutsche übersetzt, Spielernamen bleiben wie im Spiel */
+const TERMS = {"Co-Leader": ["Co-Anführer", "Co-Leader", "Co-lider", "Co-chef", "Colíder", "Co-leader", "Colíder", "Współlider", "Eş lider", "Зам. лидера", "副会长", "副リーダー", "부길드장", "Co-leider"], "Leader": ["Anführer", "Leader", "Lider", "Chef", "Líder", "Leader", "Líder", "Lider", "Lider", "Лидер", "会长", "リーダー", "길드장", "Leider"], "Diplomat": ["Diplomat", "Diplomat", "Diplomat", "Diplomate", "Diplomático", "Diplomatico", "Diplomata", "Dyplomata", "Diplomat", "Дипломат", "外交官", "外交担当", "외교관", "Diplomaat"], "Warbringer": ["Kriegsherr", "Warbringer", "Stăpân de război", "Seigneur de guerre", "Señor de la guerra", "Signore della guerra", "Senhor da guerra", "Pan wojny", "Savaş lordu", "Военачальник", "战争指挥官", "戦争隊長", "전쟁 대장", "Krijgsheer"], "Recruiter": ["Anwerber", "Recruiter", "Recrutor", "Recruteur", "Reclutador", "Reclutatore", "Recrutador", "Rekruter", "Üye alımcı", "Рекрутер", "招募官", "勧誘担当", "모집관", "Werver"], "Arms Race": ["Wettrüsten", "Arms Race", "Cursa înarmărilor", "Course aux armements", "Carrera armamentística", "Corsa agli armamenti", "Corrida armamentista", "Wyścig zbrojeń", "Silahlanma yarışı", "Гонка вооружений", "军备竞赛", "軍拡競争", "군비 경쟁", "Wapenwedloop"], "Stage A": ["Phase A", "Stage A", "Etapa A", "Phase A", "Fase A", "Fase A", "Fase A", "Etap A", "Aşama A", "Этап A", "A 阶段", "ステージA", "A 단계", "Fase A"], "Stage B": ["Phase B", "Stage B", "Etapa B", "Phase B", "Fase B", "Fase B", "Fase B", "Etap B", "Aşama B", "Этап B", "B 阶段", "ステージB", "B 단계", "Fase B"], "Defend the Trade Route": ["Handelsroute verteidigen", "Defend the Trade Route", "Apără ruta comercială", "Défense de la route commerciale", "Defender la ruta comercial", "Difendi la rotta commerciale", "Defender a rota comercial", "Obrona szlaku handlowego", "Ticaret yolunu savun", "Защита торгового пути", "守卫贸易路线", "交易路防衛", "무역로 방어", "Verdedig de handelsroute"], "Aromabloom Chest Defense": ["Aromabloom-Kistenverteidigung", "Aromabloom Chest Defense", "Apărarea cufărului Aromabloom", "Défense du coffre Aromabloom", "Defensa del cofre Aromabloom", "Difesa del forziere Aromabloom", "Defesa do baú Aromabloom", "Obrona skrzyni Aromabloom", "Aromabloom sandık savunması", "Защита сундука Aromabloom", "香花宝箱防守", "アロマブルーム宝箱防衛", "아로마블룸 상자 방어", "Aromabloom-kistverdediging"], "Main Vault": ["Hauptgewölbe", "Main Vault", "Seiful principal", "Coffre principal", "Bóveda principal", "Caveau principale", "Cofre principal", "Główny skarbiec", "Ana kasa", "Главное хранилище", "主金库", "中央保管庫", "중앙 금고", "Hoofdkluis"], "Lesser Vault": ["Nebengewölbe", "Lesser Vault", "Seif mic", "Petit coffre", "Bóveda menor", "Caveau minore", "Cofre menor", "Mały skarbiec", "Küçük kasa", "Малое хранилище", "副金库", "小保管庫", "소형 금고", "Kleine kluis"], "Reserve": ["Ersatz", "Reserve", "Rezervă", "Réserve", "Reserva", "Riserva", "Reserva", "Rezerwa", "Yedek", "Резерв", "替补", "控え", "예비", "Reserve"], "Shadowfront": ["Schattenfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront", "Shadowfront"]};
+const TERM_RE = new RegExp(Object.keys(TERMS).sort((a, b) => b.length - a.length).join("|"), "g");
+const G = text => String(text).replace(TERM_RE, k => TERMS[k][LANGS.indexOf(lang)] || k);
 function T(key, vars) {
   let t = lang === "de" || !I18N[key.trim()] && !I18N[key] ? key : (I18N[key] || I18N[key.trim()])[LANGS.indexOf(lang) - 1];
   for (const k in vars || {}) t = t.replace("{" + k + "}", vars[k]);
@@ -4348,7 +4352,7 @@ function renderWeekLineup(week) {
     if (!all.length) continue;
     const cmd = list.filter(p => p.cmd).map(p => p.name), gone = list.filter(p => !p.here).map(p => p.name);
     box.append(cell("p", T("{t}: {a} von {c} dabei", {t:"Team " + TL(t), a:list.length - gone.length, c:list.length})));
-    VAULT_NAMES.forEach((label, v) => { const names = list.filter(p => p.vault === v).sort((a, b) => b.cmd - a.cmd).map(p => (p.cmd ? "★ " : "") + p.name); if (names.length) box.append(cell("p", label + ": " + names.join(", "), "muted")); });
+    VAULT_NAMES.forEach((vault, v) => { const label = G(vault); const names = list.filter(p => p.vault === v).sort((a, b) => b.cmd - a.cmd).map(p => (p.cmd ? "★ " : "") + p.name); if (names.length) box.append(cell("p", label + ": " + names.join(", "), "muted")); });
     if (list.some(p => p.cmd && !(p.vault >= 0))) box.append(cell("p", T("Kommandanten: {n}", {n:cmd.join(", ")}), "muted"));
     if (subs.length) box.append(cell("p", T("Platzhalter: {n}", {n:subs.join(", ")}), "muted"));
     if (gone.length) box.append(cell("p", T("Gefehlt: {n}", {n:gone.join(", ")}), "low"));
@@ -5353,8 +5357,8 @@ function calendarFile() {
   const now = new Date(), stamp = d => d.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z", days = ["SU","MO","TU","WE","TH","FR","SA"];
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Frontier Fellowship//Fellowship HQ//EN"];
   EVENTS.forEach((e, i) => lines.push("BEGIN:VEVENT", "UID:ff-event-" + i + "@fellowship-hq", "DTSTAMP:" + stamp(now), "DTSTART:" + stamp(nextStart(e, now)),
-    "DURATION:PT" + e.len + "M", "RRULE:" + (e.every ? "FREQ=DAILY;INTERVAL=" + e.every : "FREQ=WEEKLY;BYDAY=" + days[e.day]), "SUMMARY:" + e.name,
-    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + e.name, "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT"));
+    "DURATION:PT" + e.len + "M", "RRULE:" + (e.every ? "FREQ=DAILY;INTERVAL=" + e.every : "FREQ=WEEKLY;BYDAY=" + days[e.day]), "SUMMARY:" + G(e.name),
+    "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + G(e.name), "TRIGGER:-PT15M", "END:VALARM", "END:VEVENT"));
   lines.push("END:VCALENDAR");
   return new Blob([lines.join("\r\n") + "\r\n"], {type:"text/calendar"});
 }
@@ -5384,7 +5388,7 @@ function renderWeek(now) {
     li.append(head, ...items.map(([t, name]) => {
       const [title, sub] = name.split(" – "), row = cell("div", "", "ev"), text = cell("div", "");
       row.dataset.kind = title.split(" ")[0];
-      text.append(cell("span", title)); if (sub) text.append(cell("small", sub));
+      text.append(cell("span", G(title))); if (sub) text.append(cell("small", G(sub)));
       const when = cell("time", t.toISOString().slice(11, 16));
       if (showLocal) when.append(cell("small", localTime(t)));
       row.append(when, text);
@@ -5424,15 +5428,15 @@ function renderNext() {
   const b = cell("button", T("Events in den Kalender")); b.type = "button"; b.id = "calBtn";
   b.onclick = () => saveFile(calendarFile(), "Fellowship-HQ-Events.ics");
   renderGvgTime(now.getTime());
-  $("goEventsNext").textContent = e.name.split(" – ")[0] + "\n" + left;
+  $("goEventsNext").textContent = G(e.name.split(" – ")[0]) + "\n" + left;
   const actions = cell("div", "", "actions"); actions.append(b);
-  $("nextBox").replaceChildren(cell("h3", T("Nächstes Event")), cell("p", e.name + " · " + t.toISOString().slice(11, 16) + " UTC" + (showLocal ? " · " + localTime(t) + " (" + T("Ortszeit") + ")" : "")), cell("p", left, "big"), actions);
+  $("nextBox").replaceChildren(cell("h3", T("Nächstes Event")), cell("p", G(e.name) + " · " + t.toISOString().slice(11, 16) + " UTC" + (showLocal ? " · " + localTime(t) + " (" + T("Ortszeit") + ")" : "")), cell("p", left, "big"), actions);
   const nextBox = $("nextBox");
   if (nextBox.dataset.key !== lang + e.name + t.getTime() || !remind.firstChild) {
     nextBox.dataset.key = lang + e.name + t.getTime();
     const diff = Math.floor(t / 864e5) - Math.floor(now / 864e5);
     const day = diff < 2 ? new Intl.RelativeTimeFormat(lang, {numeric:"auto"}).format(diff, "day") : t.toLocaleDateString(lang, {weekday:"long", timeZone:"UTC"});
-    remind.replaceChildren(copyDayButton("⚔️ " + e.name + ": " + day + ", " + t.toISOString().slice(11, 16) + " UTC", "Erinnerung kopieren"));
+    remind.replaceChildren(copyDayButton("⚔️ " + G(e.name) + ": " + day + ", " + t.toISOString().slice(11, 16) + " UTC", "Erinnerung kopieren"));
   }
   actions.append(remind);
   renderWeek(now);
@@ -5481,12 +5485,12 @@ function renderLead() {
   ranks.append(...LEADERS.officers.map(([name, title, src]) => {
     const card = cell("div", "", "who");
     card.append(Object.assign(document.createElement("img"), {src, alt:""}), cell("div", name));
-    if (title) card.append(cell("small", title));
+    if (title) card.append(cell("small", G(title)));
     return card;
   }));
   const head = (title, img, name) => { const box = cell("div", ""); box.append(cell("h3", title), img, who(name, true)); return box; };
   const heads = cell("div", "", "heads");
-  heads.append(head("Leader", picture, LEADERS.leader), head("Co-Leader", Object.assign(document.createElement("img"), {src:LEADERS.coImg, alt:""}), LEADERS.co), head("Diplomat", Object.assign(document.createElement("img"), {src:LEADERS.diploImg, alt:""}), LEADERS.diplo));
+  heads.append(head(G("Leader"), picture, LEADERS.leader), head(G("Co-Leader"), Object.assign(document.createElement("img"), {src:LEADERS.coImg, alt:""}), LEADERS.co), head(G("Diplomat"), Object.assign(document.createElement("img"), {src:LEADERS.diploImg, alt:""}), LEADERS.diplo));
   const more = document.createElement("details"); more.open = !!$("leadList").querySelector("details[open]");
   more.append(cell("summary", T("Offiziere") + " (" + LEADERS.officers.length + ")"), ranks);
   $("leadList").replaceChildren(heads, more);
@@ -5728,7 +5732,7 @@ function renderMember() {
     block(T("Abwesenheit melden"), nameSelect(), dates, report, msg("absence"))
   ];
   if (lineup.length) boxes.push(block(T("Aufstellung Schattenfront") + " · " + shortDay(lineup[0].week), ...lineup.map(x => {
-    const p = cell("p", ""); p.append(cell("strong", "Team " + TL(x.team) + " · " + x.vault), cell("span", "\n" + x.names)); return p;
+    const p = cell("p", ""); p.append(cell("strong", "Team " + TL(x.team) + " · " + G(x.vault)), cell("span", "\n" + x.names)); return p;
   })));
   boxes.forEach((d, i) => { d.open = !!open[i]; });
   $("memberBox").replaceChildren(...boxes);
