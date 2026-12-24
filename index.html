@@ -259,12 +259,12 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 #gilde{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #gilde h2{margin:0}
 #gildeBack{align-self:flex-start;font-size:13px;padding:6px 12px}
-#goGilde,#goLead{width:100%;max-width:1060px;font-weight:700}
-/* Overlay mit der Gildenleitung */
-#leadBox{box-sizing:border-box;width:min(420px,calc(100vw - 24px));max-height:calc(100vh - 32px);overflow:auto;padding:18px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
-#leadBox::backdrop{background:rgba(5,0,12,.8)}
-#leadBox h2{margin:0 0 10px;font-size:18px;letter-spacing:.08em;color:#f5c451}
-#leadBox h3{margin:12px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cbb8ee}
+#goGilde{width:100%;max-width:1060px;font-weight:700}
+/* Gildenleitung auf der Startseite */
+#leadPanel{box-sizing:border-box;width:100%;max-width:520px;padding:14px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
+#cover #leadPanel h2{margin:0 0 4px;font-size:18px;color:#f5c451}
+#leadPanel h3{margin:8px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cbb8ee}
+.heads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #leadList .who{border:1px solid #6b4a9e;padding:7px 8px;font-weight:700;min-width:0;overflow-wrap:anywhere}
 #leadList .who.top{border-color:#f5c451;color:#f5c451;font-size:17px}
 #leadList img{width:88px;height:88px;border-radius:50%;border:2px solid #f5c451;box-sizing:border-box;margin:0 auto 6px;display:block}
@@ -273,7 +273,6 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 .ranks .who{padding-left:2px;padding-right:2px;font-size:13px;overflow-wrap:anywhere}
 .ranks small{display:block;font-size:10px;letter-spacing:.02em;text-transform:uppercase;color:#c9a6ff}
 #leadList .ranks img{width:72px;height:72px;border-width:1px;margin-bottom:4px}
-#leadClose{margin-top:14px}
 #guides{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #guides h2{margin:0}
 #guidesBack{align-self:flex-start;font-size:13px;padding:6px 12px}
@@ -327,8 +326,8 @@ main:not(.oncover) header{--pic:110px}
 @media (max-width:760px){
 main:not(.oncover) header{--pic:64px}
 #cover>.covergrid,#cover>.planlinks{display:contents}
-#cover>.covergrid>button,#cover>.planlinks>button,#goGuides,#goGilde,#goLead,#todayBtn{width:100%;max-width:520px}
-#todayBtn{order:8}#goGuides,#goGilde,#goLead{order:7}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
+#cover>.covergrid>button,#cover>.planlinks>button,#goGuides,#goGilde,#todayBtn{width:100%;max-width:520px}
+#todayBtn{order:8}#goGuides,#goGilde{order:7}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
 #cover>.planlinks>button{margin:-8px 0 8px}
 }
 @media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
@@ -393,12 +392,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
       <button type="button" id="copyUrl">Link kopieren</button>
       <button type="button" id="shareClose">Schließen</button>
     </dialog>
-    <dialog id="leadBox" aria-labelledby="leadTitle">
-      <h2 id="leadTitle">Gildenleitung</h2>
-      <div id="leadList"></div>
-      <button type="button" id="leadClose">Schließen</button>
-    </dialog>
-    <dialog id="lockBox" aria-labelledby="lockTitle">
+        <dialog id="lockBox" aria-labelledby="lockTitle">
       <form id="lockForm">
         <h2 id="lockTitle">Admin-Bereich</h2>
         <label for="lockInput">Passwort</label>
@@ -412,7 +406,11 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
 
   <section id="cover" aria-labelledby="coverTitle">
     <p class="tagline">Die Kommandozentrale der Frontier Fellowship</p>
-    <h2 id="coverTitle">Wähle deinen Modus</h2>
+    <section id="leadPanel" aria-labelledby="leadTitle">
+        <h2 id="leadTitle">Gildenleitung</h2>
+        <div id="leadList"></div>
+      </section>
+      <h2 id="coverTitle">Wähle deinen Modus</h2>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <span class="wk" id="wk-gvg"></span>
@@ -449,7 +447,6 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
     </div>
     <button type="button" id="goGuides">Guides</button>
     <button type="button" id="goGilde">Gilde</button>
-    <button type="button" id="goLead">Gildenleitung</button>
     <button type="button" id="todayBtn" hidden></button>
   </section>
 
@@ -4931,7 +4928,7 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) renderStart(); window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) { renderStart(); renderLead(); } window.scrollTo(0, 0); }
 let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
@@ -4963,6 +4960,7 @@ const renderGuides = () => renderBook("guideBox", GUIDES, guideAt, "Noch keine G
 /* Gilde: fest eingebaut wie die Guides */
 const GUILD = [{"title":"Mitglieder","text":"Content coming soon."}];
 const renderGuild = () => renderBook("gildeBox", GUILD, guildAt, "Noch keine Guides.");
+queueMicrotask(() => { renderLead(); });
 function showGuild(on) { const main = document.querySelector("main"); if (on) renderGuild(); main.classList.toggle("ongilde", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
 $("goGilde").onclick = () => showGuild(true);
 $("gildeBack").onclick = () => showGuild(false);
@@ -4980,10 +4978,11 @@ function renderLead() {
     if (title) card.append(cell("small", title));
     return card;
   }));
-  $("leadList").replaceChildren(cell("h3", "Leader"), picture, who(LEADERS.leader, true), cell("h3", "Co-Leader"), Object.assign(document.createElement("img"), {src:LEADERS.coImg, alt:""}), who(LEADERS.co, true), cell("h3", T("Offiziere")), ranks);
+  const head = (title, img, name) => { const box = cell("div", ""); box.append(cell("h3", title), img, who(name, true)); return box; };
+  const heads = cell("div", "", "heads");
+  heads.append(head("Leader", picture, LEADERS.leader), head("Co-Leader", Object.assign(document.createElement("img"), {src:LEADERS.coImg, alt:""}), LEADERS.co));
+  $("leadList").replaceChildren(heads, cell("h3", T("Offiziere")), ranks);
 }
-$("goLead").onclick = () => { renderLead(); $("leadBox").showModal(); };
-$("leadClose").onclick = () => $("leadBox").close();
 function showGuides(on) { const main = document.querySelector("main"); if (on) renderGuides(); main.classList.toggle("onguides", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
 $("goGuides").onclick = () => showGuides(true);
 $("guidesBack").onclick = () => showGuides(false);
@@ -5259,7 +5258,7 @@ function renderStart() {
 }
 function translate() {
   showFiles();
-  renderStart();
+  renderStart(); queueMicrotask(renderLead);
   document.documentElement.lang = lang; $("lang").value = lang;
   for (const [n, k] of nodes) n.nodeValue = (n.nodeValue.startsWith(" ") ? " " : "") + T(k);
   for (const [el, a, k] of attrs) el.setAttribute(a, T(k));
