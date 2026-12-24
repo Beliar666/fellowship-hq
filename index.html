@@ -387,6 +387,7 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #cloudAdmin section{display:flex;flex-direction:column;gap:8px}
 #cloudAdmin textarea,#cloudAdmin input[type=text]{width:100%;box-sizing:border-box;font:inherit}
 .cllist{list-style:none;margin:0;padding:0}.cllist li{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:6px}.cllist span{min-width:0;overflow-wrap:anywhere;white-space:pre-line}
+.showpw{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;margin:6px 0;cursor:pointer}.showpw input{width:18px;height:18px;margin:0;flex:none}
 #gvgTime,#svsTime,#sfTime{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 #navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
 #navGrid button svg{flex:none}
@@ -464,6 +465,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <h2 id="lockTitle">Admin-Bereich</h2>
         <label for="lockInput">Passwort</label>
         <input id="lockInput" type="password" autocomplete="off" autocapitalize="characters" required>
+        <label class="showpw"><input type="checkbox" id="lockShow"> <span id="lockShowText"></span></label>
         <p id="lockMsg" role="alert"></p>
         <button type="submit">Öffnen</button>
         <button type="button" id="lockClose">Schließen</button>
@@ -3276,6 +3278,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Passwort anzeigen": ["Show password", "Arată parola"],
   "Neu hier? Los geht’s!": ["New here? Start here!", "Nou aici? Începe aici!"],
   "Gilde gegen Gilde": ["Guild vs. Guild", "Breaslă contra breaslă"],
   "Heute · {g} Tag {d}: {t}": ["Today · {g} day {d}: {t}", "Azi · {g} ziua {d}: {t}"],
@@ -3436,6 +3439,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Passwort anzeigen": ["Afficher le mot de passe", "Mostrar contraseña", "Mostra password", "Mostrar senha", "Pokaż hasło", "Parolayı göster", "Показать пароль", "显示密码", "パスワードを表示", "비밀번호 표시", "Wachtwoord tonen"],
   "Neu hier? Los geht’s!": ["Nouveau ? Par ici !", "¿Nuevo? ¡Empieza aquí!", "Nuovo? Inizia qui!", "Novo? Comece aqui!", "Nowy? Zacznij tutaj!", "Yeni misin? Başla!", "Новичок? Вам сюда!", "新人？从这里开始！", "新メンバーはここから！", "신입? 여기부터!", "Nieuw? Begin hier!"],
   "Gilde gegen Gilde": ["Guilde contre guilde", "Gremio contra gremio", "Gilda contro gilda", "Guilda contra guilda", "Gildia kontra gildia", "Lonca lonca'ya karşı", "Гильдия против гильдии", "公会对公会", "ギルド対ギルド", "길드 대 길드", "Gilde tegen gilde"],
   "Angreifer: den Stern einnehmen und 2 Stunden halten": ["Attaquants : prendre l’étoile et la tenir 2 heures", "Atacantes: tomar la estrella y mantenerla 2 horas", "Attaccanti: conquistare la stella e tenerla 2 ore", "Atacantes: tomar a estrela e mantê-la por 2 horas", "Atakujący: zdobyć gwiazdę i utrzymać 2 godziny", "Saldıranlar: yıldızı al ve 2 saat tut", "Атакующие: захватить звезду и удержать 2 часа", "进攻方：占领主星并坚守2小时", "攻撃側：星を占領して2時間維持", "공격 측: 항성을 점령하고 2시간 유지", "Aanvallers: de ster innemen en 2 uur houden"],
@@ -5433,7 +5437,7 @@ function showAdmin() {
 }
 $("adminBtn").onclick = () => {
   if (unlocked) return showAdmin();
-  $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockBox").showModal();
+  $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockShowText").textContent = T("Passwort anzeigen"); $("lockBox").showModal();
 };
 function showEvents() {
   const main = document.querySelector("main"); renderNext(); $("weekBox").open = true;
@@ -5448,6 +5452,8 @@ $("adminLock").onclick = () => {
   renderAdmin(); showCover(true);
 };
 $("lockClose").onclick = () => $("lockBox").close();
+$("lockShow").onchange = () => { $("lockInput").type = $("lockShow").checked ? "text" : "password"; };
+$("lockBox").addEventListener("close", () => { $("lockShow").checked = false; $("lockInput").type = "password"; });
 $("lockForm").onsubmit = async e => {
   e.preventDefault();
   let ok = false;
