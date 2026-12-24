@@ -261,7 +261,8 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 #gildeBack{align-self:flex-start;font-size:13px;padding:6px 12px}
 #goGilde{width:100%;max-width:1060px;font-weight:700}
 /* Gildenleitung auf der Startseite */
-#leadPanel{box-sizing:border-box;width:100%;max-width:520px;padding:14px 8px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
+@media (max-width:760px){#cover>#leadPanel{max-width:520px}}
+#leadPanel{box-sizing:border-box;width:100%;max-width:1060px;padding:14px 8px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
 #cover #leadPanel h2{margin:0 0 4px;font-size:18px;color:#f5c451}
 #leadPanel h3{margin:8px 0 6px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#cbb8ee}
 .heads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -274,6 +275,7 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 .ranks .who{padding-left:1px;padding-right:1px;font-size:9.5px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .ranks small{display:block;font-size:8px;letter-spacing:0;text-transform:uppercase;color:#c9a6ff}
 #leadList .ranks img{width:54px;height:54px;border-width:1px;margin-bottom:4px}
+@media (min-width:761px){#leadPanel .ranks .who{font-size:14px}#leadPanel .ranks small{font-size:11px}#leadList .ranks img{width:80px;height:80px}#leadPanel .heads .who.top{font-size:17px}}
 #guides{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #guides h2{margin:0}
 #guidesBack{align-self:flex-start;font-size:13px;padding:6px 12px}
