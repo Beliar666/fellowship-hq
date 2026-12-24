@@ -5505,7 +5505,8 @@ const TODAY = { // Thema und Kurztext je Tag für den Heute-Balken
     ["Flagship", "Blueprints und Prismatic Core ausgeben, Commissions abschließen"],
     ["Alles zusammen", "Die meisten Aufgaben aus Tag 1 bis 4 zählen wieder"],
     ["Kampftag", "Duelle, War Prism, gegnerische Schiffe zerstören"]],
-  svs:[null, null, null, null, null, ["Kampf um den Main-Stern", "Angreifer: den Stern einnehmen und 2 Stunden halten"]]};
+  svs:[["Kampf um den Main-Stern", "Angreifer: den Stern einnehmen und 2 Stunden halten"]]};
+TODAY.svs.unshift(...TODAY.gvg.slice(0, 5)); // Tage 1 bis 5 wie bei GVG
 function renderStart() {
   const now = eventOfWeek(), day = eventDay();
   for (const g of ["gvg", "svs", "shadow"]) {
