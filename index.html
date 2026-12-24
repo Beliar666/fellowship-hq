@@ -402,9 +402,9 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #adminNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 #adminNav button{min-height:56px}
 #adminNav button[hidden]{display:none}
-#headBtn[hidden],#admin:has(#cloudAdmin[hidden]) #headBtn{display:none}
-@media (max-width:860px){#headBtn{max-width:520px}}
-#headBtn{width:100%;max-width:1060px;min-height:56px;border:2px solid #f5c451;color:#f5c451;font-weight:700}
+#headBtn[hidden],#logBtn[hidden],#admin:has(#cloudAdmin[hidden]) :is(#headBtn,#logBtn){display:none}
+@media (max-width:860px){#headBtn,#logBtn{max-width:520px}}
+#headBtn,#logBtn{width:100%;max-width:1060px;min-height:56px;border:2px solid #f5c451;color:#f5c451;font-weight:700}
 #subBack{align-self:flex-start;font-size:13px;padding:6px 12px}
 #adminNav[hidden],#subBack[hidden]{display:none}
 #cloudAdmin section[data-sub]:not(.open){display:none}
@@ -521,6 +521,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
     <button type="button" id="adminBack">← Startseite</button>
     <h2 id="coverTitle">Wähle deinen Modus</h2>
     <button type="button" id="headBtn" data-open="head" hidden><span aria-hidden="true">👑</span> Head-Admin</button>
+    <button type="button" id="logBtn" hidden><span aria-hidden="true">📜</span> <span>Protokoll</span></button>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <img class="modeicon" data-from="goPlanGvg" alt="">
@@ -565,8 +566,9 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <div class="row"><select id="accessRank" aria-label="Rang"><option>R4</option><option>R5</option></select><button type="button" id="accessAdd">Zugang freigeben</button></div>
         <button type="button" id="accessAll">Alle R4 und R5 freigeben</button>
         <ul id="accessList" class="cllist"></ul></section>
-      <section class="infobox" data-sub="head"><h3>Protokoll</h3>
+      <section class="infobox" data-sub="log"><h3>Protokoll</h3>
         <p>Wer hat wann was geändert. Nur für den Head-Admin.</p>
+        <input type="text" id="logSearch" maxlength="40" placeholder="Nach Namen suchen" autocomplete="off" autocapitalize="off">
         <ul id="logList" class="cllist"></ul></section>
       <section class="infobox" data-sub="news"><h3>Ankündigung schreiben</h3>
         <textarea id="newsText" rows="4" maxlength="600" placeholder="Text für alle auf der Startseite"></textarea>
@@ -3335,6 +3337,8 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Keine Treffer.": ["No matches.", "Niciun rezultat."],
+  "Nach Namen suchen": ["Search by name", "Caută după nume"],
   "Zugang entzogen": ["Access revoked", "Acces revocat"],
   "Zugang freigegeben": ["Access granted", "Acces acordat"],
   "Früheren Stand zurückgeholt": ["Earlier version restored", "Versiune anterioară restaurată"],
@@ -3600,6 +3604,8 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Keine Treffer.": ["Aucun résultat.", "Sin resultados.", "Nessun risultato.", "Nenhum resultado.", "Brak wyników.", "Sonuç yok.", "Ничего не найдено.", "没有匹配结果。", "該当なし。", "검색 결과 없음.", "Geen resultaten."],
+  "Nach Namen suchen": ["Rechercher par nom", "Buscar por nombre", "Cerca per nome", "Buscar por nome", "Szukaj po nazwie", "İsme göre ara", "Поиск по имени", "按名字搜索", "名前で検索", "이름으로 검색", "Zoeken op naam"],
   "Zugang entzogen": ["Accès retiré", "Acceso retirado", "Accesso revocato", "Acesso revogado", "Odebrano dostęp", "Erişim kaldırıldı", "Доступ отозван", "已撤销权限", "アクセスを取り消し", "접근 해제", "Toegang ingetrokken"],
   "Zugang freigegeben": ["Accès accordé", "Acceso concedido", "Accesso concesso", "Acesso concedido", "Przyznano dostęp", "Erişim verildi", "Доступ выдан", "已开通权限", "アクセスを許可", "접근 허용", "Toegang verleend"],
   "Früheren Stand zurückgeholt": ["Ancienne version restaurée", "Versión anterior restaurada", "Versione precedente ripristinata", "Versão anterior restaurada", "Przywrócono wcześniejszy stan", "Önceki sürüm geri yüklendi", "Восстановлена прежняя версия", "已恢复早期版本", "以前の状態に復元", "이전 상태 복원", "Eerdere versie hersteld"],
@@ -5872,7 +5878,7 @@ function dropAccess() {
 }
 let accessItems = [];
 function renderAccess() {
-  $("headBtn").hidden = !isHead();
+  $("headBtn").hidden = $("logBtn").hidden = !isHead();
   $("accessList").replaceChildren(...accessItems.map(x => {
     const li = cell("li", ""), b = cell("button", T("Entziehen")); b.type = "button";
     b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich entziehen?"); return; }
@@ -5923,13 +5929,15 @@ function renderLog() {
   if (!logItems) return;
   const who = x => x.who === CLOUD.email ? "Head-Admin" : (accessItems.find(a => a.id === x.who) || {}).name || x.who.split("@")[0];
   const detail = d => d === "Schattenfront" || d === "Aufstellung & Ziele" ? T(d) : d;
-  $("logList").replaceChildren(...logItems.map(x => cell("li", new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + who(x) + " · " + T(x.action) + (x.detail ? ": " + detail(x.detail) : ""))));
-  if (!logItems.length) $("logList").replaceChildren(cell("li", T("Noch keine Einträge.")));
+  const plain = t => t.normalize("NFKC").toLowerCase(), wanted = plain($("logSearch").value.trim());
+  const found = logItems.filter(x => !wanted || plain(who(x) + " " + x.who.split("@")[0] + " " + x.detail).includes(wanted)).slice(0, 200);
+  $("logList").replaceChildren(...found.map(x => cell("li", new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}) + " · " + who(x) + " · " + T(x.action) + (x.detail ? ": " + detail(x.detail) : ""))));
+  if (!found.length) $("logList").replaceChildren(cell("li", T(wanted ? "Keine Treffer." : "Noch keine Einträge.")));
 }
 async function loadLog() {
   if (!isHead()) return;
   try {
-    logItems = (await listEntries("log", await cloudToken())).sort((a, b) => a.at < b.at ? 1 : -1).slice(0, 200);
+    logItems = (await listEntries("log", await cloudToken())).sort((a, b) => a.at < b.at ? 1 : -1);
     renderLog();
   } catch { $("logList").replaceChildren(cell("li", T("Das Protokoll konnte nicht geladen werden."))); }
 }
@@ -5985,7 +5993,7 @@ function openSub(key) {
 function initOnlineAdmin() {
   $("accessAdd").onclick = addAccess; $("accessAll").onclick = addAllAccess; renderAccess();
   for (const b of $("adminNav").children) b.onclick = () => openSub(b.dataset.open);
-  $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => { openSub("head"); loadLog(); };
+  $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => openSub("head"); $("logBtn").onclick = () => { $("logSearch").value = ""; openSub("log"); loadLog(); }; $("logSearch").oninput = renderLog;
   $("memberAdd").onclick = () => changeMember($("memberNew").value.trim(), $("memberRank").value, "");
   $("memberRemove").onclick = () => {
     const name = $("memberOld").value, b = $("memberRemove");
