@@ -369,8 +369,10 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #admin{display:flex;flex-direction:column;gap:14px;align-items:center;padding:4px 0 24px}
 #admin h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
 #adminBack{align-self:flex-start;font-size:13px;padding:6px 12px}
-#navGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:1060px}
-#navGrid button{width:100%;min-width:0;margin:0;font-weight:700;padding:10px 6px;font-size:14px;overflow-wrap:anywhere}
+#navGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:1060px}
+#navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
+#navGrid button svg{flex:none}
+#goEvents small{display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 @media (max-width:760px){#navGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}#cover>#todayBtn{max-width:520px}#cover>#eventCard{max-width:520px}}
 #eventCard{box-sizing:border-box;width:100%;max-width:1060px;border:1px solid #f5c451;background:#1b0b33}
 #eventCard>.infobox{border:0;max-width:none;padding:8px 10px}
@@ -382,13 +384,10 @@ main.onevents>:not(header):not(#events),main:not(.onevents)>#events{display:none
 #events{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin:0 auto;padding-bottom:24px}
 #events h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
 #eventsBack{align-self:flex-start;font-size:13px;padding:6px 12px}
-#goEvents{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:10px 24px;flex:none;font-size:18px;font-weight:700;color:#f5c451;border:2px solid #f5c451}
 main.onhub>:not(header):not(#hub),main:not(.onhub)>#hub{display:none!important}
 #hub{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #hub h2{margin:0}
 #hubBack{align-self:flex-start;font-size:13px;padding:6px 12px}
-#navGrid #goHub{grid-column:1/-1}
-#goEvents small{display:block;font-size:12px;font-weight:400;color:#fff}
 #leadList summary{cursor:pointer;margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#cbb8ee}
 #leadList details .ranks{margin-top:8px}
 #weekList time small{display:block;font-size:11px;font-weight:400;color:#cbb8ee}
@@ -463,15 +462,15 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <h2 id="leadTitle">Gildenleitung</h2>
         <div id="leadList"></div>
       </section>
-      <button type="button" id="goEvents"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
 <nav id="navGrid">
-      <button type="button" id="goNew">Neu in der Gilde</button>
-      <button type="button" id="goGuides">Guides</button>
-      <button type="button" id="goGilde">Gilde</button>
-      <button type="button" id="goPlanGvg">Wochenplan GVG</button>
-      <button type="button" id="goPlanSvs">Wochenplan SVS</button>
-      <button type="button" id="goPlanShadow">Infos Schattenfront</button>
-      <button type="button" id="goHub">Gildenzentrale</button>
+      <button type="button" id="goEvents"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
+      <button type="button" id="goNew"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 7v6M16 10h6"/></svg><span>Neu in der Gilde</span></button>
+      <button type="button" id="goGuides"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-2-6-2-9-1v14c3-1 7-1 9 1 2-2 6-2 9-1V5c-3-1-7-1-9 1zM12 6v14"/></svg><span>Guides</span></button>
+      <button type="button" id="goGilde"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Gilde</span></button>
+      <button type="button" id="goPlanGvg"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11 11M20 4L9 15M6 14l4 4-4 3-3-3zM18 14l-4 4 4 3 3-3z"/></svg><span>Wochenplan GVG</span></button>
+      <button type="button" id="goPlanSvs"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span>Wochenplan SVS</span></button>
+      <button type="button" id="goPlanShadow"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg><span>Infos Schattenfront</span></button>
+      <button type="button" id="goHub"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4c0 3 1.500 4 3.500 4M17 6h3c0 3-1.500 4-3.500 4M12 14v4M8 21h8M9 18h6"/></svg><span>Gildenzentrale</span></button>
     </nav>
     <button type="button" id="todayBtn" hidden></button>
   </section>
