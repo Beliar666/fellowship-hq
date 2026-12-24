@@ -295,7 +295,6 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 #weekBox summary{cursor:pointer;font-weight:700;color:#f5c451}
 #weekList{list-style:none;margin:10px 0 0;padding:0;text-align:left}
 #weekList li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;padding:6px 0;border-top:1px solid #4a2d75}
-#nextBox .row{justify-content:center;margin-top:8px}
 #memberSearch{display:block;width:100%;box-sizing:border-box;margin:0 0 10px;padding:10px;font:inherit}
 .members{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .members div{border:1px solid var(--line);padding:8px 3px;text-align:center;min-width:0}
@@ -342,10 +341,6 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 main:not(.oncover) header{--pic:110px}
 @media (max-width:760px){
 main:not(.oncover) header{--pic:64px}
-#cover>.covergrid,#cover>.planlinks{display:contents}
-#cover>.covergrid>button,#cover>.planlinks>button,#goGuides,#goGilde,#goNew,#todayBtn{width:100%;max-width:520px}
-#todayBtn{order:8}#goGuides,#goGilde,#goNew{order:7}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
-#cover>.planlinks>button{margin:-8px 0 8px}
 }
 @media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
 
@@ -354,11 +349,22 @@ main:not(.oncover) header{--pic:64px}
 /* QR-Code zum Teilen */
 #lockBox{box-sizing:border-box;width:min(320px,calc(100vw - 32px));padding:20px;border:1px solid #f5c451;background:#1b0b33;color:#fff;text-align:center}
 #lockBox::backdrop{background:rgba(5,0,12,.8)}
+main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!important}
+#admin{display:flex;flex-direction:column;gap:14px;align-items:center;padding:4px 0 24px}
+#admin h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
+#adminBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+#navGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:1060px}
+#navGrid button{width:100%;min-width:0;margin:0;font-weight:700;padding:10px 6px;font-size:14px;overflow-wrap:anywhere}
+@media (max-width:760px){#navGrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}#cover>#todayBtn{max-width:520px}#cover>#eventCard{max-width:520px}}
+#eventCard{box-sizing:border-box;width:100%;max-width:1060px;border:1px solid #f5c451;background:#1b0b33}
+#eventCard>.infobox{border:0;max-width:none;padding:8px 10px}
+#eventCard>#weekBox{border-top:1px solid #4a2d75}
+#nextBox .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
+#nextBox .actions button{font-size:13px;padding:6px 10px}
+#nextBox .actions .row{margin:0}
 #lockForm{display:flex;flex-direction:column;align-items:center;gap:10px}
 #lockInput{width:100%;box-sizing:border-box;text-align:center}
 #lockMsg{margin:0;min-height:1.4em}
-main:not(.frei) :is(#goGvg,#goSvs,#goShadow,#coverTitle){display:none!important}
-main:not(.frei) #cover>.planlinks>button{margin:0}
 /* Kopieren nur für Admins */
 main:not(.frei) :is(.copyday,#tomorrowRow){display:none!important}
 main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
@@ -426,10 +432,25 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <h2 id="leadTitle">Gildenleitung</h2>
         <div id="leadList"></div>
       </section>
-      <section id="nextBox" class="infobox"></section>
-      <details id="weekBox" class="infobox"><summary>Die nächsten 7 Tage</summary><ul id="weekList"></ul></details>
+      <div id="eventCard">
+        <section id="nextBox" class="infobox"></section>
+        <details id="weekBox" class="infobox"><summary>Die nächsten 7 Tage</summary><ul id="weekList"></ul></details>
+      </div>
       <section id="newsBox" class="infobox" hidden></section>
-      <h2 id="coverTitle">Wähle deinen Modus</h2>
+<nav id="navGrid">
+      <button type="button" id="goNew">Neu in der Gilde</button>
+      <button type="button" id="goGuides">Guides</button>
+      <button type="button" id="goGilde">Gilde</button>
+      <button type="button" id="goPlanGvg">Wochenplan GVG</button>
+      <button type="button" id="goPlanSvs">Wochenplan SVS</button>
+      <button type="button" id="goPlanShadow">Infos Schattenfront</button>
+    </nav>
+    <button type="button" id="todayBtn" hidden></button>
+  </section>
+
+  <section id="admin" aria-labelledby="coverTitle">
+    <button type="button" id="adminBack">← Startseite</button>
+    <h2 id="coverTitle">Wähle deinen Modus</h2>
     <div class="covergrid">
       <button type="button" id="goGvg">
         <span class="wk" id="wk-gvg"></span>
@@ -459,15 +480,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <span class="cta">Öffnen →</span>
       </button>
     </div>
-    <div class="planlinks">
-      <button type="button" id="goPlanGvg">Wochenplan GVG</button>
-      <button type="button" id="goPlanSvs">Wochenplan SVS</button>
-      <button type="button" id="goPlanShadow">Infos Schattenfront</button>
-    </div>
-    <button type="button" id="goNew">Neu in der Gilde</button>
-    <button type="button" id="goGuides">Guides</button>
-    <button type="button" id="goGilde">Gilde</button>
-    <button type="button" id="todayBtn" hidden></button>
+    <button type="button" id="adminLock">Admin sperren</button>
   </section>
 
   <section id="guides" aria-labelledby="guidesTitle">
@@ -4949,7 +4962,7 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) { renderStart(); renderLead(); } window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.remove("onadmin"); document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) { renderStart(); renderLead(); } window.scrollTo(0, 0); }
 let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
@@ -5042,8 +5055,8 @@ function renderNext() {
   const left = min <= 0 ? T("läuft jetzt") : (d ? d + " d " : "") + (h ? h + " h " : "") + min % 60 + " min";
   const b = cell("button", T("Events in den Kalender")); b.type = "button"; b.id = "calBtn";
   b.onclick = () => saveFile(calendarFile(), "Fellowship-HQ-Events.ics");
-  $("nextBox").replaceChildren(cell("h3", T("Nächstes Event")), cell("p", e.name), cell("p", left, "big"),
-    cell("p", t.toISOString().slice(11, 16) + " UTC"), b);
+  const actions = cell("div", "", "actions"); actions.append(b);
+  $("nextBox").replaceChildren(cell("h3", T("Nächstes Event")), cell("p", e.name + " · " + t.toISOString().slice(11, 16) + " UTC"), cell("p", left, "big"), actions);
   const nextBox = $("nextBox");
   if (nextBox.dataset.key !== lang + e.name + t.getTime() || !remind.firstChild) {
     nextBox.dataset.key = lang + e.name + t.getTime();
@@ -5051,7 +5064,7 @@ function renderNext() {
     const day = diff < 2 ? new Intl.RelativeTimeFormat(lang, {numeric:"auto"}).format(diff, "day") : t.toLocaleDateString(lang, {weekday:"long", timeZone:"UTC"});
     remind.replaceChildren(copyDayButton("⚔️ " + e.name + ": " + day + ", " + t.toISOString().slice(11, 16) + " UTC", "Erinnerung kopieren"));
   }
-  nextBox.append(remind);
+  actions.append(remind);
   renderWeek(now);
   const news = NEWS.filter(n => Date.parse(n.until) > now.getTime());
   $("newsBox").hidden = !news.length;
@@ -5114,10 +5127,18 @@ for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"
 /* Admin-Knopf oben rechts: zeigt GVG, SVS und Schattenfront, erneutes Tippen sperrt wieder */
 function renderAdmin() {
   document.querySelector("main").classList.toggle("frei", unlocked);
-  $("adminBtn").textContent = unlocked ? T("Admin sperren") : "Admin";
+  $("adminBtn").textContent = "Admin";
+}
+function showAdmin() {
+  const main = document.querySelector("main");
+  renderStart(); main.classList.remove("oncover", "onplan", "onguides", "ongilde"); main.classList.add("onadmin"); window.scrollTo(0, 0);
 }
 $("adminBtn").onclick = () => {
-  if (!unlocked) { $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockBox").showModal(); return; }
+  if (unlocked) return showAdmin();
+  $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockBox").showModal();
+};
+$("adminBack").onclick = () => showCover(true);
+$("adminLock").onclick = () => {
   unlocked = false;
   try { localStorage.removeItem(KEY + "-frei"); } catch {}
   renderAdmin(); showCover(true);
@@ -5128,9 +5149,9 @@ $("lockForm").onsubmit = async e => {
   if (await lockHash($("lockInput").value.trim().toUpperCase()) !== LOCK_HASH) { $("lockMsg").textContent = T("Falsches Passwort."); $("lockInput").select(); return; }
   unlocked = true;
   try { localStorage.setItem(KEY + "-frei", LOCK_HASH); } catch {}
-  $("lockBox").close(); renderAdmin();
+  $("lockBox").close(); renderAdmin(); showAdmin();
 };
-$("home").onclick = () => showCover(true);
+$("home").onclick = () => unlocked ? showAdmin() : showCover(true);
 
 /* Sprachen */
 const nodes = [], attrs = [];
