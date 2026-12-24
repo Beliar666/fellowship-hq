@@ -5548,7 +5548,7 @@ async function lockHash(text) {
   return [...new Uint8Array(bits)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 /* Online-Speicher (nur in der Web-App): Firebase prüft das Admin-Passwort */
-const CLOUD = {"key":"AIzaSyCs7zNBta0C0u29h9Hfpr_Sxi0YT5Fg5CQ","project":"frontier-fellowship-hq","email":"admin@fellowship-hq.app"};
+const CLOUD = {"key":"AIzaSyCs7zNBta0C0u29h9Hfpr_Sxi0YT5Fg5CQ","project":"frontier-fellowship-hq","email":"head-admin-beliar666@fellowship-hq.app"};
 const signKey = () => "-cloud-" + (CLOUD ? CLOUD.project : "");
 const cloudGet = k => { try { return localStorage.getItem(KEY + k) || ""; } catch { return ""; } };
 const cloudPut = (k, v) => { try { v ? localStorage.setItem(KEY + k, v) : localStorage.removeItem(KEY + k); } catch {} };
