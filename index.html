@@ -254,7 +254,11 @@ main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!importa
 #planBack{align-self:flex-start;font-size:13px;padding:6px 12px}
 /* Guides: Knopf klappt die Liste auf, jeder Titel sein Textfeld */
 #goGuides{width:100%;max-width:1060px;font-weight:700}
-#guideBox{width:100%;max-width:1060px;display:flex;flex-direction:column;gap:8px}
+main.onguides>:not(header):not(#guides),main:not(.onguides)>#guides{display:none!important}
+#guides{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
+#guides h2{margin:0}
+#guidesBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+#guideBox{display:flex;flex-direction:column;gap:8px}
 #guideBox p{margin:0;text-align:center;color:var(--muted)}
 #guideBox details{border:1px solid var(--line);background:var(--card);min-width:0}
 #guideBox summary{cursor:pointer;padding:10px 12px;font-weight:700;color:var(--accent);overflow-wrap:anywhere}
@@ -298,8 +302,8 @@ main:not(.oncover) header{--pic:110px}
 @media (max-width:760px){
 main:not(.oncover) header{--pic:64px}
 #cover>.covergrid,#cover>.planlinks{display:contents}
-#cover>.covergrid>button,#cover>.planlinks>button,#goGuides,#guideBox,#todayBtn{width:100%;max-width:520px}
-#todayBtn{order:9}#goGuides{order:7}#guideBox{order:8}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
+#cover>.covergrid>button,#cover>.planlinks>button,#goGuides,#todayBtn{width:100%;max-width:520px}
+#todayBtn{order:8}#goGuides{order:7}#goGvg{order:1}#goPlanGvg{order:2}#goSvs{order:3}#goPlanSvs{order:4}#goShadow{order:5}#goPlanShadow{order:6}
 #cover>.planlinks>button{margin:-8px 0 8px}
 }
 @media (max-width:420px){.tabs{grid-auto-columns:auto}.tabs button{font-size:11px;padding-left:1px;padding-right:1px}}
@@ -413,9 +417,14 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
       <button type="button" id="goPlanSvs">Wochenplan SVS</button>
       <button type="button" id="goPlanShadow">Infos Schattenfront</button>
     </div>
-    <button type="button" id="goGuides" aria-expanded="false" aria-controls="guideBox">Guides</button>
-    <div id="guideBox" hidden></div>
+    <button type="button" id="goGuides">Guides</button>
     <button type="button" id="todayBtn" hidden></button>
+  </section>
+
+  <section id="guides" aria-labelledby="guidesTitle">
+    <button type="button" id="guidesBack">← Startseite</button>
+    <h2 id="guidesTitle">Guides</h2>
+    <div id="guideBox"></div>
   </section>
 
   <section id="plan" aria-labelledby="planTitle">
@@ -4884,7 +4893,7 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan"); if (on) renderStart(); window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides"); if (on) renderStart(); window.scrollTo(0, 0); }
 let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
@@ -4903,11 +4912,9 @@ function renderGuides() {
     return d;
   }));
 }
-$("goGuides").onclick = () => {
-  const open = $("guideBox").hidden;
-  if (open) renderGuides();
-  $("guideBox").hidden = !open; $("goGuides").setAttribute("aria-expanded", String(open));
-};
+function showGuides(on) { const main = document.querySelector("main"); if (on) renderGuides(); main.classList.toggle("onguides", on); main.classList.toggle("oncover", !on); window.scrollTo(0, 0); }
+$("goGuides").onclick = () => showGuides(true);
+$("guidesBack").onclick = () => showGuides(false);
 /* Sperre für die drei Modi (R4/R5). Nur ein Sichtschutz: die Seite läuft komplett im Browser. */
 const LOCK_HASH = "ba20b7bc93fabf3f3a78a3e9bbc4d2b6baca266a441e7420ecbc42fd5552e1d5";
 async function lockHash(text) {
