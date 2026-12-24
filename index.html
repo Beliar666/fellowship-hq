@@ -396,6 +396,13 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 @media (max-width:760px){#memberBox{max-width:520px}}
 #signupList p{margin:4px 0;overflow-wrap:anywhere}
 #cloudAdmin select{max-width:100%;min-width:0}
+#adminNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+#adminNav button{min-height:56px}
+#subBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+#adminNav[hidden],#subBack[hidden]{display:none}
+#cloudAdmin section[data-sub]:not(.open){display:none}
+#admin.sub>:not(#cloudAdmin){display:none!important}
+#admin.sub #cloudAdmin>:not(.open):not(#subBack):not(#cloudMsg){display:none}
 .showpw{display:flex!important;flex-direction:row!important;justify-content:center;align-items:center;gap:8px;margin:6px 0;cursor:pointer}.showpw input{width:18px;height:18px;margin:0;flex:none}
 #gvgTime,#svsTime,#sfTime{white-space:pre-line;display:block;font-size:11px;font-weight:400;color:#fff;margin-top:2px}
 #navGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
@@ -539,6 +546,8 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
       </button>
     </div>
     <div id="cloudAdmin" hidden>
+      <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
+      <nav id="adminNav"><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button></nav>
       <section class="infobox"><h3>Ankündigung schreiben</h3>
         <textarea id="newsText" rows="4" maxlength="600" placeholder="Text für alle auf der Startseite"></textarea>
         <textarea id="newsTextEn" rows="3" maxlength="600" placeholder="Englisch (freiwillig) – sehen alle mit anderer Sprache"></textarea>
@@ -552,17 +561,17 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
         <textarea id="guideTextEn" rows="4" maxlength="5000" placeholder="Text auf Englisch (freiwillig)"></textarea>
         <button type="button" id="guideSave">Guide speichern</button>
         <ul id="guideList" class="cllist"></ul></section>
-      <section class="infobox"><h3 id="signupTitle">Schattenfront-Anmeldungen</h3>
+      <section class="infobox" data-sub="signup"><h3 id="signupTitle">Schattenfront-Anmeldungen</h3>
         <div id="signupList"></div>
         <button type="button" id="signupTake">In die Aufstellung übernehmen</button></section>
-      <section class="infobox"><h3>Aufstellung für Member</h3>
+      <section class="infobox" data-sub="lineup"><h3>Aufstellung für Member</h3>
         <div class="row"><button type="button" id="lineupPublish">Veröffentlichen</button><button type="button" id="lineupHide">Zurückziehen</button></div></section>
-      <section class="infobox"><h3>Abwesenheiten</h3><ul id="absenceList" class="cllist"></ul></section>
-      <section class="infobox"><h3>Mitglieder pflegen</h3>
+      <section class="infobox" data-sub="absence"><h3>Abwesenheiten</h3><ul id="absenceList" class="cllist"></ul></section>
+      <section class="infobox" data-sub="members"><h3>Mitglieder pflegen</h3>
         <input type="text" id="memberNew" maxlength="40" placeholder="Name (neu oder Rang ändern)" autocapitalize="off">
         <div class="row"><select id="memberRank" aria-label="Rang"><option>R1</option><option>R2</option><option selected>R3</option><option>R4</option><option>R5</option></select><button type="button" id="memberAdd">Speichern</button></div>
         <div class="row"><select id="memberOld" aria-label="Mitglied"></select><button type="button" id="memberRemove">Entfernen</button></div></section>
-      <section class="infobox"><h3>Frühere Stände</h3>
+      <section class="infobox" data-sub="history"><h3>Frühere Stände</h3>
         <select id="historyPick" aria-label="Früherer Stand"></select>
         <button type="button" id="historyRestore">Diesen Stand zurückholen</button></section>
       <section class="infobox"><h3>Automatischer Abgleich</h3>
@@ -5659,7 +5668,15 @@ async function keepHistory(name, part, token) {
   await cloudWrite("admin/history", {items:next}, token);
   adminData.history = next; renderAdminData();
 }
+function openSub(key) {
+  $("admin").classList.toggle("sub", !!key);
+  for (const x of document.querySelectorAll("#cloudAdmin section[data-sub]")) x.classList.toggle("open", x.dataset.sub === key);
+  $("adminNav").hidden = !!key; $("subBack").hidden = !key; $("cloudMsg").textContent = "";
+  window.scrollTo(0, 0);
+}
 function initOnlineAdmin() {
+  for (const b of $("adminNav").children) b.onclick = () => openSub(b.dataset.open);
+  $("subBack").onclick = () => openSub("");
   $("memberAdd").onclick = () => changeMember($("memberNew").value.trim(), $("memberRank").value, "");
   $("memberRemove").onclick = () => {
     const name = $("memberOld").value, b = $("memberRemove");
@@ -5721,6 +5738,7 @@ function renderAdmin() {
 }
 function showAdmin() {
   const main = document.querySelector("main");
+  if (CLOUD) openSub("");
   renderStart(); main.classList.remove("oncover", "onplan", "onguides", "ongilde"); main.classList.add("onadmin"); window.scrollTo(0, 0);
 }
 $("adminBtn").onclick = () => {
