@@ -547,14 +547,14 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
     </div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
-      <nav id="adminNav"><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button></nav>
-      <section class="infobox"><h3>Ankündigung schreiben</h3>
+      <nav id="adminNav"><button type="button" data-open="news"><span aria-hidden="true">📣</span> Ankündigungen</button><button type="button" data-open="guide"><span aria-hidden="true">📘</span> Guide hinzufügen</button><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button></nav>
+      <section class="infobox" data-sub="news"><h3>Ankündigung schreiben</h3>
         <textarea id="newsText" rows="4" maxlength="600" placeholder="Text für alle auf der Startseite"></textarea>
         <textarea id="newsTextEn" rows="3" maxlength="600" placeholder="Englisch (freiwillig) – sehen alle mit anderer Sprache"></textarea>
         <label class="cl">Sichtbar bis <input type="date" id="newsUntil"></label>
         <button type="button" id="newsSave">Veröffentlichen</button>
         <ul id="newsList" class="cllist"></ul></section>
-      <section class="infobox"><h3>Guide hinzufügen</h3>
+      <section class="infobox" data-sub="guide"><h3>Guide hinzufügen</h3>
         <input type="text" id="guideTitle" maxlength="60" placeholder="Titel">
         <textarea id="guideText" rows="6" maxlength="5000" placeholder="Text des Guides"></textarea>
         <input type="text" id="guideTitleEn" maxlength="60" placeholder="Titel auf Englisch (freiwillig)">
