@@ -362,6 +362,11 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #nextBox .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:6px}
 #nextBox .actions button{font-size:13px;padding:6px 10px}
 #nextBox .actions .row{margin:0}
+main.onevents>:not(header):not(#events),main:not(.onevents)>#events{display:none!important}
+#events{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin:0 auto;padding-bottom:24px}
+#events h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
+#eventsBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+#goEvents{display:flex;align-items:center;justify-content:center;width:46px;height:46px;padding:0;flex:none}
 #lockForm{display:flex;flex-direction:column;align-items:center;gap:10px}
 #lockInput{width:100%;box-sizing:border-box;text-align:center}
 #lockMsg{margin:0;min-height:1.4em}
@@ -428,15 +433,12 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
   </header>
 
   <section id="cover" aria-labelledby="coverTitle">
+      <section id="newsBox" class="infobox" hidden></section>
     <section id="leadPanel" aria-labelledby="leadTitle">
         <h2 id="leadTitle">Gildenleitung</h2>
         <div id="leadList"></div>
       </section>
-      <div id="eventCard">
-        <section id="nextBox" class="infobox"></section>
-        <details id="weekBox" class="infobox"><summary>Die nächsten 7 Tage</summary><ul id="weekList"></ul></details>
-      </div>
-      <section id="newsBox" class="infobox" hidden></section>
+      <button type="button" id="goEvents"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button>
 <nav id="navGrid">
       <button type="button" id="goNew">Neu in der Gilde</button>
       <button type="button" id="goGuides">Guides</button>
@@ -481,6 +483,15 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
       </button>
     </div>
     <button type="button" id="adminLock">Admin sperren</button>
+  </section>
+
+  <section id="events" aria-labelledby="eventsTitle">
+    <button type="button" id="eventsBack">← Startseite</button>
+    <h2 id="eventsTitle">Events</h2>
+      <div id="eventCard">
+        <section id="nextBox" class="infobox"></section>
+        <details id="weekBox" class="infobox"><summary>Die nächsten 7 Tage</summary><ul id="weekList"></ul></details>
+      </div>
   </section>
 
   <section id="guides" aria-labelledby="guidesTitle">
@@ -4962,7 +4973,7 @@ $("modeShadow").onclick = () => setMode("shadow");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
-function showCover(on) { document.querySelector("main").classList.remove("onadmin"); document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) { renderStart(); renderLead(); } window.scrollTo(0, 0); }
+function showCover(on) { document.querySelector("main").classList.remove("onadmin", "onevents"); document.querySelector("main").classList.toggle("oncover", on); if (on) document.querySelector("main").classList.remove("onplan", "onguides", "ongilde"); if (on) { renderStart(); renderLead(); } window.scrollTo(0, 0); }
 let planGame = "gvg";
 function showPlan(on) { const main = document.querySelector("main"); main.classList.toggle("onplan", on); main.classList.toggle("oncover", !on); renderStart(); window.scrollTo(0, 0); }
 $("goPlanGvg").onclick = () => { planGame = "gvg"; showPlan(true); };
@@ -5087,6 +5098,7 @@ function searchMembers() {
 function renderExtras() {
   renderNext();
   if (document.querySelector("main").classList.contains("onguides")) renderGuides();
+  for (const k of ["title", "aria-label"]) $("goEvents").setAttribute(k, T("Nächstes Event"));
   $("memberSearch").placeholder = T("Member suchen"); $("memberSearch").setAttribute("aria-label", T("Member suchen"));
 }
 $("memberSearch").oninput = searchMembers;
@@ -5137,6 +5149,12 @@ $("adminBtn").onclick = () => {
   if (unlocked) return showAdmin();
   $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockBox").showModal();
 };
+function showEvents() {
+  const main = document.querySelector("main"); renderNext(); $("weekBox").open = true;
+  main.classList.remove("oncover"); main.classList.add("onevents"); window.scrollTo(0, 0);
+}
+$("goEvents").onclick = showEvents;
+$("eventsBack").onclick = () => showCover(true);
 $("adminBack").onclick = () => showCover(true);
 $("adminLock").onclick = () => {
   unlocked = false;
