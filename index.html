@@ -481,6 +481,13 @@ header #lang{max-width:148px;padding:0 10px 0 36px;align-self:center;cursor:poin
 .topright{flex-wrap:nowrap}
 .topright .langwrap{order:-1}
 @media (max-width:420px){header #shareBtn{width:40px;padding:0;gap:0;justify-content:center;font-size:0}#shareBtn::before{width:19px;height:19px}header #adminBtn{padding:0 11px;gap:5px}header #lang{max-width:140px}}
+/* Knöpfe mittig über den beiden Bildern */
+body header{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"share . lang" "leader logo creator" "text text text"}
+body header #adminBtn{grid-area:share;justify-self:center;align-self:center;max-width:100%}
+body header .topright{grid-area:lang;grid-column:3;justify-self:center;align-self:center;justify-content:center;max-width:100%}
+body header .leader,body header .creator{justify-self:center}
+@media (max-width:640px){body header .topright{flex-direction:column;gap:6px}body header .topright .langwrap{order:0}body header #shareBtn,body header #lang{height:36px}body header #shareBtn{width:36px}.langwrap::before{top:10px;left:10px}body header #lang{max-width:100%;width:112px;padding:0 2px 0 30px;font-size:12px}body header #adminBtn{flex-direction:column;justify-content:center;gap:6px;height:78px;width:100%;max-width:112px;border-radius:20px;white-space:normal;text-align:center;line-height:1.15;font-size:12px;letter-spacing:0;padding:4px 2px}body header #adminBtn::before{width:24px;height:24px}}
+@media (max-width:360px){body header #adminBtn{font-size:10.5px}body header #lang{width:96px;font-size:11px;padding-left:26px}.langwrap::before{left:7px}}
 </style>
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
 <style>body{margin:0}[hidden]{display:none!important}</style>
