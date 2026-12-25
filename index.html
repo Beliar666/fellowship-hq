@@ -4090,7 +4090,16 @@ function fixGuilds() {
   }
   save(); render();
 }
+/* Punkte haben ein Tausenderzeichen. Platznummern und Zahlen aus Namen haben keins:
+   steht es bei fast allen Einträgen, bleibt eine kurze Zahl ohne Zeichen leer. */
+function dropRanks(list) {
+  const set = list.map(x => String((x && x.zahl) || "").trim()).filter(Boolean);
+  const grouped = set.filter(v => /^\d{1,3}([.,' ]\d{3})+$/.test(v)).length;
+  if (grouped < 3 || grouped < set.length * .5) return list;
+  return list.map(x => /^\d{1,5}[.)]?$/.test(String((x && x.zahl) || "").trim()) ? {...x, zahl:""} : x);
+}
 function merge(found, at) {
+  found = dropRanks(found);
   for (const x of found) {
     if (!x || typeof x !== "object") continue;
     if (!$("stop").hidden && x.name) readCount++;
