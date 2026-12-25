@@ -3988,6 +3988,7 @@ function render() {
   sync();
   document.querySelector("main").classList.toggle("alldays", view === "all");
   $("delDays").hidden = !daysOn;
+  $("clear").hidden = daysOn; /* dort übernimmt „Tage löschen“ → „Alle“ */
   $("view").value = view;
   const sel = $("guild"), cur = sel.value;
   const guilds = [...new Set(rows.map(r => r.gilde))].sort(cmpText);
