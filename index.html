@@ -508,6 +508,36 @@ body header .leader,body header .creator{justify-self:center}
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
 <style>#delDays summary{cursor:pointer;padding:6px 0}.delgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.delgrid [data-del="all"]{grid-column:1/-1}.delgrid [data-armed]{outline:2px solid #ff6b6b}</style>
 <style>.redobox{display:flex;gap:8px;align-items:center}.redobox input{width:20px;height:20px;flex:none;margin:0}</style>
+<style>.tablearea{display:flex!important;flex-direction:column;gap:14px}
+.side.tools{position:static;max-height:none;overflow:visible}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+@media (min-width:760px){.toolbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.toolbar>button,.toolbar>a.btn,#delDays summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:62px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.25;text-decoration:none;box-sizing:border-box;margin:0;overflow-wrap:anywhere}
+#delDays summary{cursor:pointer;list-style:none;border:1px solid var(--accent);border-color:rgba(160,120,220,.45)}
+#delDays summary::-webkit-details-marker{display:none}
+#delDays[open]{grid-column:1/-1}
+#delDays[open] summary{min-height:0;margin-bottom:8px}
+#delDays .delgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+.tools [hidden],main .tools [hidden]{display:none!important}
+#dedupe{margin-top:8px}
+.uprow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:end}
+@media (min-width:760px){.uprow{grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto}}
+.uprow>label{margin:0}
+.upgo{display:flex;flex-wrap:wrap;gap:8px}
+.upgo button{flex:1 1 auto;min-height:46px}
+.nodata{display:none!important}
+#delDays{display:flex;flex-direction:column;margin:0}
+#delDays:not([open])>summary{flex:1;color:inherit;background:var(--panel,#2e1256)}
+.tools #msg:empty{display:none}
+main.norows .toolbar>.needRows,main.norows .toolbar>#newWeek,main.norows .toolbar>#clear,main.norows .toolbar>#delDays{display:none}
+#undo::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2014%204%209l5-5%27/%3E%3Cpath%20d%3D%27M4%209h10a6%206%200%200%201%200%2012h-3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M9%2014%204%209l5-5%27/%3E%3Cpath%20d%3D%27M4%209h10a6%206%200%200%201%200%2012h-3%27/%3E%3C/svg%3E") center/contain no-repeat}
+#newWeek::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2716%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M16%203v4M8%203v4M3%2011h18M12%2014v4M10%2016h4%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%275%27%20width%3D%2718%27%20height%3D%2716%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M16%203v4M8%203v4M3%2011h18M12%2014v4M10%2016h4%27/%3E%3C/svg%3E") center/contain no-repeat}
+#gsheet::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3%209h18M3%2015h18M10%203v18%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M3%209h18M3%2015h18M10%203v18%27/%3E%3C/svg%3E") center/contain no-repeat}
+#copy::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2712%27%20height%3D%2712%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M16%208V5a1%201%200%200%200-1-1H5a1%201%200%200%200-1%201v10a1%201%200%200%200%201%201h3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%278%27%20y%3D%278%27%20width%3D%2712%27%20height%3D%2712%27%20rx%3D%272%27/%3E%3Cpath%20d%3D%27M16%208V5a1%201%200%200%200-1-1H5a1%201%200%200%200-1%201v10a1%201%200%200%200%201%201h3%27/%3E%3C/svg%3E") center/contain no-repeat}
+#asImage::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%272%27/%3E%3Cpath%20d%3D%27m21%2015-5-5L5%2021%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2718%27%20height%3D%2718%27%20rx%3D%272%27/%3E%3Ccircle%20cx%3D%279%27%20cy%3D%279%27%20r%3D%272%27/%3E%3Cpath%20d%3D%27m21%2015-5-5L5%2021%27/%3E%3C/svg%3E") center/contain no-repeat}
+#clear::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h16M10%2011v6M14%2011v6M5%207l1%2013h12l1-13M9%207V4h6v3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h16M10%2011v6M14%2011v6M5%207l1%2013h12l1-13M9%207V4h6v3%27/%3E%3C/svg%3E") center/contain no-repeat}
+#delDays summary::before{content:"";display:block;flex:none;width:22px;height:22px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h16M10%2011v6M14%2011v6M5%207l1%2013h12l1-13M9%207V4h6v3%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%207h16M10%2011v6M14%2011v6M5%207l1%2013h12l1-13M9%207V4h6v3%27/%3E%3C/svg%3E") center/contain no-repeat}
+</style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -719,18 +749,26 @@ body header .leader,body header .creator{justify-self:center}
       <button id="modeShadow" tabindex="-1" aria-pressed="false">Schattenfront</button>
     </div>
     <p class="muted">Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.</p>
-    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
-      <input type="file" id="files" accept="video/*,image/*" multiple>
-      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
-    </label>
-    <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
-    
+    <div class="uprow">
     <label class="single">Dieser Upload ist von
       <select id="team"><option value="A">Team A 18 UTC</option><option value="B">Team B 23 UTC</option><option value="">Ohne Team</option></select>
     </label>
     <label class="dayUI">Dieser Upload ist von
       <select id="day"><option value="1">Tag 1</option><option value="2">Tag 2</option><option value="3">Tag 3</option><option value="4">Tag 4</option><option value="5">Tag 5</option><option value="6">Tag 6</option></select>
     </label>
+    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
+      <input type="file" id="files" accept="video/*,image/*" multiple>
+      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
+    </label>
+    <div class="upgo">
+      <button class="primary" id="go" disabled>Tabelle erstellen</button>
+      <button id="stop" hidden>Stoppen</button>
+      <button id="reset">Upload zurücksetzen</button>
+      <button id="remark" hidden>Gemerkte Bereiche neu markieren</button>
+    </div>
+    </div>
+    <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
+    
     <p class="muted dayUI" id="dayHint" role="status" hidden></p>
     <label class="dayUI" id="redoRow"><span class="redobox"><input type="checkbox" id="redo"><span>Diesen Tag neu hochladen (alte Werte vorher löschen)</span></span></label>
     <details class="more">
@@ -739,12 +777,6 @@ body header .leader,body header .creator{justify-self:center}
       <input type="text" id="hint">
     </label>
     </details>
-    <div class="row">
-      <button class="primary" id="go" disabled>Tabelle erstellen</button>
-      <button id="stop" hidden>Stoppen</button>
-      <button id="reset">Upload zurücksetzen</button>
-      <button id="remark" hidden>Gemerkte Bereiche neu markieren</button>
-    </div>
     <p class="muted" id="goHint">Wähle zuerst ein Video oder Screenshots aus.</p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <p id="status" role="status"></p>
@@ -773,27 +805,22 @@ body header .leader,body header .creator{justify-self:center}
   </section>
 
   <div class="tablearea">
-  <aside class="box side">
-    <h2>Aktionen</h2>
-    <h3>Bearbeiten</h3>
-    <div class="stack">
+  <aside class="box side tools" aria-label="Aktionen">
+    <div class="toolbar">
       <button id="undo" disabled>Rückgängig</button>
-      <button id="dedupe">Doppelte zusammenführen</button>
       <button id="newWeek">Neue Woche starten</button>
+      <a id="gsheet" class="btn needRows" href="https://sheets.new" target="_blank" rel="noopener">Als Google Sheet speichern</a>
+      <button id="copy" class="needRows">Kopieren</button>
+      <button id="asImage" class="needRows">Ergebnis als Bild</button>
       <button id="clear">Tabelle leeren</button>
       <details id="delDays">
         <summary>Tage löschen</summary>
         <div class="delgrid"><button type="button" data-del="1">Tag 1</button><button type="button" data-del="2">Tag 2</button><button type="button" data-del="3">Tag 3</button><button type="button" data-del="4">Tag 4</button><button type="button" data-del="5">Tag 5</button><button type="button" data-del="6">Tag 6</button><button type="button" data-del="all">Alle</button></div>
       </details>
     </div>
-    <h3 class="needRows">Teilen</h3>
-    <div class="stack needRows">
-      <button id="copy">Kopieren</button>
-      <a id="gsheet" class="btn" href="https://sheets.new" target="_blank" rel="noopener">Als Google Sheet speichern</a>
-      <button id="asImage">Ergebnis als Bild</button>
-    </div>
+    <button id="dedupe" hidden>Doppelte zusammenführen</button>
     <p class="muted" id="msg" role="status"></p>
-    <details><summary>Google Sheet: so geht's</summary><p class="muted">Google Sheet: Der Button kopiert die Tabelle und öffnet ein leeres Sheet. Dort in Zelle A1 einfügen (Strg+V, am Mac Cmd+V, am Handy lange drücken und „Einfügen“).</p></details>
+    <details id="gsheetHow" hidden><summary>Google Sheet: so geht's</summary><p class="muted">Google Sheet: Der Button kopiert die Tabelle und öffnet ein leeres Sheet. Dort in Zelle A1 einfügen (Strg+V, am Mac Cmd+V, am Handy lange drücken und „Einfügen“).</p></details>
   </aside>
 
   <section class="box" id="tableSection">
@@ -3992,6 +4019,7 @@ function render() {
   sync();
   document.querySelector("main").classList.toggle("alldays", view === "all");
   $("delDays").hidden = !daysOn;
+  queueMicrotask(syncTools);
   $("clear").hidden = daysOn; /* dort übernimmt „Tage löschen“ → „Alle“ */
   $("view").value = view;
   const sel = $("guild"), cur = sel.value;
@@ -4505,6 +4533,17 @@ $("reset").onclick = () => {
   $("files").value = ""; $("go").disabled = true;
   $("status").textContent = ""; $("marker").hidden = true;
 };
+function syncTools() {
+  $("dedupe").hidden = !$("dedupe").dataset.armed && !findDuplicates().length;
+  $("reset").hidden = !$("files").files.length && $("stop").hidden;
+  const has = d => rows.some(r => r.d && r.d[d]);
+  for (const o of $("day").options) has(o.value) ? o.label = T("Tag " + o.value) + " ✓" : o.removeAttribute("label");
+  $("redoRow").classList.toggle("nodata", !has($("day").value));
+  if (!has($("day").value)) $("redo").checked = false;
+}
+$("files").addEventListener("change", () => queueMicrotask(syncTools));
+$("day").addEventListener("change", () => syncTools());
+$("reset").addEventListener("click", () => queueMicrotask(syncTools));
 $("files").onchange = () => { $("go").disabled = !$("files").files.length; };
 $("q").oninput = render; $("box").oninput = render; $("boxMode").onchange = render; $("guild").onchange = render; $("teamFilter").onchange = () => { clearReminder(); render(); };
 $("sort").onchange = () => { const [k, d] = $("sort").value.split(":"); sortKey = k; sortDir = +d; render(); };
@@ -4529,6 +4568,7 @@ function applyChests() {
 const safe = v => /^[=+\-@\t\r]/.test(v) && !/^-?[\d.,]+$/.test(v) ? "'" + v : v;
 const tsv = () => table().map(r => r.map(v => safe(v).replace(/[\t\n]/g, " ")).join("\t")).join("\n");
 $("gsheet").onclick = () => {
+  $("gsheetHow").hidden = false;
   const fail = () => { $("msg").textContent = T("Kopieren ist in dieser Ansicht nicht möglich."); };
   try { navigator.clipboard.writeText(tsv()).then(() => { $("msg").textContent = T("Kopiert. Füge die Tabelle im neuen Sheet in Zelle A1 ein."); }, fail); } catch { fail(); }
 };
