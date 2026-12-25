@@ -5815,6 +5815,7 @@ const changeItems = (name, change) => cloudAction(async token => {
   const doc = await cloudRead("public/" + name, token);
   const before = doc && Array.isArray(doc.data.items) ? doc.data.items : name === "news" ? NEWS : [];
   const old = before.map(x => JSON.stringify(x)), items = change(before.slice());
+  if (JSON.stringify(before) !== JSON.stringify(items)) await keepHistory(name, {items:before}, token);
   await cloudWrite("public/" + name, {items}, token);
   const now = items.map(x => JSON.stringify(x)), added = items.find((x, i) => !old.includes(now[i])), gone = old.map(x => JSON.parse(x)).find((x, i) => !now.includes(old[i])), hit = added || gone;
   if (hit) await logAction((name === "news" ? "Ankündigung " : "Guide ") + (added ? "gespeichert" : "gelöscht"), (hit.title || hit.text || "").slice(0, 60), token);
@@ -6145,8 +6146,8 @@ function renderAdminData() {
     li.append(cell("span", x.name + ": " + shortDay(x.from) + " – " + shortDay(x.to)), b); return li;
   }));
   if (!away.length) $("absenceList").replaceChildren(cell("li", T("Niemand abgemeldet.")));
-  const sel = $("historyPick"), cur = sel.value, label = {gvg:"GVG", shadow:T("Schattenfront"), svs:"SVS", extra:T("Aufstellung & Ziele")};
-  sel.replaceChildren(new Option(T(adminData.history.length ? "Stand wählen" : "Noch kein früherer Stand"), ""), ...adminData.history.map(x => new Option(label[x.name] + " · " + new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}), x.at + "|" + x.name)));
+  const sel = $("historyPick"), cur = sel.value;
+  sel.replaceChildren(new Option(T(adminData.history.length ? "Stand wählen" : "Noch kein früherer Stand"), ""), ...adminData.history.map(x => new Option(T(partLabel(x.name)) + " · " + new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}), x.at + "|" + x.name)));
   sel.value = adminData.history.some(x => x.at + "|" + x.name === cur) ? cur : "";
 }
 const ENTRY_PAGES = ["signup", "lineup", "absence"], KEEP_DAYS = 14;
@@ -6167,9 +6168,34 @@ async function loadAccess() {
   try { accessItems = (await listEntries("access", await cloudToken())).map(x => ({...x, id:decodeURIComponent(x.id)})); renderAccess(); renderLog(); } catch {}
 }
 /* vor dem Überschreiben den alten Stand als eigenen Eintrag aufheben: anlegen dürfen alle Admins, löschen nur der Head-Admin */
+async function saveEverything() {
+  const open = {};
+  for (const name of PUBLIC_PARTS) try { const doc = await cloudRead("public/" + name); if (doc && Array.isArray(doc.data.items)) open[name] = doc.data.items; } catch {}
+  const ok = await saveFile(new Blob([JSON.stringify({...allData(), public:open})], {type:"application/json"}), "FF-Sicherung.json");
+  $("cloudMsg").textContent = ok ? T("Sicherung erstellt.") : T("Speichern hat hier nicht geklappt.");
+}
+const PUBLIC_PARTS = ["news", "guides", "lineup", "members"];
+const partLabel = name => ({gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele", news:"Ankündigungen", guides:"Guides", lineup:"Aufstellung für Member", members:"Mitglieder"})[name] || name;
+/* schreibt eine öffentliche Liste und legt vorher den alten Stand zur Seite */
+async function writePublic(name, items, token) {
+  const doc = await cloudRead("public/" + name, token);
+  const before = doc && Array.isArray(doc.data.items) ? doc.data.items : name === "news" ? NEWS : [];
+  if (JSON.stringify(before) !== JSON.stringify(items)) await keepHistory(name, {items:before}, token);
+  await cloudWrite("public/" + name, {items}, token);
+}
+async function restorePublic(name, items) {
+  await cloudAction(async token => {
+    await writePublic(name, items, token);
+    await logAction("Früheren Stand zurückgeholt", partLabel(name), token);
+    if (name === "members") { applyMembers(items); fillMemberPick(); } else { online[name] = items; showOnline(); renderMember(); }
+    $("cloudMsg").textContent = T("Früherer Stand zurückgeholt.");
+  });
+  loadHistory();
+}
 async function keepHistory(name, part, token) {
   const key = signKey() + "-bak-" + name, json = JSON.stringify(part);
-  if (isEmpty(part, name) || json.length > 9e5 || Date.now() - Number(cloudGet(key) || 0) < 6e5) return;
+  const open = PUBLIC_PARTS.includes(name);
+  if ((open ? name !== "members" && !part.items.length : isEmpty(part, name)) || json.length > 9e5 || (!open && Date.now() - Number(cloudGet(key) || 0) < 6e5)) return;
   try {
     const r = await fetch(collUrl("backup"), {method:"POST", headers:{Authorization:"Bearer " + token, "Content-Type":"application/json"}, body:JSON.stringify({fields:{name:{stringValue:name}, json:{stringValue:json}}})});
     if (r.ok) cloudPut(key, String(Date.now()));
@@ -6201,7 +6227,7 @@ function initOnlineAdmin() {
   $("accessAdd").onclick = addAccess; $("accessAll").onclick = addAllAccess; renderAccess();
   for (const b of $("adminNav").children) b.onclick = () => { openSub(b.dataset.open); if (b.dataset.open === "history") loadHistory(); };
   $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => { openSub("head"); loadCode(); };
-  $("passSave").onclick = changePassword; $("saveAll").onclick = () => $("backup").click();
+  $("passSave").onclick = changePassword; $("saveAll").onclick = saveEverything;
   $("codeSave").onclick = () => { const code = cleanCode($("codeInput").value); if (!/^[a-z0-9-]{6,30}$/.test(code)) return void ($("cloudMsg").textContent = T("Der Code braucht 6 bis 30 Buchstaben oder Ziffern.")); saveCode(code); };
   $("codeRemove").onclick = () => saveCode(""); $("logBtn").onclick = () => { $("logSearch").value = ""; openSub("log"); loadLog(); }; $("logSearch").oninput = renderLog;
   $("memberAdd").onclick = () => changeMember($("memberNew").value.trim(), $("memberRank").value, "");
@@ -6215,9 +6241,9 @@ function initOnlineAdmin() {
     sync();
     const items = TEAMS.flatMap(t => [...VAULT_NAMES.map((vault, i) => ({team:t, vault, names:vaultNames(t, i).join(", ")})), {team:t, vault:"Reserve", names:rosterNames(rosters[t + "R"]).join(", ")}]).filter(x => x.names).map(x => ({...x, week:sfDate()}));
     if (!items.length) return $("cloudMsg").textContent = T("Die Aufstellung ist noch leer.");
-    cloudAction(async token => { await cloudWrite("public/lineup", {items}, token); await logAction("Aufstellung veröffentlicht", "", token); online.lineup = items; renderMember(); $("cloudMsg").textContent = T("Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."); });
+    cloudAction(async token => { await writePublic("lineup", items, token); await logAction("Aufstellung veröffentlicht", "", token); online.lineup = items; renderMember(); $("cloudMsg").textContent = T("Aufstellung veröffentlicht. Alle sehen sie auf der Startseite."); });
   };
-  $("lineupHide").onclick = () => cloudAction(async token => { await cloudWrite("public/lineup", {items:[]}, token); await logAction("Aufstellung zurückgezogen", "", token); online.lineup = []; renderMember(); $("cloudMsg").textContent = T("Aufstellung zurückgezogen."); });
+  $("lineupHide").onclick = () => cloudAction(async token => { await writePublic("lineup", [], token); await logAction("Aufstellung zurückgezogen", "", token); online.lineup = []; renderMember(); $("cloudMsg").textContent = T("Aufstellung zurückgezogen."); });
   $("signupTake").onclick = () => {
     let added = 0;
     for (const [t, c] of [["A", "18"], ["B", "23"]]) {
@@ -6236,7 +6262,8 @@ function initOnlineAdmin() {
     if (!entry) return;
     if (b.dataset.sure !== pick) { b.dataset.sure = pick; b.textContent = T("Wirklich zurückholen?"); return; }
     delete b.dataset.sure; b.textContent = T("Diesen Stand zurückholen");
-    takeSection(entry.name, entry.part); renderStart(); cloudToken().then(t => logAction("Früheren Stand zurückgeholt", {gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele"}[entry.name], t)).catch(() => {}); syncLists();
+    if (PUBLIC_PARTS.includes(entry.name)) return void restorePublic(entry.name, entry.part.items);
+    takeSection(entry.name, entry.part); renderStart(); cloudToken().then(t => logAction("Früheren Stand zurückgeholt", partLabel(entry.name), t)).catch(() => {}); syncLists();
     $("cloudMsg").textContent = T("Früherer Stand zurückgeholt.");
   };
 }
@@ -6246,7 +6273,7 @@ async function changeMember(name, rank, gone) {
   await cloudAction(async token => {
     const doc = await cloudRead("public/members", token);
     const items = (doc && Array.isArray(doc.data.items) ? doc.data.items : []).filter(x => x.name !== name).concat({name, rank, gone});
-    await cloudWrite("public/members", {items}, token);
+    await writePublic("members", items, token);
     await logAction(gone ? "Mitglied entfernt" : "Mitglied geändert", gone ? name : name + " (" + rank + ")", token);
     applyMembers(items); fillMemberPick(); $("memberNew").value = "";
     $("cloudMsg").textContent = gone ? T("{name} entfernt.", {name}) : T("{name} steht jetzt unter {rank}.", {name, rank});
