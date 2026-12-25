@@ -4095,7 +4095,7 @@ function merge(found, at) {
     if (!x || typeof x !== "object") continue;
     if (!$("stop").hidden && x.name) readCount++;
     const clean = v => v === null || v === undefined ? "" : String(v).trim();
-    const name = known(clean(x.name)), zahl = clean(x.zahl), gilde = clean(x.gilde), kp = clean(x.kp);
+    const name = known(clean(x.name), clean(x.gilde)), zahl = clean(x.zahl), gilde = clean(x.gilde), kp = clean(x.kp);
     if (!name) continue;
     const old = rows.find(r => r.name.toLowerCase() === name.toLowerCase() && (!r.gilde || !gilde || r.gilde.toLowerCase() === gilde.toLowerCase()));
     const day = at ? at.day : $("day").value, team = at ? at.team : daysOn ? "" : $("team").value;
@@ -4155,7 +4155,7 @@ function vote(list) {
   const groups = [];
   for (const x of list) {
     if (!x || typeof x !== "object" || !clean(x.name)) continue;
-    const e = {name:known(clean(x.name)), zahl:clean(x.zahl), gilde:clean(x.gilde), kp:clean(x.kp)};
+    const e = {name:known(clean(x.name), clean(x.gilde)), zahl:clean(x.zahl), gilde:clean(x.gilde), kp:clean(x.kp)};
     const k = norm(e.name), g = norm(e.gilde);
     /* Ähnlich geschrieben zählt nur bei gleicher Zahl als derselbe Spieler */
     const fold = t => t.replace(/[il1|]/g, "l").replace(/0/g, "o");
@@ -4504,15 +4504,28 @@ function distance(a, b) {
   }
   return row[b.length];
 }
-function memberName(n) {
-  const k = norm(n), list = GUILD.flatMap(g => g.members.map(m => m[0]));
+/* Zeichen, die die Texterkennung gern verwechselt, auf eine Form bringen */
+const lookalike = t => t.replace(/rn/g, "m").replace(/vv/g, "w").replace(/cl/g, "d").replace(/0/g, "o").replace(/[1l]/g, "i").replace(/5/g, "s");
+/* guild: Gildenkürzel aus dem Bild; nur bei eigenen Leuten (FF oder ohne Kürzel) wird großzügiger verglichen */
+function memberName(n, guild) {
+  const list = GUILD.flatMap(g => g.members.map(m => m[0]));
+  const ours = guild !== undefined && (!guild || /ff|frontier|fellow/i.test(guild));
+  const k = norm(ours ? n.replace(/^\s*[\[({【][^\])}】]{1,6}[\])}】]\s*/, "") || n : n);
   const exact = list.find(m => norm(m) === k);
   if (exact) return exact;
-  const max = k.length >= 10 ? 2 : k.length >= 6 ? 1 : 0, digits = t => t.replace(/\D/g, "");
-  const near = max ? list.filter(m => digits(norm(m)) === digits(k) && distance(norm(m), k) <= max) : [];
-  return near.length === 1 ? near[0] : n;
+  const digits = t => t.replace(/\D/g, "");
+  const only = found => found.length === 1 ? found[0] : "";
+  const max = k.length >= 10 ? 2 : k.length >= 6 ? 1 : 0;
+  const near = max ? only(list.filter(m => digits(norm(m)) === digits(k) && distance(norm(m), k) <= max)) : "";
+  if (near || !ours) return near || n;
+  const like = lookalike(k), room = like.length >= 8 ? 2 : like.length >= 5 ? 1 : 0;
+  return only(list.filter(m => lookalike(norm(m)) === like))
+    /* ein verlesenes J, I oder l vor dem Namen */
+    || only(list.filter(m => /^[jil1]/.test(k) && norm(m).length >= 3 && norm(m) === k.slice(1)))
+    || (room ? only(list.filter(m => digits(lookalike(norm(m))) === digits(like) && distance(lookalike(norm(m)), like) <= room)) : "")
+    || n;
 }
-const known = n => { const k = norm(n); return Object.prototype.hasOwnProperty.call(aliases, k) ? aliases[k] : memberName(n); };
+const known = (n, guild) => { const k = norm(n); return Object.prototype.hasOwnProperty.call(aliases, k) ? aliases[k] : memberName(n, guild); };
 function learn(from, to) {
   if (!from || !to || from === to) return;
   for (const k in aliases) if (aliases[k] === from) aliases[k] = to;
