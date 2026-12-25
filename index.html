@@ -507,6 +507,7 @@ body header .leader,body header .creator{justify-self:center}
 </style>
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
 <style>#delDays summary{cursor:pointer;padding:6px 0}.delgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.delgrid [data-del="all"]{grid-column:1/-1}.delgrid [data-armed]{outline:2px solid #ff6b6b}</style>
+<style>.redobox{display:flex;gap:8px;align-items:center}.redobox input{width:20px;height:20px;flex:none;margin:0}</style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -731,6 +732,7 @@ body header .leader,body header .creator{justify-self:center}
       <select id="day"><option value="1">Tag 1</option><option value="2">Tag 2</option><option value="3">Tag 3</option><option value="4">Tag 4</option><option value="5">Tag 5</option><option value="6">Tag 6</option></select>
     </label>
     <p class="muted dayUI" id="dayHint" role="status" hidden></p>
+    <label class="dayUI" id="redoRow"><span class="redobox"><input type="checkbox" id="redo"><span>Diesen Tag neu hochladen (alte Werte vorher löschen)</span></span></label>
     <details class="more">
       <summary>Weitere Optionen</summary>
       <label>Gilde, falls sie nicht in der Liste steht (freiwillig)
@@ -3415,6 +3417,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Diesen Tag neu hochladen (alte Werte vorher löschen)": ["Upload this day again (delete old values first)", "Reîncarcă această zi (șterge întâi valorile vechi)"],
   "{d} gelöscht. Mit „Rückgängig“ holst du es zurück.": ["{d} deleted. Use “Undo” to bring it back.", "{d} șters. Cu „Anulează” îl recuperezi."],
   "Wirklich?": ["Sure?", "Sigur?"],
   "Alle": ["All", "Toate"],
@@ -3720,6 +3723,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Diesen Tag neu hochladen (alte Werte vorher löschen)": ["Retéléverser ce jour (effacer d’abord les anciennes valeurs)", "Volver a subir este día (borrar antes los valores antiguos)", "Ricarica questo giorno (prima elimina i vecchi valori)", "Reenviar este dia (apagar antes os valores antigos)", "Wgraj ten dzień od nowa (najpierw usuń stare wartości)", "Bu günü yeniden yükle (önce eski değerleri sil)", "Загрузить этот день заново (сначала удалить старые значения)", "重新上传这一天（先删除旧数值）", "この日を再アップロード（先に古い値を削除）", "이 날짜 다시 업로드 (기존 값 먼저 삭제)", "Deze dag opnieuw uploaden (eerst oude waarden wissen)"],
   "{d} gelöscht. Mit „Rückgängig“ holst du es zurück.": ["{d} supprimé. « Annuler » le rétablit.", "{d} borrado. Con «Deshacer» lo recuperas.", "{d} eliminato. Con “Annulla” lo recuperi.", "{d} apagado. Use “Desfazer” para recuperar.", "Usunięto: {d}. „Cofnij” przywraca.", "{d} silindi. “Geri al” ile geri getir.", "{d}: удалено. «Отменить» вернёт.", "已删除{d}。点“撤销”可恢复。", "{d}を削除しました。「元に戻す」で復元できます。", "{d} 삭제됨. ‘실행 취소’로 되돌릴 수 있습니다.", "{d} gewist. Met ‘Ongedaan maken’ haal je het terug."],
   "Wirklich?": ["Sûr ?", "¿Seguro?", "Sicuro?", "Certeza?", "Na pewno?", "Emin misin?", "Точно?", "确定？", "本当に？", "정말?", "Zeker?"],
   "Alle": ["Tout", "Todo", "Tutti", "Tudo", "Wszystko", "Tümü", "Все", "全部", "すべて", "전체", "Alles"],
@@ -4115,6 +4119,13 @@ function dropRanks(list) {
 }
 function merge(found, at) {
   found = dropRanks(found);
+  /* „Tag neu hochladen“: erst löschen, wenn wirklich neue Werte gelesen wurden */
+  const had = new Set();
+  if (at && at.fresh && found.some(x => x && String(x.zahl || "").trim())) {
+    remember(); sync();
+    for (const r of rows) { if (r.d[at.day] || r.c[at.day]) had.add(r); delete r.d[at.day]; delete r.c[at.day]; }
+    at.fresh = false; $("redo").checked = false;
+  }
   for (const x of found) {
     if (!x || typeof x !== "object") continue;
     if (!$("stop").hidden && x.name) readCount++;
@@ -4131,6 +4142,7 @@ function merge(found, at) {
     if (!old.d[day]) { if (zahl) old.d[day] = zahl; }
     else if (zahl) takeValue(old, day, zahl);
   }
+  if (had.size) rows = rows.filter(r => !had.has(r) || DAYS.some(d => r.d[d]));
   if (view !== "all") view = $("day").value;
   for (const [a, b] of findDuplicates()) joinRows(a, b);
   save(); render();
@@ -4420,7 +4432,7 @@ async function readNames(files) {
   return out;
 }
 async function run(getFrames, remarkOnly) {
-  const read = [], at = {day:$("day").value, team:daysOn ? "" : $("team").value};
+  const read = [], at = {day:$("day").value, team:daysOn ? "" : $("team").value, fresh:daysOn && $("redo").checked};
   ctl = new AbortController();
   const signal = ctl.signal;
   $("go").disabled = true; $("remark").disabled = true; $("stop").hidden = false; $("bar").hidden = false; $("bar").removeAttribute("value");
@@ -5035,7 +5047,7 @@ $("seasonSort").onchange = $("seasonTeam").onchange = () => renderSeason();
 let dayChosen = false;
 function suggestDay() {
   $("dayHint").hidden = true;
-  if (!daysOn || dayChosen || !rows.length || !$("files").files.length || !$("stop").hidden) return;
+  if (!daysOn || dayChosen || $("redo").checked || !rows.length || !$("files").files.length || !$("stop").hidden) return;
   const next = DAYS.find(d => !rows.some(r => dayValue(r, d) !== null));
   if (!next) return;
   $("day").value = next;
