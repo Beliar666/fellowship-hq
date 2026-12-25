@@ -6272,12 +6272,23 @@ const online = {news:null, guides:null, lineup:null};
 const GUIDE_ORDER = [1, 2, 15, 11, 10, 13, 0, 12, 6, 9, 8, 3, 16, 14]; /* 4 (GVG & SVS) und 6 bis 8 (Events) sind vorerst entfernt */
 const isSlot = g => g.text === "§" && /^§\d+$/.test(g.title);
 function guideSlots(items) {
-  const have = new Set(items.filter(isSlot).map(x => x.title));
+  /* Gelöschte feste Guides fallen auch aus einer gespeicherten Reihenfolge heraus */
+  const out = items.filter(x => !isSlot(x) || GUIDE_ORDER.includes(Number(x.title.slice(1))));
   const slot = n => ({title:"§" + n, text:"§"});
   /* Solange die Admins nichts umsortiert haben, gilt die feste Reihenfolge; eigene Guides folgen dahinter */
-  if (items.filter(isSlot).length <= 1) return GUIDE_ORDER.map(slot).concat(items.filter(x => !isSlot(x)));
-  return GUIDE_ORDER.map(slot).filter(x => !have.has(x.title)).concat(items);
+  if (out.filter(isSlot).length <= 1) return GUIDE_ORDER.map(slot).concat(out.filter(x => !isSlot(x)));
+  /* Neue Guides kommen hinter ihren Vorgänger, nicht an den Anfang */
+  GUIDE_ORDER.forEach((n, i) => {
+    if (out.some(x => x.title === "§" + n)) return;
+    out.splice(i ? out.findIndex(x => x.title === "§" + GUIDE_ORDER[i - 1]) + 1 : 0, 0, slot(n));
+  });
+  return out;
 }
+/* Die Nummer im Titel folgt der angezeigten Reihenfolge */
+const numberedGuides = items => guideSlots(items).map((x, i) => {
+  const g = guideView(x);
+  return g && isSlot(x) ? {...g, title:g.title.replace(/^\d+ · /, String(i + 1).padStart(2, "0") + " · ")} : g;
+});
 /* Eingebaute Guides ohne eigene Sprachfassung: englischer Text mit Übersetzer-Knopf */
 function builtGuide(n) {
   const own = (GUIDES_L[lang] || [])[n], e = GUIDES_L.en[n];
@@ -6302,7 +6313,7 @@ function renderGuideLinks() {
   trRequest(GUIDE_ORDER.map(builtGuide).filter(trNeeded).map(g => [trName(g.title)[2], trFrom(g)]), renderGuideLinks);
 }
 const renderGuides = () => {
-  const list = guideSlots(online.guides || []).map(guideView).filter(Boolean);
+  const list = numberedGuides(online.guides || []).filter(Boolean);
   guideAt.i = Math.min(guideAt.i, list.length - 1);
   renderBook("guideBox", list, guideAt, "Noch keine Guides.");
 };
@@ -6624,9 +6635,9 @@ function showOnline() {
     li.append(cell("span", label(x)), b); return li;
   }));
   list("newsList", online.news || NEWS, x => x.text + " (" + T("bis {d}", {d:x.until.slice(0, 10)}) + ")", x => changeItems("news", items => items.filter(y => y.text !== x.text || y.until !== x.until)));
-  const slots = guideSlots(online.guides || []).filter(guideView);
+  const slots = guideSlots(online.guides || []).filter(guideView), shown = numberedGuides(online.guides || []).filter(Boolean);
   $("guideList").replaceChildren(...slots.map((x, i) => {
-    const li = cell("li", ""), title = isSlot(x) ? guideView(x).title : x.title;
+    const li = cell("li", ""), title = isSlot(x) ? shown[i].title : x.title;
     li.append(cell("span", title));
     for (const [mark, step, label] of [["▲", -1, "Nach oben"], ["▼", 1, "Nach unten"]]) {
       const b = cell("button", mark); b.type = "button"; b.className = "move"; b.setAttribute("aria-label", T(label) + ": " + title);
