@@ -632,9 +632,6 @@ body header .leader,body header .creator{justify-self:center}
         <button type="button" id="saveAll">Alles als Datei sichern</button>
         <select id="historyPick" aria-label="Früherer Stand"></select>
         <button type="button" id="historyRestore">Diesen Stand zurückholen</button></section>
-      <section class="infobox"><h3>Automatischer Abgleich</h3>
-        <p id="syncState" role="status">Die Listen werden mit allen Admins abgeglichen.</p>
-        <button type="button" id="syncUndo" hidden>Überschriebene Listen zurückholen</button></section>
       <p id="cloudMsg" role="status"></p>
     </div>
     <div class="covergrid">
@@ -671,6 +668,9 @@ body header .leader,body header .creator{justify-self:center}
         <span class="cta">Öffnen →</span>
       </button>
     </div>
+      <section class="infobox" id="syncBox" hidden><h3>Automatischer Abgleich</h3>
+        <p id="syncState" role="status">Die Listen werden mit allen Admins abgeglichen.</p>
+        <button type="button" id="syncUndo" hidden>Überschriebene Listen zurückholen</button></section>
       </section>
 
   <section id="events" aria-labelledby="eventsTitle">
@@ -6340,7 +6340,7 @@ function openSub(key) {
 function initOnlineAdmin() {
   $("accessAdd").onclick = addAccess; $("accessAll").onclick = addAllAccess; renderAccess();
   for (const b of $("adminNav").children) b.onclick = () => { openSub(b.dataset.open); if (b.dataset.open === "history") loadHistory(); };
-  $("passBtn").hidden = false; $("passBtn").onclick = () => openSub("pass"); $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => { openSub("head"); loadCode(); };
+  $("syncBox").hidden = false; $("passBtn").hidden = false; $("passBtn").onclick = () => openSub("pass"); $("subBack").onclick = () => openSub(""); $("headBtn").onclick = () => { openSub("head"); loadCode(); };
   $("passSave").onclick = changePassword; $("saveAll").onclick = saveEverything;
   $("codeSave").onclick = () => { const code = cleanCode($("codeInput").value); if (!/^[a-z0-9-]{6,30}$/.test(code)) return void ($("cloudMsg").textContent = T("Der Code braucht 6 bis 30 Buchstaben oder Ziffern.")); saveCode(code); };
   $("codeRemove").onclick = () => saveCode(""); $("logBtn").onclick = () => { $("logSearch").value = ""; openSub("log"); loadLog(); }; $("logSearch").oninput = renderLog;
