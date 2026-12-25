@@ -251,14 +251,14 @@ main.oncover>:not(header):not(#cover),main:not(.oncover)>#cover{display:none!imp
 main.onplan>:not(header):not(#plan),main:not(.onplan)>#plan{display:none!important}
 #plan{display:flex;flex-direction:column;gap:12px}
 #plan h2,#plan p{margin:0}
-#planBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+
 /* Guides: Knopf klappt die Liste auf, jeder Titel sein Textfeld */
 #goGuides{width:100%;max-width:1060px;font-weight:700}
 main.onguides>:not(header):not(#guides),main:not(.onguides)>#guides{display:none!important}
 main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!important}
 #gilde{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #gilde h2{margin:0}
-#gildeBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+
 #goGilde{width:100%;max-width:1060px;font-weight:700}
 /* Gildenleitung auf der Startseite */
 @media (max-width:760px){#cover>#leadPanel{max-width:520px}}
@@ -278,7 +278,7 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 @media (min-width:761px){#leadPanel .ranks .who{font-size:14px}#leadPanel .ranks small{font-size:11px}#leadList .ranks img{width:80px;height:80px}#leadPanel .heads .who.top{font-size:17px}}
 #guides{display:flex;flex-direction:column;gap:12px;width:100%;max-width:1060px;margin:0 auto}
 #guides h2{margin:0}
-#guidesBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+
 .book{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px;align-items:start}
 .book>p{margin:0;grid-column:1/-1;text-align:center;color:var(--muted)}
 .guidenav{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--card);padding:8px;min-width:0}
@@ -337,7 +337,7 @@ main.ongilde>:not(header):not(#gilde),main:not(.ongilde)>#gilde{display:none!imp
 .seg small{display:block;font-size:11px;font-weight:400}
 .covergrid button>.stand{margin-top:auto;font-size:12px;color:var(--muted)}
 .covergrid button>.cta{margin-top:0!important}
-#home{align-self:flex-start;font-size:13px;padding:6px 12px}
+
 .modes{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:8px;max-width:520px}
 .modes button{min-width:0;padding-left:4px;padding-right:4px}
 .modes button[aria-pressed="true"],.modes button[aria-pressed="true"]:hover{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}
@@ -368,6 +368,9 @@ main:not(.oncover) header{--pic:64px}
 main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!important}
 #admin{display:flex;flex-direction:column;gap:14px;align-items:center;padding:4px 0 24px}
 #admin h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
+#planBack,#gildeBack,#guidesBack,#home,#eventsBack,#subBack{align-self:center;display:block;box-sizing:border-box;width:100%;max-width:1060px;min-height:56px;margin-inline:auto;padding:8px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451}
+#subBack[hidden]{display:none}
+@media (max-width:860px){#planBack,#gildeBack,#guidesBack,#home,#eventsBack,#subBack{max-width:520px}}
 .admintop{display:flex;gap:8px;width:100%;max-width:1060px}
 .admintop button{flex:1 1 0;min-width:0;min-height:56px;margin:0;padding:8px 6px;font-size:15px;font-weight:700;line-height:1.25;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
 .headrow{display:flex;gap:8px;width:100%;max-width:1060px}
@@ -449,7 +452,7 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 main.onevents>:not(header):not(#events),main:not(.onevents)>#events{display:none!important}
 #events{display:flex;flex-direction:column;gap:12px;width:100%;max-width:520px;margin:0 auto;padding-bottom:24px}
 #events h2{margin:0;font-size:18px;letter-spacing:.08em;text-align:center}
-#eventsBack{align-self:flex-start;font-size:13px;padding:6px 12px}
+
 #leadList summary{cursor:pointer;margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#cbb8ee}
 #leadList details .ranks{margin-top:8px}
 #weekList time small{display:block;font-size:11px;font-weight:400;color:#cbb8ee}
