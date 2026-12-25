@@ -465,6 +465,20 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
 @media (min-width:1200px){main:not(.oncover){max-width:min(1400px,calc(100% - 360px))}}
 @media (max-width:1199px){.ship{width:clamp(110px,22vw,210px);opacity:.3}}
 @media (prefers-reduced-motion:reduce){.ship{animation:none}}
+
+/* obere Leiste */
+header #shareBtn,header #adminBtn,header #lang{height:40px;box-sizing:border-box;margin:0;border-radius:999px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));background-color:color-mix(in srgb,var(--head) 80%,transparent);clip-path:none;font-size:13px;font-weight:600;letter-spacing:.03em}
+header #shareBtn,header #adminBtn{display:inline-flex;align-items:center;gap:7px;padding:0 14px}
+header #shareBtn:hover,header #adminBtn:hover,header #lang:hover{border-color:var(--accent)}
+#shareBtn::before,#adminBtn::before,.langwrap::before{content:"";width:17px;height:17px;flex:none;background:var(--accent);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+#shareBtn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%2214%22%20y%3D%223%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Crect%20x%3D%223%22%20y%3D%2214%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221%22/%3E%3Cpath%20d%3D%22M14%2014h3v3h-3zM21%2014v.01M21%2021v-3M14%2021h3%22/%3E%3C/svg%3E")}
+#adminBtn{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203l8%203v6c0%205-3.5%208-8%209-4.500-1-8-4-8-9V6z%22/%3E%3Cpath%20d%3D%22M9%2012l2%202%204-4%22/%3E%3C/svg%3E")}
+.langwrap{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Cpath%20d%3D%22M3%2012h18M12%203c3%203%203%2015%200%2018M12%203c-3%203-3%2015%200%2018%22/%3E%3C/svg%3E");position:relative;display:inline-flex}
+.langwrap::before{position:absolute;left:13px;top:12px;pointer-events:none}
+header #lang{max-width:148px;padding:0 10px 0 36px;align-self:center;cursor:pointer}
+.topright{flex-wrap:nowrap}
+.topright .langwrap{order:-1}
+@media (max-width:420px){header #shareBtn{width:40px;padding:0;gap:0;justify-content:center;font-size:0}#shareBtn::before{width:19px;height:19px}header #adminBtn{padding:0 11px;gap:5px}header #lang{max-width:140px}}
 </style>
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -479,7 +493,7 @@ main:not(.frei) #plan{-webkit-user-select:none;user-select:none}
       <p><button id="install" hidden>App installieren</button></p>
     </div>
     <div class="headside">
-      <div class="topright"><button type="button" id="adminBtn">R4 · R5</button><select id="lang" aria-label="Sprache / Language / Limbă"><option value="de">Deutsch</option><option value="en">English</option><option value="ro">Română</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="nl">Nederlands</option></select></div>
+      <div class="topright"><button type="button" id="adminBtn">R4 · R5</button><span class="langwrap"><select id="lang" aria-label="Sprache / Language / Limbă"><option value="de">Deutsch</option><option value="en">English</option><hr><option value="fr">Français</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="it">Italiano</option><option value="ro">Română</option><option value="nl">Nederlands</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option></select></span></div>
       <figure class="leader"><img src="img/130effbb8a1c.jpg" width="520" height="520" alt="FF Clan Leader"></figure>
       <figure class="creator">
       <img src="img/034bc4fdc54c.jpg" alt="Creator: Beliar666">
