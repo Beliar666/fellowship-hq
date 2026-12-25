@@ -6024,7 +6024,7 @@ async function loadLog() {
 /* ---- Name wählen, Passwort ändern, Gildencode ---- */
 function fillWho() {
   const sel = $("lockWho"), last = cloudGet("-zuletzt");
-  sel.replaceChildren(new Option(T("Dein Name"), "?"), new Option("Head-Admin", "@"), ...officers().map(x => new Option(x.name, x.email.split("@")[0])), new Option(T("Anderer Name …"), "*"));
+  sel.replaceChildren(new Option(T("Dein Name"), "?"), new Option("Head-Admin", "@"), ...officers().map(x => new Option(x.name, x.email.split("@")[0])), new Option("Beliar666", "beliar666"), new Option(T("Anderer Name …"), "*"));
   sel.value = [...sel.options].some(o => o.value === last) && last !== "*" ? last : "?";
   sel.onchange();
 }
