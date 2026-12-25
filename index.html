@@ -712,6 +712,17 @@ html body main .side.tools{max-height:none;overflow:visible}
 #calBtn{width:100%;min-height:48px}
 #calBox ul{list-style:none;padding:0;margin:6px 0}#calBox li a{display:block;padding:8px;color:var(--accent)}
 #mineAnswer strong{display:block;font-size:18px;color:#f5c451}#mineAnswer p{margin:4px 0}
+@media (min-width:900px){
+#events{max-width:1100px}
+#events>#eventsBack{align-self:center;width:100%;max-width:520px}
+#events #eventCard{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto 1fr;max-width:1100px}
+#eventCard>#nextBox{grid-column:1;grid-row:1}
+#eventCard>#calBox{grid-column:1;grid-row:2;border-top:1px solid #4a2d75;align-self:start}
+#eventCard>#weekBox{grid-column:2;grid-row:1/3;border-top:0;border-left:1px solid #4a2d75;margin:0}
+#events #weekList{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:10px;align-items:start}
+#events #weekList>li{margin:0}
+#events .calchecks label{min-height:30px}
+}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
