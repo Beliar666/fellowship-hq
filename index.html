@@ -723,6 +723,14 @@ html body main .side.tools{max-height:none;overflow:visible}
 #events #weekList>li{margin:0}
 #events .calchecks label{min-height:30px}
 }
+@media (min-width:900px){
+#plan{max-width:1060px}
+#plan>#planBack{max-width:520px}
+#plan .plangrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+#plan .plangrid>details[open]{grid-column:1/-1;order:1}
+#plan .plangrid>details[open]>:not(summary):not(.copyday):not(textarea){display:block;columns:2;column-gap:36px}
+#plan .plangrid>details[open] li{break-inside:avoid;margin-bottom:6px}
+}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
