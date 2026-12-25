@@ -506,6 +506,7 @@ body header .leader,body header .creator{justify-self:center}
 @media (max-width:360px){body header #adminBtn{font-size:10.5px}body header #lang{width:96px;font-size:11px;padding-left:26px}.langwrap::before{left:7px}}
 </style>
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
+<style>#delDays summary{cursor:pointer;padding:6px 0}.delgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.delgrid [data-del="all"]{grid-column:1/-1}.delgrid [data-armed]{outline:2px solid #ff6b6b}</style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -778,6 +779,10 @@ body header .leader,body header .creator{justify-self:center}
       <button id="dedupe">Doppelte zusammenführen</button>
       <button id="newWeek">Neue Woche starten</button>
       <button id="clear">Tabelle leeren</button>
+      <details id="delDays">
+        <summary>Tage löschen</summary>
+        <div class="delgrid"><button type="button" data-del="1">Tag 1</button><button type="button" data-del="2">Tag 2</button><button type="button" data-del="3">Tag 3</button><button type="button" data-del="4">Tag 4</button><button type="button" data-del="5">Tag 5</button><button type="button" data-del="6">Tag 6</button><button type="button" data-del="all">Alle</button></div>
+      </details>
     </div>
     <h3 class="needRows">Teilen</h3>
     <div class="stack needRows">
@@ -3410,6 +3415,10 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "{d} gelöscht. Mit „Rückgängig“ holst du es zurück.": ["{d} deleted. Use “Undo” to bring it back.", "{d} șters. Cu „Anulează” îl recuperezi."],
+  "Wirklich?": ["Sure?", "Sigur?"],
+  "Alle": ["All", "Toate"],
+  "Tage löschen": ["Delete days", "Șterge zile"],
   "Tabelle „{name}“ gespeichert und unter „Wochen“ abgelegt.": ["Table “{name}” saved and added under “Weeks”.", "Tabelul „{name}” a fost salvat și adăugat la „Săptămâni”."],
   "Nach oben": ["Move up", "Mută în sus"],
   "Nach unten": ["Move down", "Mută în jos"],
@@ -3711,6 +3720,10 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "{d} gelöscht. Mit „Rückgängig“ holst du es zurück.": ["{d} supprimé. « Annuler » le rétablit.", "{d} borrado. Con «Deshacer» lo recuperas.", "{d} eliminato. Con “Annulla” lo recuperi.", "{d} apagado. Use “Desfazer” para recuperar.", "Usunięto: {d}. „Cofnij” przywraca.", "{d} silindi. “Geri al” ile geri getir.", "{d}: удалено. «Отменить» вернёт.", "已删除{d}。点“撤销”可恢复。", "{d}を削除しました。「元に戻す」で復元できます。", "{d} 삭제됨. ‘실행 취소’로 되돌릴 수 있습니다.", "{d} gewist. Met ‘Ongedaan maken’ haal je het terug."],
+  "Wirklich?": ["Sûr ?", "¿Seguro?", "Sicuro?", "Certeza?", "Na pewno?", "Emin misin?", "Точно?", "确定？", "本当に？", "정말?", "Zeker?"],
+  "Alle": ["Tout", "Todo", "Tutti", "Tudo", "Wszystko", "Tümü", "Все", "全部", "すべて", "전체", "Alles"],
+  "Tage löschen": ["Supprimer des jours", "Borrar días", "Elimina giorni", "Apagar dias", "Usuń dni", "Günleri sil", "Удалить дни", "删除天数", "日を削除", "일자 삭제", "Dagen wissen"],
   "Tabelle „{name}“ gespeichert und unter „Wochen“ abgelegt.": ["Tableau « {name} » enregistré et ajouté sous « Semaines ».", "Tabla «{name}» guardada y añadida en «Semanas».", "Tabella “{name}” salvata e aggiunta in “Settimane”.", "Tabela “{name}” salva e adicionada em “Semanas”.", "Tabela „{name}” zapisana i dodana w „Tygodnie”.", "“{name}” tablosu kaydedildi ve “Haftalar” altına eklendi.", "Таблица «{name}» сохранена и добавлена в «Недели».", "表格“{name}”已保存并添加到“周”。", "表「{name}」を保存し、「週」に追加しました。", "표 “{name}”을(를) 저장하고 “주”에 추가했습니다.", "Tabel “{name}” opgeslagen en toegevoegd onder “Weken”."],
   "Nach oben": ["Monter", "Subir", "Sposta su", "Mover para cima", "W górę", "Yukarı taşı", "Вверх", "上移", "上へ", "위로", "Omhoog"],
   "Nach unten": ["Descendre", "Bajar", "Sposta giù", "Mover para baixo", "W dół", "Aşağı taşı", "Вниз", "下移", "下へ", "아래로", "Omlaag"],
@@ -3974,6 +3987,7 @@ function visible() {
 function render() {
   sync();
   document.querySelector("main").classList.toggle("alldays", view === "all");
+  $("delDays").hidden = !daysOn;
   $("view").value = view;
   const sel = $("guild"), cur = sel.value;
   const guilds = [...new Set(rows.map(r => r.gilde))].sort(cmpText);
@@ -4558,6 +4572,28 @@ $("dedupe").onclick = () => {
   for (const [a, b] of pairs) joinRows(a, b);
   disarmDedupe(); save(); render();
   $("msg").textContent = T("{n} Doppelte zusammengeführt.", {n:pairs.length});
+};
+/* Einen einzelnen Tag oder alles löschen (nur GVG und SVS), zur Sicherheit zweimal tippen */
+let delArmed = "", delTimer = 0;
+const delLabel = d => d === "all" ? T("Alle") : T("Tag " + d);
+function disarmDays() {
+  clearTimeout(delTimer); delArmed = "";
+  for (const b of $("delDays").querySelectorAll("[data-del]")) { b.textContent = delLabel(b.dataset.del); delete b.dataset.armed; }
+}
+for (const b of $("delDays").querySelectorAll("[data-del]")) b.onclick = () => {
+  const d = b.dataset.del;
+  if (!$("stop").hidden) { $("msg").textContent = T("Während des Auslesens geht das nicht."); return; }
+  if (delArmed !== d) { disarmDays(); delArmed = d; b.dataset.armed = "1"; b.textContent = T("Wirklich?"); delTimer = setTimeout(disarmDays, 4000); return; }
+  disarmDays(); sync();
+  if (d === "all") rows = [];
+  else rows = rows.filter(r => {
+    if (!r.d[d] && !r.c[d]) return true;
+    delete r.d[d]; delete r.c[d];
+    return DAYS.some(x => r.d[x]); /* Wer nur an diesem Tag Werte hatte, verschwindet ganz */
+  });
+  save(); render();
+  $("day").value = d === "all" ? "1" : d; dayChosen = true; $("dayHint").hidden = true;
+  $("msg").textContent = T("{d} gelöscht. Mit „Rückgängig“ holst du es zurück.", {d:delLabel(d)});
 };
 $("clear").onclick = () => {
   if (!clearArmed) { clearArmed = true; $("clear").textContent = T("Wirklich leeren?"); setTimeout(() => { clearArmed = false; $("clear").textContent = T("Tabelle leeren"); }, 4000); return; }
@@ -6887,7 +6923,7 @@ $("lang").onchange = () => {
   $("doneMsg").hidden = true; translate(); renderAdmin(); renderGuides(); renderGuild(); disarmTables(); disarmSaveWeek(); disarmNewWeek(); disarmDedupe(); disarmWeek(); applyDays(); applyChests(); suggestDay();
   $("msg").textContent = ""; $("weekMsg").textContent = ""; $("backupMsg").textContent = "";
   if ($("stop").hidden) $("status").textContent = "";
-  $("clear").textContent = T("Tabelle leeren"); clearArmed = false;
+  $("clear").textContent = T("Tabelle leeren"); clearArmed = false; disarmDays();
   disarmReset(); disarmLast(); TEAMS.forEach(disarmClearTeam);
 };
 translate();
