@@ -3925,9 +3925,23 @@ try { const v = localStorage.getItem(KEY + "-ansicht"); if (DAYS.includes(v)) vi
 const countChests = v => steps().filter(x => v >= x).length;
 const chests = r => view === "all" ? DAYS.reduce((sum, k) => sum + countChests(num((r.d || {})[k] || "") || 0), 0) : countChests(num(r.zahl) || 0);
 /* r.d = Punkte je Tag, r.c = abweichende Werte je Tag; r.zahl zeigt die gewählte Ansicht */
+/* Platz in der Rangliste: kleine ganze Zahl neben einer viel größeren Punktzahl derselben Person */
+function isRank(small, big) {
+  const a = num(small), b = num(big);
+  return a !== null && b !== null && Number.isInteger(a) && a <= 500 && b >= 1000 && b >= a * 20;
+}
 function prepareRow(r) {
   if (!r.d) { r.d = r.zahl ? {1:r.zahl} : {}; r.c = r.check ? {1:r.check} : {}; }
   if (!r.c) r.c = {};
+  for (const day in r.c) {
+    const seen = String(r.c[day]).split(/ \/ |; /);
+    const best = [r.d[day], ...seen].filter(Boolean).find(v => !seen.some(w => isRank(v, w)) && !isRank(v, r.d[day]));
+    if (!best) continue;
+    const rest = seen.filter(v => !isRank(v, best));
+    if (rest.length === seen.length) continue;
+    r.d[day] = best;
+    if (rest.every(v => num(v) === num(best))) delete r.c[day]; else r.c[day] = rest.join(" / ");
+  }
 }
 function sync() {
   for (const r of rows) {
@@ -4044,7 +4058,8 @@ function render() {
 }
 function takeValue(r, day, value) {
   const prev = r.d[day], a = num(prev), b = num(value);
-  if (a === b) return;
+  if (a === b || isRank(value, prev)) return;
+  if (isRank(prev, value)) { r.d[day] = value; return; }
   r.c[day] = prev + " / " + value;
   if (b !== null && (a === null || b > a)) r.d[day] = value;
 }
@@ -4091,6 +4106,7 @@ function merge(found, at) {
     else if (zahl) takeValue(old, day, zahl);
   }
   if (view !== "all") view = $("day").value;
+  for (const [a, b] of findDuplicates()) joinRows(a, b);
   save(); render();
 }
 
@@ -4146,7 +4162,8 @@ function vote(list) {
   }
   return groups.flatMap(({items}) => {
     const name = top(items.map(i => i.name))[0], gilde = top(items.map(i => i.gilde))[0] || "", kp = top(items.map(i => i.kp))[0] || "";
-    const values = top(items.map(i => i.zahl));   /* Gleichstand: alle weitergeben, dann wird der Wert zum Prüfen markiert */
+    const read = items.map(i => i.zahl);
+    const values = top(read.filter(v => !read.some(w => isRank(v, w))));   /* Gleichstand: alle weitergeben, dann wird der Wert zum Prüfen markiert */
     return (values.length ? values : [""]).map(zahl => ({name, zahl, gilde, kp}));
   });
 }
@@ -4415,10 +4432,34 @@ $("copy").onclick = async () => {
 };
 /* Doppelte: gleicher Name ohne Akzente, Leer- und Sonderzeichen, und passende Gilde */
 const norm = t => { const l = String(t || "").toLowerCase(); return l.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "") || l; };
+/* gleich geschrieben, oder nur ein verlesenes J, I oder l davor und keine widersprechenden Zahlen */
+function samePlayer(a, b) {
+  const x = norm(a.name), y = norm(b.name);
+  if (x === y) return true;
+  const [short, long] = x.length < y.length ? [x, y] : [y, x];
+  if (short.length < 4 || long.length !== short.length + 1 || long.slice(1) !== short || !"jil".includes(long[0])) return false;
+  prepareRow(a); prepareRow(b);
+  return DAYS.every(d => !a.d[d] || !b.d[d] || num(a.d[d]) === num(b.d[d]) || isRank(a.d[d], b.d[d]) || isRank(b.d[d], a.d[d]));
+}
+function joinRows(a, b) {
+  prepareRow(a); prepareRow(b);
+  const members = GUILD.flatMap(g => g.members.map(m => m[0])), x = norm(a.name), y = norm(b.name);
+  if (!members.includes(a.name) && (members.includes(b.name) || y.length < x.length)) a.name = b.name;
+  if (!a.gilde) a.gilde = b.gilde;
+  if (!a.team && b.team) a.team = b.team;
+  if (!a.kp) a.kp = b.kp;
+  for (const d of DAYS) {
+    if (b.c[d]) a.c[d] = b.c[d];
+    if (!b.d[d]) continue;
+    if (!a.d[d]) a.d[d] = b.d[d];
+    else takeValue(a, d, b.d[d]);
+  }
+  rows.splice(rows.indexOf(b), 1);
+}
 function findDuplicates() {
   const kept = [], pairs = [];
   for (const r of rows) {
-    const first = kept.find(k => norm(k.row.name) === norm(r.name) && (!k.guild || !r.gilde || k.guild === norm(r.gilde)));
+    const first = kept.find(k => samePlayer(k.row, r) && (!k.guild || !r.gilde || k.guild === norm(r.gilde)));
     if (!first || !r.name) { kept.push({row:r, guild:r.gilde ? norm(r.gilde) : ""}); continue; }
     if (!first.guild && r.gilde) first.guild = norm(r.gilde);
     pairs.push([first.row, r]);
@@ -4435,19 +4476,7 @@ $("dedupe").onclick = () => {
     $("msg").textContent = pairs.map(([a, b]) => b.name + " → " + a.name).join(", ");
     dedupeTimer = setTimeout(disarmDedupe, 8000); return;
   }
-  for (const [a, b] of pairs) {
-    prepareRow(a); prepareRow(b);
-    if (!a.gilde) a.gilde = b.gilde;
-    if (!a.team && b.team) a.team = b.team;
-    if (!a.kp) a.kp = b.kp;
-    for (const d of DAYS) {
-      if (b.c[d]) a.c[d] = b.c[d];
-      if (!b.d[d]) continue;
-      if (!a.d[d]) a.d[d] = b.d[d];
-      else takeValue(a, d, b.d[d]);
-    }
-    rows.splice(rows.indexOf(b), 1);
-  }
+  for (const [a, b] of pairs) joinRows(a, b);
   disarmDedupe(); save(); render();
   $("msg").textContent = T("{n} Doppelte zusammengeführt.", {n:pairs.length});
 };
@@ -4628,7 +4657,7 @@ function findMarks(all) {
       const raw = String(r.d[d] || "").trim(), v = num(raw);
       if (r.c[d]) m[d] = T("Verschiedene Werte erkannt: ") + r.c[d];
       else if (raw && !/^(\d+|\d{1,3}([.,\s']\d{3})+|\d+([.,]\d+)?\s*(k|m|mio|b|mrd)\.?)$/i.test(raw)) m[d] = T("Zahl hat ein ungewöhnliches Format");
-      else if (v !== null && middle[d] && (v < middle[d] / 50 || v > middle[d] * 20)) m[d] = T("Weicht stark von den anderen ab");
+      else if (v !== null && middle[d] && (v < middle[d] / 200 || v > middle[d] * 50)) m[d] = T("Weicht stark von den anderen ab");
     }
     for (const col in m) if (!all && done.has(checkedKey(r, col))) delete m[col];
     if (Object.keys(m).length) out.set(r, m);
