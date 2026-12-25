@@ -410,6 +410,12 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #adminNav{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
 #adminNav button{min-height:56px}
 #adminNav button[hidden]{display:none}
+#chatDot{color:#ff6b6b}
+#chatList{max-height:52vh;overflow-y:auto;margin-bottom:8px}
+#chatList li{align-items:flex-start}
+#chatList span{white-space:pre-wrap;text-align:left;flex:1}
+#chatList small{display:block;opacity:.7}
+#chatList li.mine{border-left:3px solid #f5c451;padding-left:8px}
 #headBtn[hidden],#logBtn[hidden],#admin:has(#cloudAdmin[hidden]) :is(#headBtn,#logBtn){display:none}
 @media (max-width:860px){#headBtn,#logBtn{max-width:520px}}
 #headBtn,#logBtn{width:100%;max-width:1060px;min-height:56px;border:2px solid #f5c451;color:#f5c451;font-weight:700}
@@ -565,7 +571,7 @@ body header .leader,body header .creator{justify-self:center}
     <button type="button" id="logBtn" hidden><span aria-hidden="true">📜</span> <span>Protokoll</span></button></div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
-      <nav id="adminNav"><button type="button" data-open="news"><span aria-hidden="true">📣</span> Ankündigungen</button><button type="button" data-open="guide"><span aria-hidden="true">📘</span> Guide hinzufügen</button><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button><button type="button" data-open="pass"><span aria-hidden="true">🔑</span> <span>Passwort ändern</span></button></nav>
+      <nav id="adminNav"><button type="button" data-open="chat"><span aria-hidden="true">💬</span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span aria-hidden="true">📣</span> Ankündigungen</button><button type="button" data-open="guide"><span aria-hidden="true">📘</span> Guide hinzufügen</button><button type="button" data-open="signup"><span aria-hidden="true">📝</span> Anmeldungen</button><button type="button" data-open="lineup"><span aria-hidden="true">⚔️</span> Aufstellung</button><button type="button" data-open="absence"><span aria-hidden="true">🌙</span> Abwesenheiten</button><button type="button" data-open="members"><span aria-hidden="true">👥</span> Mitglieder</button><button type="button" data-open="history"><span aria-hidden="true">🕘</span> Frühere Stände</button><button type="button" data-open="pass"><span aria-hidden="true">🔑</span> <span>Passwort ändern</span></button></nav>
       <section class="infobox" data-sub="pass"><h3>Passwort ändern</h3>
         <input type="password" id="passOld" autocomplete="current-password" placeholder="Aktuelles Passwort">
         <input type="password" id="passNew" autocomplete="new-password" placeholder="Neues Passwort (mindestens 8 Zeichen)">
@@ -583,6 +589,11 @@ body header .leader,body header .creator{justify-self:center}
         <input type="text" id="codeInput" maxlength="30" autocomplete="off" autocapitalize="off" placeholder="Neuer Gildencode (mindestens 6 Zeichen)">
         <div class="row"><button type="button" id="codeSave">Code speichern</button><button type="button" id="codeRemove">Code entfernen</button></div>
         <p id="codeState" role="status"></p></section>
+      <section class="infobox" data-sub="chat"><h3>Leader-Chat</h3>
+        <p>Kurz notieren, was geändert wurde und was noch offen ist. Sichtbar für R4, R5 und Head-Admin. Nachrichten bleiben 14 Tage.</p>
+        <ul id="chatList" class="cllist" aria-live="polite"></ul>
+        <textarea id="chatText" rows="3" maxlength="500" placeholder="Nachricht an die Leader"></textarea>
+        <button type="button" id="chatSend">Senden</button></section>
       <section class="infobox" data-sub="log"><h3>Protokoll</h3>
         <p>Wer hat wann was geändert. Nur für den Head-Admin.</p>
         <input type="text" id="logSearch" maxlength="40" placeholder="Nach Namen suchen" autocomplete="off" autocapitalize="off">
@@ -3388,6 +3399,11 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Leader-Chat": ["Leader chat", "Chat lideri"],
+  "Nachricht an die Leader": ["Message to the leaders", "Mesaj pentru lideri"],
+  "Senden": ["Send", "Trimite"],
+  "Noch keine Nachrichten.": ["No messages yet.", "Încă niciun mesaj."],
+  "Kurz notieren, was geändert wurde und was noch offen ist. Sichtbar für R4, R5 und Head-Admin. Nachrichten bleiben 14 Tage.": ["Note briefly what was changed and what is still open. Visible to R4, R5 and head admin. Messages stay for 14 days.", "Notează pe scurt ce s-a modificat și ce mai e de făcut. Vizibil pentru R4, R5 și admin principal. Mesajele rămân 14 zile."],
   "Alles als Datei sichern": ["Save everything as a file", "Salvează totul într-un fișier"],
   "Passwort geändert": ["Password changed", "Parolă schimbată"],
   "Passwort geändert.": ["Password changed.", "Parolă schimbată."],
@@ -3680,6 +3696,11 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Leader-Chat": ["Chat des chefs", "Chat de líderes", "Chat dei capi", "Chat dos líderes", "Czat liderów", "Lider sohbeti", "Чат лидеров", "管理层聊天", "リーダーチャット", "리더 채팅", "Leiderschat"],
+  "Nachricht an die Leader": ["Message aux chefs", "Mensaje a los líderes", "Messaggio ai capi", "Mensagem aos líderes", "Wiadomość do liderów", "Liderlere mesaj", "Сообщение лидерам", "给管理层的消息", "リーダーへのメッセージ", "리더에게 보낼 메시지", "Bericht aan de leiders"],
+  "Senden": ["Envoyer", "Enviar", "Invia", "Enviar", "Wyślij", "Gönder", "Отправить", "发送", "送信", "보내기", "Versturen"],
+  "Noch keine Nachrichten.": ["Pas encore de messages.", "Aún no hay mensajes.", "Ancora nessun messaggio.", "Ainda não há mensagens.", "Brak wiadomości.", "Henüz mesaj yok.", "Пока нет сообщений.", "暂无消息。", "まだメッセージはありません。", "아직 메시지가 없습니다.", "Nog geen berichten."],
+  "Kurz notieren, was geändert wurde und was noch offen ist. Sichtbar für R4, R5 und Head-Admin. Nachrichten bleiben 14 Tage.": ["Notez brièvement ce qui a changé et ce qui reste à faire. Visible par R4, R5 et l’admin principal. Les messages restent 14 jours.", "Anota brevemente qué se cambió y qué queda pendiente. Visible para R4, R5 y el admin principal. Los mensajes duran 14 días.", "Annota in breve cosa è stato cambiato e cosa resta da fare. Visibile a R4, R5 e admin principale. I messaggi restano 14 giorni.", "Anote o que foi alterado e o que falta fazer. Visível para R4, R5 e o admin principal. As mensagens ficam 14 dias.", "Zapisz krótko, co zmieniono i co zostało do zrobienia. Widoczne dla R4, R5 i głównego admina. Wiadomości zostają 14 dni.", "Neyin değiştiğini ve neyin kaldığını kısaca yaz. R4, R5 ve baş admin görebilir. Mesajlar 14 gün kalır.", "Кратко пишите, что изменено и что ещё нужно сделать. Видно R4, R5 и главному админу. Сообщения хранятся 14 дней.", "简要记录已修改和待修改的内容。R4、R5 和总管理员可见。消息保留 14 天。", "変更した内容と残りの作業を簡単にメモ。R4・R5・ヘッド管理者に表示されます。メッセージは14日間保存されます。", "변경한 것과 남은 일을 간단히 적으세요. R4, R5, 총관리자에게 보입니다. 메시지는 14일간 보관됩니다.", "Noteer kort wat is gewijzigd en wat nog openstaat. Zichtbaar voor R4, R5 en hoofdadmin. Berichten blijven 14 dagen."],
   "Alles als Datei sichern": ["Tout enregistrer dans un fichier", "Guardar todo en un archivo", "Salva tutto in un file", "Salvar tudo em um arquivo", "Zapisz wszystko do pliku", "Her şeyi dosya olarak kaydet", "Сохранить всё в файл", "全部保存为文件", "すべてをファイルに保存", "전체를 파일로 저장", "Alles als bestand opslaan"],
   "Passwort geändert": ["Mot de passe modifié", "Contraseña cambiada", "Password cambiata", "Senha alterada", "Zmieniono hasło", "Parola değiştirildi", "Пароль изменён", "密码已修改", "パスワードを変更", "비밀번호 변경", "Wachtwoord gewijzigd"],
   "Passwort geändert.": ["Mot de passe modifié.", "Contraseña cambiada.", "Password cambiata.", "Senha alterada.", "Hasło zmienione.", "Parola değiştirildi.", "Пароль изменён.", "密码已修改。", "パスワードを変更しました。", "비밀번호가 변경되었습니다.", "Wachtwoord gewijzigd."],
@@ -5851,6 +5872,10 @@ function initCloud() {
   setInterval(() => { if (!document.hidden && Date.now() - lastUse < 6e5) loadOnline(); }, 180000);
   setInterval(() => { if (!document.hidden && Date.now() - lastUse < 6e5) syncLists(); }, 30000);
   setTimeout(syncLists, 0);
+  $("chatSend").onclick = sendChat;
+  setInterval(() => { if (openPage === "chat" && unlocked && !document.hidden && Date.now() - lastUse < 6e5 && $("chatList").offsetParent) loadChat(false); }, 10000);
+  setInterval(() => { if (!document.hidden && Date.now() - lastUse < 6e5) chatBadge(); }, 180000);
+  setTimeout(chatBadge, 3000);
 }
 /* ---- Online-Funktionen für Member: Anmeldung, Abwesenheit, Aufstellung ---- */
 const collUrl = (path, query) => "https://firestore.googleapis.com/v1/projects/" + CLOUD.project + "/databases/(default)/documents/" + path + "?key=" + CLOUD.key + (query || "");
@@ -5969,6 +5994,87 @@ function applyMembers(items) {
 const userEmail = user => { const id = String(user || "").normalize("NFKC").trim().toLowerCase().replace(/[^a-z0-9._-]/g, ""); return id ? id + "@" + CLOUD.email.split("@")[1] : CLOUD.email; };
 const signedEmail = () => cloudGet(signKey() + "-wer") || CLOUD.email;
 const isHead = () => signedEmail() === CLOUD.email;
+/* Leader-Chat: lädt beim Öffnen die letzten Nachrichten und danach nur die neuen */
+const CHAT_DAYS = 14;
+let chatItems = [], chatBusy = false;
+const chatBase = () => "https://firestore.googleapis.com/v1/projects/" + CLOUD.project + "/databases/(default)/documents";
+async function chatToken() {
+  if (!idToken || idToken.until < Date.now() || idToken.who !== signedEmail()) idToken = {value:await cloudToken(), until:Date.now() + 45 * 6e4, who:signedEmail()};
+  return idToken.value;
+}
+async function chatPost(method, body) {
+  const r = await fetch(chatBase() + method + "?key=" + CLOUD.key, {method:"POST", cache:"no-store", headers:{Authorization:"Bearer " + await chatToken(), "Content-Type":"application/json"}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error("net");
+  return r.json();
+}
+async function chatQuery(order, limit, op, time) {
+  const q = {from:[{collectionId:"chat"}], orderBy:[{field:{fieldPath:"at"}, direction:order}], limit};
+  if (op) q.where = {fieldFilter:{field:{fieldPath:"at"}, op, value:{timestampValue:time}}};
+  return (await chatPost(":runQuery", {structuredQuery:q})).filter(x => x.document).map(x => { const f = x.document.fields || {}; return {id:x.document.name.split("/").pop(), who:(f.who || {}).stringValue || "", text:(f.text || {}).stringValue || "", at:(f.at || {}).timestampValue || ""}; });
+}
+const chatName = who => who === CLOUD.email ? "Head-Admin" : who === userEmail("beliar666") ? "Beliar666" : (officers().find(x => x.email === who) || {}).name || who.split("@")[0];
+function renderChat(toEnd) {
+  const box = $("chatList"), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 40, me = signedEmail();
+  box.replaceChildren(...chatItems.map(x => {
+    const li = cell("li", "", x.who === me ? "mine" : ""), body = cell("span", x.text);
+    body.prepend(cell("small", chatName(x.who) + " · " + new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"})));
+    li.append(body);
+    if (isHead()) {
+      const b = cell("button", T("Löschen")); b.type = "button";
+      b.onclick = async () => {
+        if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich löschen?"); return; }
+        try { await deleteEntry("chat", x.id, await chatToken()); chatItems = chatItems.filter(y => y.id !== x.id); renderChat(); } catch { $("cloudMsg").textContent = T("Keine Verbindung zum Speicher."); }
+      };
+      li.append(b);
+    }
+    return li;
+  }));
+  if (!chatItems.length) box.replaceChildren(cell("li", T("Noch keine Nachrichten.")));
+  if (toEnd || atEnd) box.scrollTop = box.scrollHeight;
+}
+function chatSeen() {
+  const last = chatItems[chatItems.length - 1];
+  if (last) cloudPut("-chatread-" + signedEmail(), last.at);
+  $("chatDot").hidden = true;
+}
+async function loadChat(fresh) {
+  if (chatBusy) return;
+  chatBusy = true;
+  try {
+    if (fresh) {
+      chatItems = []; $("chatList").replaceChildren();
+      const limit = new Date(Date.now() - CHAT_DAYS * 864e5).toISOString();
+      chatItems = (await chatQuery("DESCENDING", 60)).reverse().filter(x => x.at >= limit);
+      renderChat(true);
+      if (isHead()) for (const x of await chatQuery("ASCENDING", 30, "LESS_THAN", limit)) await deleteEntry("chat", x.id, await chatToken());
+    } else {
+      const last = chatItems[chatItems.length - 1];
+      const found = last ? await chatQuery("ASCENDING", 60, "GREATER_THAN", last.at) : (await chatQuery("DESCENDING", 60)).reverse();
+      if (found.length) { chatItems.push(...found); renderChat(); }
+    }
+    chatSeen();
+  } catch { $("cloudMsg").textContent = T("Keine Verbindung zum Speicher."); }
+  chatBusy = false;
+}
+async function chatBadge() {
+  if (!CLOUD || !unlocked || !cloudGet(signKey()) || openPage === "chat") return;
+  try {
+    const newest = (await chatQuery("DESCENDING", 1))[0];
+    $("chatDot").hidden = !newest || newest.who === signedEmail() || newest.at <= cloudGet("-chatread-" + signedEmail());
+  } catch {}
+}
+async function sendChat() {
+  const text = $("chatText").value.trim(), b = $("chatSend");
+  if (!text || b.disabled) return;
+  b.disabled = true; $("cloudMsg").textContent = "";
+  const id = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  try {
+    await chatPost(":commit", {writes:[{update:{name:"projects/" + CLOUD.project + "/databases/(default)/documents/chat/" + id, fields:{who:{stringValue:signedEmail()}, text:{stringValue:text}}}, updateTransforms:[{fieldPath:"at", setToServerValue:"REQUEST_TIME"}], currentDocument:{exists:false}}]});
+    $("chatText").value = "";
+    await loadChat(false);
+  } catch { $("cloudMsg").textContent = T("Keine Verbindung zum Speicher."); }
+  b.disabled = false;
+}
 /* R4/R5 dürfen nur hinein, solange der Head-Admin sie freigegeben hat */
 async function hasAccess(token) {
   if (isHead()) return true;
@@ -6219,6 +6325,7 @@ function openSub(key) {
   for (const x of document.querySelectorAll("#cloudAdmin section[data-sub]")) x.classList.toggle("open", x.dataset.sub === key);
   $("adminNav").hidden = !!key; $("subBack").hidden = !key; $("cloudMsg").textContent = "";
   openPage = key; entriesAt = 0;
+  if (key === "chat") loadChat(true); else setTimeout(chatBadge, 0);
   if (ENTRY_PAGES.includes(key)) cloudToken().then(loadAdminData).catch(() => {});
   if (key === "head" || key === "log") loadAccess();
   window.scrollTo(0, 0);
