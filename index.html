@@ -5315,6 +5315,7 @@ new MutationObserver(() => { $("goHint").hidden = $("files").files.length > 0; }
 $("files").addEventListener("change", () => { $("goHint").hidden = $("files").files.length > 0; });
 
 function renderExtras() {
+  renderLabels();
   tidyView();
   $("evalEmpty").hidden = rows.length > 0;
   renderRoster();
@@ -5721,7 +5722,7 @@ function searchMembers() {
   page.append(hits.length ? grid : cell("p", T("Kein Member gefunden.")));
   $("gildeBox").replaceChildren(page);
 }
-function renderExtras() {
+function renderLabels() {
   renderNext();
   if (document.querySelector("main").classList.contains("onguides")) renderGuides();
   if (document.querySelector("main").classList.contains("ongilde")) searchMembers();
@@ -5739,7 +5740,7 @@ $("localToggle").onchange = () => {
 };
 setInterval(renderNext, 20000);
 function renderLead() {
-  renderExtras();
+  renderLabels();
   const who = (name, top) => cell("div", name || T("Noch offen"), top ? "who top" : "who");
   const picture = Object.assign(document.createElement("img"), {src:document.querySelector(".leader img").src, alt:""});
   const grid = cell("div", "", "officers");
