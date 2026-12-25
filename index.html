@@ -595,6 +595,11 @@ html body main .side.tools{max-height:none;overflow:visible}
 #passForm .showpw input{width:auto}
 #passForm input:not([type=checkbox]){box-sizing:border-box;width:100%;min-height:44px;padding:8px 10px;font:inherit;color:#f3ecff;background:#0f0722;border:1px solid rgba(160,120,220,.45);border-radius:4px}
 #passUser{opacity:.8}
+.headrow button,.headrow #headBtn,.headrow #logBtn,.headrow #visitBtn{flex:1 1 0;width:auto;min-width:0;min-height:56px;margin:0;padding:8px 6px;font-size:15px;font-weight:700;line-height:1.25;color:#f5c451;border:2px solid #f5c451;overflow-wrap:anywhere}
+.headrow button[hidden]{display:none!important}
+.headrow{justify-content:center}
+.headrow button,.headrow #headBtn,.headrow #logBtn,.headrow #visitBtn{flex:0 0 calc((100% - 16px)/3)}
+@media (max-width:420px){.headrow button,.headrow #headBtn,.headrow #logBtn,.headrow #visitBtn{font-size:12.5px;padding-inline:3px}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -701,7 +706,7 @@ html body main .side.tools{max-height:none;overflow:visible}
         <textarea id="chatText" rows="3" maxlength="500" placeholder="Nachricht an die Leader"></textarea>
         <button type="button" id="chatSend">Senden</button></section>
       <section class="infobox" data-sub="log"><h3>Protokoll</h3>
-        <p>Wer hat wann was geändert. Nur für den Head-Admin.</p>
+        <p>Wer hat wann was geändert. Für R4, R5 und Head-Admin.</p>
         <input type="text" id="logSearch" maxlength="40" placeholder="Nach Namen suchen" autocomplete="off" autocapitalize="off">
         <ul id="logList" class="cllist"></ul></section>
       <section class="infobox" data-sub="visits"><h3>Besucher</h3>
@@ -3586,7 +3591,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
   "Liste geändert": ["List changed", "Listă modificată"],
   "Das Protokoll konnte nicht geladen werden.": ["The log could not be loaded.", "Jurnalul nu a putut fi încărcat."],
   "Noch keine Einträge.": ["No entries yet.", "Încă nu există intrări."],
-  "Wer hat wann was geändert. Nur für den Head-Admin.": ["Who changed what and when. Head admin only.", "Cine, ce și când a modificat. Doar pentru head admin."],
+  "Wer hat wann was geändert. Für R4, R5 und Head-Admin.": ["Who changed what and when. For R4, R5 and head admin.", "Cine, ce și când a modificat. Pentru R4, R5 și head admin."],
   "Protokoll": ["Log", "Jurnal"],
   "{n} Zugänge freigegeben.": ["{n} access entries added.", "{n} accesuri acordate."],
   "Alle R4 und R5 freigeben": ["Enable all R4 and R5", "Activează toți R4 și R5"],
@@ -3892,7 +3897,7 @@ const MORE = {"Angemeldet als":["Connecté en tant que", "Sesión iniciada como"
   "Liste geändert": ["Liste modifiée", "Lista modificada", "Elenco modificato", "Lista alterada", "Zmieniono listę", "Liste değiştirildi", "Список изменён", "列表已修改", "リストを変更", "목록 변경", "Lijst gewijzigd"],
   "Das Protokoll konnte nicht geladen werden.": ["Impossible de charger le journal.", "No se pudo cargar el registro.", "Impossibile caricare il registro.", "Não foi possível carregar o registro.", "Nie udało się wczytać dziennika.", "Kayıt yüklenemedi.", "Не удалось загрузить журнал.", "无法加载日志。", "ログを読み込めませんでした。", "기록을 불러올 수 없습니다.", "Het logboek kon niet worden geladen."],
   "Noch keine Einträge.": ["Aucune entrée pour l’instant.", "Aún no hay entradas.", "Ancora nessuna voce.", "Ainda não há registros.", "Brak wpisów.", "Henüz kayıt yok.", "Записей пока нет.", "暂无记录。", "まだ記録はありません。", "아직 기록이 없습니다.", "Nog geen vermeldingen."],
-  "Wer hat wann was geändert. Nur für den Head-Admin.": ["Qui a modifié quoi et quand. Réservé au head admin.", "Quién cambió qué y cuándo. Solo para el head admin.", "Chi ha modificato cosa e quando. Solo per l’head admin.", "Quem alterou o quê e quando. Só para o head admin.", "Kto, co i kiedy zmienił. Tylko dla head admina.", "Kim neyi ne zaman değiştirdi. Yalnızca baş admin için.", "Кто, что и когда изменил. Только для главного админа.", "谁在何时修改了什么。仅限总管理员。", "誰がいつ何を変更したか。ヘッド管理者専用。", "누가 언제 무엇을 변경했는지. 총관리자 전용.", "Wie wat wanneer heeft gewijzigd. Alleen voor de hoofdbeheerder."],
+  "Wer hat wann was geändert. Für R4, R5 und Head-Admin.": ["Qui a modifié quoi et quand. Pour R4, R5 et head admin.", "Quién cambió qué y cuándo. Para R4, R5 y head admin.", "Chi ha modificato cosa e quando. Per R4, R5 e head admin.", "Quem alterou o quê e quando. Para R4, R5 e head admin.", "Kto, co i kiedy zmienił. Dla R4, R5 i head admina.", "Kim neyi ne zaman değiştirdi. R4, R5 ve baş admin için.", "Кто, что и когда изменил. Для R4, R5 и главного админа.", "谁在何时修改了什么。仅限 R4、R5 和总管理员。", "誰がいつ何を変更したか。R4・R5・ヘッド管理者向け。", "누가 언제 무엇을 변경했는지. R4, R5, 총관리자 전용.", "Wie wat wanneer heeft gewijzigd. Voor R4, R5 en de hoofdbeheerder."],
   "Protokoll": ["Journal", "Registro", "Registro", "Registro", "Dziennik", "Kayıt", "Журнал", "日志", "ログ", "기록", "Logboek"],
   "{n} Zugänge freigegeben.": ["{n} accès accordés.", "{n} accesos concedidos.", "{n} accessi concessi.", "{n} acessos concedidos.", "Przyznano dostępów: {n}.", "{n} erişim verildi.", "Выдано доступов: {n}.", "已开通 {n} 个访问权限。", "{n} 件のアクセスを許可しました。", "{n}건의 접근을 허용했습니다.", "{n} toegangen gegeven."],
   "Alle R4 und R5 freigeben": ["Activer tous les R4 et R5", "Activar todos los R4 y R5", "Abilita tutti gli R4 e R5", "Liberar todos os R4 e R5", "Włącz wszystkich R4 i R5", "Tüm R4 ve R5’leri etkinleştir", "Включить всех R4 и R5", "开通全部 R4 和 R5", "R4・R5 全員を許可", "R4·R5 전원 허용", "Alle R4 en R5 toelaten"],
@@ -6316,7 +6321,7 @@ const changeItems = (name, change) => cloudAction(async token => {
 });
 function initCloud() {
   if (!CLOUD) return;
-  askVisitor(); $("visitBtn").hidden = false;
+  askVisitor(); $("visitBtn").hidden = $("logBtn").hidden = false;
   $("cloudAdmin").hidden = false; $("lockWho").hidden = false; $("lockInput").setAttribute("autocapitalize", "off"); $("lockWho").onchange = () => { $("lockUser").hidden = $("lockWho").value !== "*"; $("lockUser").value = ["*", "?", "@"].includes($("lockWho").value) ? "" : $("lockWho").value; }; initOnlineAdmin();
   $("lockInput").type = "password"; $("lockInput").setAttribute("autocapitalize", "off"); $("lockInput").style.textTransform = "none";
   $("newsUntil").value = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
@@ -6561,7 +6566,7 @@ function dropAccess() {
 }
 let accessItems = [];
 function renderAccess() {
-  $("headBtn").hidden = $("logBtn").hidden = !isHead();
+  $("headBtn").hidden = !isHead();
   $("accessList").replaceChildren(...accessItems.map(x => {
     const li = cell("li", ""), b = cell("button", T("Entziehen")); b.type = "button";
     b.onclick = () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = T("Wirklich entziehen?"); return; }
@@ -6610,7 +6615,7 @@ function logList(section, token) {
 }
 function renderLog() {
   if (!logItems) return;
-  const who = x => x.who === CLOUD.email ? "Head-Admin" : (accessItems.find(a => a.id === x.who) || {}).name || x.who.split("@")[0];
+  const who = x => x.who === CLOUD.email ? "Head-Admin" : (accessItems.find(a => a.id === x.who) || officers().find(o => o.email === x.who) || {}).name || x.who.split("@")[0];
   const detail = d => d === "Schattenfront" || d === "Aufstellung & Ziele" ? T(d) : d;
   const plain = t => t.normalize("NFKC").toLowerCase(), wanted = plain($("logSearch").value.trim());
   const found = logItems.filter(x => !wanted || plain(who(x) + " " + x.who.split("@")[0] + " " + x.detail).includes(wanted)).slice(0, 200);
@@ -6618,7 +6623,6 @@ function renderLog() {
   if (!found.length) $("logList").replaceChildren(cell("li", T(wanted ? "Keine Treffer." : "Noch keine Einträge.")));
 }
 async function loadLog() {
-  if (!isHead()) return;
   try {
     logItems = (await listEntries("log", await cloudToken())).sort((a, b) => a.at < b.at ? 1 : -1);
     renderLog();
