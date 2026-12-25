@@ -6156,7 +6156,7 @@ function renderBook(box, list, at, empty) {
 const guideAt = {i:0}, guildAt = {i:0};
 const online = {news:null, guides:null, lineup:null};
 /* Reihenfolge: eigene Guides stehen in der Liste, die fest eingebauten als Platzhalter §0, §1, … */
-const GUIDE_ORDER = [1, 2, 11, 10, 13, 0, 12, 6, 9, 8, 3, 14, 5]; /* 4 (GVG & SVS) und 6 bis 8 (Events) sind vorerst entfernt */
+const GUIDE_ORDER = [1, 2, 11, 10, 13, 0, 12, 6, 9, 8, 3, 14]; /* 4 (GVG & SVS) und 6 bis 8 (Events) sind vorerst entfernt */
 const isSlot = g => g.text === "§" && /^§\d+$/.test(g.title);
 function guideSlots(items) {
   const have = new Set(items.filter(isSlot).map(x => x.title));
@@ -6185,7 +6185,7 @@ function renderGuideLinks() {
   }));
   fill("eventGuides", [6, 9, 8, 3, 14]);
   fill("gildeGuides", [1, 2, 11, 13]);
-  fill("planGuides", planGame === "shadow" ? [3, 5] : planGame === "svs" ? [14, 13, 12, 5] : [13, 12, 5]);
+  fill("planGuides", planGame === "shadow" ? [3] : planGame === "svs" ? [14, 13, 12] : [13, 12]);
 }
 const renderGuides = () => {
   const list = guideSlots(online.guides || []).map(guideView).filter(Boolean);
