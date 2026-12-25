@@ -4274,8 +4274,13 @@ function autoRows(words, fallbackGuild) {
     if ((name.match(/\p{L}/gu) || []).length < 2) return;
     let zahl = amounts(rest.slice(cut))[0];
     if (!zahl) {
-      const next = lines[i + 1];
-      if (next && !TAGRE.test(next.text) && next.y - l.y < l.h * 2.6) zahl = amounts(next.text)[0];
+      /* Punkte stehen darunter. Was links vom Kürzel steht, ist die Spalte mit den Platznummern. */
+      const tag = l.words.find(w => /[\[\(\{]/.test(w.text)) || l.words[0];
+      for (let j = i + 1; j < lines.length && !zahl; j++) {
+        const next = lines[j];
+        if (TAGRE.test(next.text) || next.y - l.y >= l.h * 2.6) break;
+        zahl = amounts(next.words.filter(w => (w.bbox.x0 + w.bbox.x1) / 2 > tag.bbox.x0).map(w => w.text.trim()).join(" "))[0];
+      }
     }
     out.push({name, zahl:zahl || "", gilde:m[1].toUpperCase() || fallbackGuild});
   });
