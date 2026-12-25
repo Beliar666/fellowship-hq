@@ -4251,11 +4251,14 @@ function rowsFrom(words, W, H, t, fallbackGuild) {
   }).filter(r => r.name);
 }
 /* Zeilen selbst zerlegen: [Kürzel]Name und dahinter oder darunter die Punkte, ganz ohne Markieren */
-const TAGRE = /\[\s*([A-Za-z0-9]{2,4}?)\s*(?:\]|\)|\}|\||=|[Il1!](?=[\p{L}\d]))\s*/u;
+const TAGRE = /\[\s*([A-Za-z0-9]{2,4}?)\s*(?:\]|\)|\}|\||=|[IJjl1!](?=[\p{L}\d]))\s*/u;
 const POINTS = /(?<![\p{L}\d.,])(\d{1,3}(?:[.,']\d{3})+|\d{3,})(?![\p{L}\d])/gu;
 function autoRows(words, fallbackGuild) {
   const lines = [];
-  for (const w of [...words].filter(w => w.text.trim()).sort((a, b) => (a.bbox.y0 + a.bbox.y1) - (b.bbox.y0 + b.bbox.y1))) {
+  /* Die Namen beginnen alle in derselben Spalte. Platznummern und Bilder links davon stören nur. */
+  const starts = words.filter(w => /^[\[\(\{]/.test(w.text.trim())).map(w => w.bbox.x0).sort((a, b) => a - b);
+  const col = starts.length > 1 ? starts[starts.length >> 1] : 0;
+  for (const w of [...words].filter(w => w.text.trim() && !(col && w.bbox.x1 < col - 8)).sort((a, b) => (a.bbox.y0 + a.bbox.y1) - (b.bbox.y0 + b.bbox.y1))) {
     const y = (w.bbox.y0 + w.bbox.y1) / 2, h = w.bbox.y1 - w.bbox.y0, l = lines[lines.length - 1];
     if (l && Math.abs(y - l.y) < Math.max(h, l.h) * .55) { l.words.push(w); l.y = (l.y * (l.words.length - 1) + y) / l.words.length; l.h = Math.max(l.h, h); }
     else lines.push({y, h, words:[w]});
@@ -4264,14 +4267,16 @@ function autoRows(words, fallbackGuild) {
   const amounts = t => (t.match(POINTS) || []).sort((a, b) => Number(b.replace(/\D/g, "")) - Number(a.replace(/\D/g, "")));
   const out = [];
   lines.forEach((l, i) => {
-    const m = l.text.match(/\[\s*([A-Za-z0-9]{2,4})\s*\]\s*/) || l.text.match(TAGRE);
+    const m = l.text.match(/\[\s*([A-Za-z0-9]{2,4}|\?\?)\s*\]\s*/) || l.text.match(TAGRE);
     if (!m) return;
     let rest = l.text.slice(m.index + m[0].length).replace(/^\|+/, "");
     /* Der Name endet vor der ersten freistehenden Zahl; "Trader 12345" behält seine Ziffern */
     const std = rest.match(/^(?:trader|h(?:ä|ae|a)ndlers?|merchant|negustor(?:ul)?|comerciant(?:ul)?)[\s#_.\-]*\d{5}/iu);
     const cut = std ? std[0].length : (rest.search(/\s(?=\d[\d.,']*(?:\s|$))/) + 1 || rest.length + 1) - 1;
-    const name = rest.slice(0, cut).split(/\s+[–—:;,.=|»«]/)[0].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\]\)]+$/gu, "").trim();
-    if ((name.match(/\p{L}/gu) || []).length < 2) return;
+    let name = rest.slice(0, cut).split(/\s+[–—:;,.=|»«]/)[0].replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\]\)]+$/gu, "").trim();
+    if ((name.match(/\p{L}/gu) || []).length < 2 && !/^\d{5,}$/.test(name) && !/^\?\?\? /.test(l.text.slice(m.index + m[0].length))) return;
+    const unread = rest.match(/^\?\?\? (\d+)/);
+    if (unread) name = "??? " + unread[1];
     let zahl = amounts(rest.slice(cut))[0];
     if (!zahl) {
       /* Punkte stehen darunter. Was links vom Kürzel steht, ist die Spalte mit den Platznummern. */
@@ -4282,8 +4287,15 @@ function autoRows(words, fallbackGuild) {
         zahl = amounts(next.words.filter(w => (w.bbox.x0 + w.bbox.x1) / 2 > tag.bbox.x0).map(w => w.text.trim()).join(" "))[0];
       }
     }
-    out.push({name, zahl:zahl || "", gilde:m[1].toUpperCase() || fallbackGuild});
+    out.push({name:name.replace(/^l(?=\p{Lu})/u, "").replace(/(?<=\p{Script=Han})\s+(?=[\p{L}\p{N}])/gu, ""), zahl:zahl || "", gilde:m[1] === "??" ? fallbackGuild : m[1].toUpperCase() || fallbackGuild});
   });
+  /* Verlesene Klammern: "ITW" oder "FFJ" ist das häufige Kürzel TW bzw. FF */
+  const count = {};
+  for (const r of out) count[r.gilde] = (count[r.gilde] || 0) + 1;
+  for (const r of out) {
+    const t = r.gilde.replace(/^[IJL1](?=..)|(?<=..)[IJL1]$/, "");
+    if (t !== r.gilde && (count[t] || /^(FF|TW)$/.test(t))) r.gilde = t;
+  }
   /* Kein einziges Kürzel im Bild: Zeilen "Name  Punkte" nehmen */
   if (!out.length) for (const l of lines) {
     const zahl = amounts(l.text).find(x => x.replace(/\D/g, "").length >= 4);
@@ -4292,6 +4304,43 @@ function autoRows(words, fallbackGuild) {
     if ((name.match(/\p{L}/gu) || []).length >= 3) out.push({name, zahl, gilde:fallbackGuild});
   }
   return out;
+}
+/* Punkte ohne Namen darüber: diese eine Namenszeile noch einmal allein lesen, mit Chinesisch zuerst */
+let zh;
+async function recover(c, words, hint) {
+  const starts = words.filter(w => /^[\[\(\{]/.test(w.text.trim())).map(w => w.bbox.x0).sort((a, b) => a - b);
+  if (starts.length < 2) return words;
+  const col = starts[starts.length >> 1], got = autoRows(words, hint), used = new Set(got.map(r => r.zahl));
+  const lost = words.filter(w => /^\d{1,3}([.,]\d{3})+$/.test(w.text.trim()) && Math.abs(w.bbox.x0 - col) < 45 && !used.has(w.text.trim()));
+  /* Zahl beginnt zu weit rechts: die erste Ziffer fehlt, also diese Zahl noch einmal lesen */
+  const cut = words.filter(w => /^\d{1,3}([.,]\d{3})+$/.test(w.text.trim()) && w.bbox.x0 - col > 15 && w.bbox.x0 - col < 70);
+  if (cut.length) {
+    await worker.setParameters({tessedit_pageseg_mode:"7"});
+    for (const n of cut) {
+      const h = n.bbox.y1 - n.bbox.y0, left = Math.max(0, col - 10);
+      const {data} = await worker.recognize(c, {rectangle:{left, top:Math.max(0, Math.round(n.bbox.y0 - h * .25)), width:Math.round(n.bbox.x1 - left + 12), height:Math.round(h * 1.5)}});
+      const t = data.text.replace(/\s/g, "");
+      if (/^\d{1,3}([.,]\d{3})+$/.test(t) && t.endsWith(n.text.trim())) words = words.map(w => w === n ? {text:t, bbox:{...n.bbox, x0:col}} : w);
+    }
+    await worker.setParameters({tessedit_pageseg_mode:"11"});
+  }
+  if (!lost.length) return words;
+  if (!zh) { zh = await Tesseract.createWorker(["chi_tra", "eng"], 1); await zh.setParameters({tessedit_pageseg_mode:"7"}); }
+  const tags = [...new Set([...got.map(r => r.gilde), "FF", "TW"])].filter(t => /^[A-Z0-9]{2,4}$/.test(t)).join("|");
+  const TAG = new RegExp("^[^\\p{L}\\p{N}]*[IJl1]?(" + tags + ")[\\]\\)\\}\\{\\(\\[|1IJjl!]{0,2}\\s*", "u");
+  for (const n of lost) {
+    const h = n.bbox.y1 - n.bbox.y0, top = Math.round(n.bbox.y0 - h * 2.3), left = Math.max(0, col - 10);
+    if (top < h * .5) continue; /* Zeile oben angeschnitten */
+    const rect = {left, top, width:Math.min(c.width - left, Math.round(h * 17)), height:Math.round(n.bbox.y0 - h * .2) - top};
+    const {data} = await zh.recognize(c, {rectangle:rect});
+    const text = data.text.trim().replace(/(?<=\p{Script=Han})\s+(?=[\p{Script=Han}\p{N}])/gu, ""), m = text.match(TAG);
+    const loose = text.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}\]\)]+$/gu, "");
+    const line = m && text.slice(m[0].length).trim() ? "[" + m[1] + "]" + text.slice(m[0].length)
+      : (loose.match(/\p{L}/gu) || []).length >= 4 ? "[" + (hint || "??") + "]" + loose.replace(/[\[\]\{\}\(\)|]+/g, "") : "[" + (hint || "??") + "]??? " + n.text.trim().replace(/\D/g, "");
+    words = words.filter(w => { const x = (w.bbox.x0 + w.bbox.x1) / 2, y = (w.bbox.y0 + w.bbox.y1) / 2; return x < rect.left || x > rect.left + rect.width || y < rect.top || y > rect.top + rect.height; })
+      .concat({text:line, bbox:{x0:col, x1:col + rect.width, y0:n.bbox.y0 - h * 1.7, y1:n.bbox.y0 - h * .6}});
+  }
+  return words;
 }
 async function prepare(blob) {
   const img = await createImageBitmap(blob), c = document.createElement("canvas");
@@ -4307,7 +4356,7 @@ async function prepare(blob) {
 }
 const canRead = () => true;
 async function readNames(files) {
-  if (!worker) worker = await Tesseract.createWorker(["deu", "eng", "ron"], 1, {}, {load_system_dawg:"0", load_freq_dawg:"0"});
+  if (!worker) worker = await Tesseract.createWorker(["deu", "eng", "ron", "chi_tra"], 1, {}, {load_system_dawg:"0", load_freq_dawg:"0"});
   await worker.setParameters({tessedit_pageseg_mode:"11"});
   const have = [...rows, ...weeks.flatMap(w => w.list)].map(r => r.name).filter(n => norm(n).length >= 4);
   const LEAD = /(kommandant\p{L}*|kommandeur\p{L}*|command(?:er|ant)s?|comandan\p{L}*|anführer)/iu;
@@ -4357,7 +4406,7 @@ async function run(getFrames, remarkOnly) {
     let found = 0, t = null, cancelled = false;
     if (frames.length && !signal.aborted) {
       $("status").textContent = T("Texterkennung wird geladen …");
-      if (!worker) worker = await Tesseract.createWorker(["deu", "eng", "ron"], 1, {}, {load_system_dawg:"0", load_freq_dawg:"0"});
+      if (!worker) worker = await Tesseract.createWorker(["deu", "eng", "ron", "chi_tra"], 1, {}, {load_system_dawg:"0", load_freq_dawg:"0"});
       await worker.setParameters({tessedit_pageseg_mode:"11"});
       for (let i = 0; i < frames.length && !signal.aborted && !cancelled; i++) {
         $("bar").value = i / frames.length;
@@ -4366,7 +4415,7 @@ async function run(getFrames, remarkOnly) {
         const {data} = await worker.recognize(c);
         if (signal.aborted) break;
         const hint = $("hint").value.trim();
-        const got = autoRows(data.words, hint);
+        const got = autoRows(await recover(c, data.words, hint), hint);
         found += got.length; read.push(...got);
       }
     }
@@ -4378,7 +4427,21 @@ async function run(getFrames, remarkOnly) {
       : T("Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.");
     console.error(e);
   }
-  if (read.length) { merge(vote(read), at); fixGuilds(); }
+  /* "???" nur behalten, wenn kein anderes Bild den Namen zu diesen Punkten hat */
+  const digits = r => String(r.zahl).replace(/\D/g, ""), named = new Set(read.filter(r => !r.name.startsWith("???")).map(digits));
+  const keep = read.filter(r => !r.name.startsWith("???") || !named.has(digits(r)));
+  /* Gleiche Punkte und fast gleicher Name: derselbe Spieler, die häufigere Schreibweise gilt */
+  const times = {};
+  for (const r of keep) times[r.name] = (times[r.name] || 0) + 1;
+  const tail = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[a.length - 1 - n] === b[b.length - 1 - n]) n++; return n; };
+  const alike = (a, b) => a.startsWith(b) || b.startsWith(a) || tail(a, b) >= 6 || (a.length === b.length && [...a].filter((ch, i) => ch !== b[i]).length <= 1);
+  const han = n => /\p{Script=Han}/u.test(n) ? 1 : 0;
+  const rank = (a, b) => han(b.name) - han(a.name) || times[b.name] - times[a.name] || a.name.length - b.name.length || a.name.localeCompare(b.name);
+  for (const r of keep) if (digits(r).length >= 5) {
+    const same = keep.filter(o => digits(o) === digits(r) && (o.gilde === r.gilde || !o.gilde || !r.gilde) && alike(o.name, r.name)).sort(rank)[0];
+    if (same && same !== r) { r.name = same.name; r.gilde = same.gilde || r.gilde; }
+  }
+  if (keep.length) { merge(vote(keep), at); fixGuilds(); }
   if (signal.reason === "reset") $("status").textContent = "";
   $("stop").hidden = true; $("bar").hidden = true; $("remark").disabled = false;
   $("go").disabled = !$("files").files.length;
