@@ -696,6 +696,7 @@ html body main .side.tools{max-height:none;overflow:visible}
 #memberBox .mtiles button{min-height:138px;gap:10px;font-size:18px}
 #memberBox .mtiles small{font-size:13px}
 }
+#newsBox .trbtn{font-size:12.5px;padding:5px 10px;margin-top:4px}
 .trbtn{display:inline-block;padding:9px 14px;border:1px solid var(--accent);border-radius:4px;color:var(--accent);text-decoration:none;font-weight:700}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -6055,7 +6056,7 @@ const GUIDES_L = {"en": [{"title": "Event Times", "text": "**REVISED GUILD EVENT
 /* Selbst geschriebene Guides: für Sprachen ohne eigene Fassung öffnet der Knopf Google Übersetzer mit dem Text */
 function translateLink(own) {
   const a = document.createElement("a"), en = !!own.textEn;
-  const text = (en ? (own.titleEn || own.title) + "\n\n" + own.textEn : own.title + "\n\n" + own.text).replaceAll("**", "");
+  const text = (en ? [own.titleEn || own.title, own.textEn] : [own.title, own.text]).filter(Boolean).join("\n\n").replaceAll("**", "");
   a.className = "trbtn"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "\ud83c\udf10 " + T("Übersetzen");
   a.href = "https://translate.google.com/?sl=" + (en ? "en" : "auto") + "&tl=" + (lang === "zh" ? "zh-CN" : lang) + "&op=translate&text=" + encodeURIComponent(text);
   return a;
@@ -6216,7 +6217,8 @@ function renderNext() {
   renderWeek(now);
   const news = (online.news || NEWS).filter(n => Date.parse(n.until) > now.getTime());
   $("newsBox").hidden = !news.length;
-  $("newsBox").replaceChildren(cell("h3", T("Ankündigungen")), ...news.map(n => cell("p", lang !== "de" && n.en || n.text)));
+  $("newsBox").replaceChildren(cell("h3", T("Ankündigungen")), ...news.flatMap(n => [cell("p", lang !== "de" && n.en || n.text),
+    ...(lang !== "de" && !(lang === "en" && n.en) ? [translateLink({text:n.text, textEn:n.en})] : [])]));
 }
 function searchMembers() {
   const q = $("memberSearch").value.trim().toLocaleLowerCase();
