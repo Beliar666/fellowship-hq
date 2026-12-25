@@ -1086,7 +1086,7 @@ html body main .side.tools{max-height:none;overflow:visible}
   </div>
 
   <div class="panel" id="tab-weeks" hidden>
-  <section class="box" id="weekBox" hidden>
+  <section class="box" id="weekCmpBox" hidden>
     <h2>Wochenvergleich</h2>
     <div class="row">
       <input type="text" id="weekName" class="grow" placeholder="Name der Woche, z. B. GVG 1" aria-label="Name der Woche, z. B. GVG 1">
@@ -4751,6 +4751,10 @@ function memberName(n, guild) {
   return only(list.filter(m => lookalike(norm(m)) === like))
     /* ein verlesenes J, I oder l vor dem Namen */
     || only(list.filter(m => /^[jil1]/.test(k) && norm(m).length >= 3 && norm(m) === k.slice(1)))
+    /* das J, I oder l am Anfang wurde verschluckt */
+    || (k.length >= 3 ? only(list.filter(m => /^[jil]/.test(norm(m)) && norm(m).slice(1) === k)) : "")
+    /* chinesische Namen: ein Zeichen falsch */
+    || (/[\u3400-\u9fff]/.test(k) && k.length >= 3 ? only(list.filter(m => norm(m).length === k.length && distance(norm(m), k) === 1)) : "")
     || (room ? only(list.filter(m => digits(lookalike(norm(m))) === digits(like) && distance(lookalike(norm(m)), like) <= room)) : "")
     || n;
 }
@@ -4781,6 +4785,11 @@ function missing() {
   if (!daysOn && !g && team === null && weeks.length) {
     const here = new Set(rows.map(r => norm(r.name)));
     people = people.concat(weeks[weeks.length - 1].list.filter(x => !here.has(norm(x.name))).map(x => ({name:x.name, gilde:"", d:{}})));
+  }
+  /* GVG/SVS: Mitglieder aus der Mitgliederliste, die in der Tabelle gar nicht vorkommen */
+  if (daysOn && days.length && team === null && (!g || g === "g:FF") && rows.some(r => r.gilde === "FF")) {
+    const here = new Set(rows.flatMap(r => [r.name, known(r.name, r.gilde)]).map(n => lookalike(norm(n))));
+    people = people.concat(GUILD.flatMap(x => x.members.map(m => m[0])).filter(n => !here.has(lookalike(norm(n)))).map(name => ({name, gilde:"FF", d:{}})));
   }
   const list = people.map(r => ({r, n:days.filter(d => low(r, d)).length})).filter(x => x.n)
     .sort((a, b) => b.n - a.n || cmpText(a.r.name, b.r.name));
@@ -4859,7 +4868,7 @@ function renderWeekLineup(week) {
   }
 }
 function renderWeeks() {
-  $("weekBox").hidden = !rows.length && !weeks.length;
+  $("weekCmpBox").hidden = !rows.length && !weeks.length;
   const sel = $("weekSel"), cur = sel.value;
   sel.replaceChildren(...weeks.map((w, i) => new Option(w.name, String(i))).reverse());
   if (!weeks.length) sel.append(new Option(T("Noch keine Woche gespeichert"), ""));
@@ -6121,6 +6130,33 @@ function takeSection(name, incoming) {
   pendingBackup = parseBackup(JSON.stringify(data)); applyBackup();
   pendingBackup = keep; $("backupMsg").textContent = text;
 }
+/* Drei-Wege-Abgleich: letzter gemeinsamer Stand, eigener Stand, Stand online */
+const stable = v => JSON.stringify(v, (k, x) => x && typeof x === "object" && !Array.isArray(x) ? Object.fromEntries(Object.keys(x).sort().map(i => [i, x[i]])) : x);
+function merge3(base, mine, theirs) {
+  if (stable(mine) === stable(base)) return theirs;
+  if (stable(theirs) === stable(base) || stable(mine) === stable(theirs)) return mine;
+  if (mine === undefined) return theirs;
+  if (theirs === undefined) return mine;
+  const obj = v => !!v && typeof v === "object" && !Array.isArray(v);
+  if (Array.isArray(mine) && Array.isArray(theirs)) {
+    const old = Array.isArray(base) ? base : [], all = [...old, ...mine, ...theirs];
+    const named = all.every(x => obj(x) && typeof x.name === "string"), plain = all.every(x => typeof x !== "object");
+    if (!named && !plain) return mine;
+    const map = list => {
+      const out = new Map(), n = new Map();
+      for (const x of list) { const k = named ? x.name.toLowerCase() : String(x), i = n.get(k) || 0; n.set(k, i + 1); out.set(k + "#" + i, x); }
+      return out;
+    };
+    const b = map(old), m = map(mine), t = map(theirs);
+    return [...new Set([...t.keys(), ...m.keys()])].map(k => merge3(b.get(k), m.get(k), t.get(k))).filter(x => x !== undefined);
+  }
+  if (obj(mine) && obj(theirs)) {
+    const old = obj(base) ? base : {}, out = {};
+    for (const k of new Set([...Object.keys(theirs), ...Object.keys(mine)])) { const v = merge3(old[k], mine[k], theirs[k]); if (v !== undefined) out[k] = v; }
+    return out;
+  }
+  return mine;
+}
 async function syncLists() {
   if (!CLOUD || !unlocked || syncBusy || typing() || !cloudGet(signKey())) return;
   syncBusy = true;
@@ -6137,9 +6173,18 @@ async function syncLists() {
       try {
         if (remote && (!seen || seen.time !== remote.time)) {
           const changedHere = seen ? local !== seen.local : !isEmpty(part, name);
+          let old = null; try { old = seen && JSON.parse(seen.local); } catch {}
           if (changedHere && local !== JSON.stringify(remote.data)) { cloudPut(signKey() + "-alt", JSON.stringify(allData())); $("syncUndo").hidden = false; }
-          takeSection(name, remote.data);
-          base[name] = {time:remote.time, local:JSON.stringify(section(canonical(), name))};
+          if (changedHere && old) {
+            /* beide haben etwas geändert: zusammenführen und das Ergebnis gleich hochladen */
+            takeSection(name, merge3(old, part, remote.data));
+            const both = section(canonical(), name);
+            base[name] = {time:await cloudWrite("admin/sync-" + name, both, token, "&currentDocument.updateTime=" + encodeURIComponent(remote.time)), local:JSON.stringify(both)};
+            await logList(name, token);
+          } else {
+            takeSection(name, remote.data);
+            base[name] = {time:remote.time, local:JSON.stringify(section(canonical(), name))};
+          }
           renderStart();
         } else if (remote ? local !== seen.local : !isEmpty(part, name)) {
           if (remote) await keepHistory(name, remote.data, token);
