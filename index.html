@@ -5844,10 +5844,11 @@ function initCloud() {
   };
   $("syncUndo").hidden = !cloudGet(signKey() + "-alt");
   loadOnline();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadOnline(); syncLists(); } });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { lastUse = Date.now(); loadOnline(); syncLists(); } });
+  for (const type of ["pointerdown", "keydown", "scroll"]) document.addEventListener(type, () => { const slept = Date.now() - lastUse > 6e5; lastUse = Date.now(); if (slept) { loadOnline(); syncLists(); } }, {passive:true, capture:true});
   /* Mitglieder bekommen Ankündigungen und Guides, Admins zusätzlich die Listen */
-  setInterval(() => { if (!document.hidden) loadOnline(); }, 60000);
-  setInterval(() => { if (!document.hidden) syncLists(); }, 15000);
+  setInterval(() => { if (!document.hidden && Date.now() - lastUse < 6e5) loadOnline(); }, 180000);
+  setInterval(() => { if (!document.hidden && Date.now() - lastUse < 6e5) syncLists(); }, 30000);
   setTimeout(syncLists, 0);
 }
 /* ---- Online-Funktionen für Member: Anmeldung, Abwesenheit, Aufstellung ---- */
@@ -6148,12 +6149,22 @@ function renderAdminData() {
   sel.replaceChildren(new Option(T(adminData.history.length ? "Stand wählen" : "Noch kein früherer Stand"), ""), ...adminData.history.map(x => new Option(label[x.name] + " · " + new Date(x.at).toLocaleString(lang, {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}), x.at + "|" + x.name)));
   sel.value = adminData.history.some(x => x.at + "|" + x.name === cur) ? cur : "";
 }
+const ENTRY_PAGES = ["signup", "lineup", "absence"], KEEP_DAYS = 14;
+let openPage = "", entriesAt = 0, lastUse = Date.now();
 async function loadAdminData(token) {
-  adminData.signups = await listEntries("signups", token);
-  adminData.absences = await listEntries("absences", token);
-  if (isHead()) try { accessItems = (await listEntries("access", token)).map(x => ({...x, id:decodeURIComponent(x.id)})); } catch {}
-  renderAccess();
+  if (!ENTRY_PAGES.includes(openPage) || Date.now() - entriesAt < 6e4) return;
+  entriesAt = Date.now();
+  const limit = isoDay(new Date(Date.now() - KEEP_DAYS * 864e5));
+  for (const [coll, day] of [["signups", "week"], ["absences", "to"]]) {
+    const list = await listEntries(coll, token), old = list.filter(x => x[day] && x[day] < limit).slice(0, 50);
+    adminData[coll] = list.filter(x => !old.includes(x));
+    for (const x of old) try { await deleteEntry(coll, x.id, token); } catch {}
+  }
   renderAdminData();
+}
+async function loadAccess() {
+  if (!isHead()) return;
+  try { accessItems = (await listEntries("access", await cloudToken())).map(x => ({...x, id:decodeURIComponent(x.id)})); renderAccess(); renderLog(); } catch {}
 }
 /* vor dem Überschreiben den alten Stand als eigenen Eintrag aufheben: anlegen dürfen alle Admins, löschen nur der Head-Admin */
 async function keepHistory(name, part, token) {
@@ -6181,6 +6192,9 @@ function openSub(key) {
   $("admin").classList.toggle("sub", !!key);
   for (const x of document.querySelectorAll("#cloudAdmin section[data-sub]")) x.classList.toggle("open", x.dataset.sub === key);
   $("adminNav").hidden = !!key; $("subBack").hidden = !key; $("cloudMsg").textContent = "";
+  openPage = key; entriesAt = 0;
+  if (ENTRY_PAGES.includes(key)) cloudToken().then(loadAdminData).catch(() => {});
+  if (key === "head" || key === "log") loadAccess();
   window.scrollTo(0, 0);
 }
 function initOnlineAdmin() {
