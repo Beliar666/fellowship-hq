@@ -508,16 +508,17 @@ body header .leader,body header .creator{justify-self:center}
 <div class="fleet" aria-hidden="true"><span class="ship s1"><img alt="" src="img/9752fc53419a.webp"></span><span class="ship s2"><img alt="" src="img/f4afcbbe2039.webp"></span><span class="ship s3"><img alt="" src="img/2556d3237925.webp"></span><span class="ship s4"><img alt="" src="img/24ff385d799b.webp"></span></div>
 <style>#delDays summary{cursor:pointer;padding:6px 0}.delgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.delgrid [data-del="all"]{grid-column:1/-1}.delgrid [data-armed]{outline:2px solid #ff6b6b}</style>
 <style>.redobox{display:flex;gap:8px;align-items:center}.redobox input{width:20px;height:20px;flex:none;margin:0}</style>
-<style>.tablearea{display:flex!important;flex-direction:column;gap:14px}
-.side.tools{position:static;max-height:none;overflow:visible}
+<style>.side.tools{order:2}
+@media (min-width:900px){.side.tools{order:0;padding:10px}}
 .toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
-@media (min-width:760px){.toolbar{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (min-width:900px){.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .toolbar>button,.toolbar>a.btn,#delDays summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;min-height:62px;padding:8px 4px;text-align:center;font-size:12.5px;line-height:1.25;text-decoration:none;box-sizing:border-box;margin:0;overflow-wrap:anywhere}
 #delDays summary{cursor:pointer;list-style:none;border:1px solid var(--accent);border-color:rgba(160,120,220,.45)}
 #delDays summary::-webkit-details-marker{display:none}
 #delDays[open]{grid-column:1/-1}
 #delDays[open] summary{min-height:0;margin-bottom:8px}
-#delDays .delgrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#delDays .delgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (min-width:900px){#delDays .delgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tools [hidden],main .tools [hidden]{display:none!important}
 #dedupe{margin-top:8px}
 .uprow{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:end}
