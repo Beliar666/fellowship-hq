@@ -827,7 +827,11 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #boardBox.target #boardDrop,#boardBox.over #boardDrop{border-color:var(--accent);color:var(--accent);border-style:solid}
 #boardBox.over{outline:3px solid var(--accent);outline-offset:3px}
 @media (pointer:coarse){#boardDrop{display:none}}
+#popups{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));display:grid;gap:8px;z-index:60}
+#popups .popup{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;background:#1d0d35;color:#f9f0ff;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#popups button{min-width:40px;margin:0;padding:6px 10px;font-size:20px;line-height:1}
 </style>
+<div id="popups" role="status" aria-live="polite"></div>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -3831,6 +3835,12 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender.": ["Pop-ups arrive while the app is open. For reminders when the app is closed, use the calendar.", "Notificările apar cât timp aplicația este deschisă. Pentru mementouri cu aplicația închisă, folosește calendarul."],
+  "Pop-ups sind im Browser blockiert.": ["Pop-ups are blocked in the browser.", "Notificările sunt blocate în browser."],
+  "Pop-ups sind auf diesem Gerät erlaubt.": ["Pop-ups are allowed on this device.", "Notificările sunt permise pe acest dispozitiv."],
+  "Pop-ups auf diesem Gerät erlauben": ["Allow pop-ups on this device", "Permite notificările pe acest dispozitiv"],
+  "{name} läuft jetzt": ["{name} is on now", "{name} are loc acum"],
+  "Noch {time} bis {name}": ["{time} until {name}", "Mai sunt {time} până la {name}"],
   "Tag 5 (leer = wie Tag 1 bis 4)": ["Day 5 (empty = same as days 1 to 4)", "Ziua 5 (gol = ca zilele 1–4)"],
   "Die obere Zeile gilt für Tag 1 bis 4.": ["The top line applies to days 1 to 4.", "Rândul de sus este pentru zilele 1–4."],
   "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Drag a screenshot here, or click here and paste with Ctrl+V (Mac: Cmd+V).", "Trage captura aici sau dă clic aici și lipește cu Ctrl+V (Mac: Cmd+V)."],
@@ -4174,6 +4184,12 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender.": ["Les notifications arrivent tant que l'application est ouverte. Application fermée, utilisez le calendrier.", "Los avisos llegan mientras la app está abierta. Con la app cerrada, usa el calendario.", "Le notifiche arrivano finché l'app è aperta. Ad app chiusa, usa il calendario.", "Os avisos chegam enquanto o app está aberto. Com o app fechado, use o calendário.", "Powiadomienia przychodzą, gdy aplikacja jest otwarta. Przy zamkniętej użyj kalendarza.", "Bildirimler uygulama açıkken gelir. Uygulama kapalıyken takvimi kullan.", "Уведомления приходят, пока приложение открыто. Когда оно закрыто, используйте календарь.", "应用打开时才会弹出通知。关闭应用时请使用日历。", "通知はアプリを開いている間だけ届きます。閉じているときはカレンダーを使ってください。", "알림은 앱이 열려 있을 때 옵니다. 앱을 닫았을 때는 캘린더를 사용하세요.", "Meldingen komen zolang de app open is. Gebruik de agenda als de app dicht is."],
+  "Pop-ups sind im Browser blockiert.": ["Les notifications sont bloquées dans le navigateur.", "Los avisos están bloqueados en el navegador.", "Le notifiche sono bloccate nel browser.", "Os avisos estão bloqueados no navegador.", "Powiadomienia są zablokowane w przeglądarce.", "Bildirimler tarayıcıda engellendi.", "Уведомления заблокированы в браузере.", "浏览器已屏蔽通知。", "ブラウザで通知がブロックされています。", "브라우저에서 알림이 차단되었습니다.", "Meldingen zijn geblokkeerd in de browser."],
+  "Pop-ups sind auf diesem Gerät erlaubt.": ["Les notifications sont autorisées sur cet appareil.", "Los avisos están permitidos en este dispositivo.", "Le notifiche sono consentite su questo dispositivo.", "Os avisos estão permitidos neste dispositivo.", "Powiadomienia są dozwolone na tym urządzeniu.", "Bu cihazda bildirimlere izin verildi.", "Уведомления на этом устройстве разрешены.", "此设备已允许通知。", "この端末では通知が許可されています。", "이 기기에서 알림이 허용되었습니다.", "Meldingen zijn toegestaan op dit apparaat."],
+  "Pop-ups auf diesem Gerät erlauben": ["Autoriser les notifications sur cet appareil", "Permitir avisos en este dispositivo", "Consenti le notifiche su questo dispositivo", "Permitir avisos neste dispositivo", "Zezwól na powiadomienia na tym urządzeniu", "Bu cihazda bildirimlere izin ver", "Разрешить уведомления на этом устройстве", "允许在此设备上弹出通知", "この端末で通知を許可", "이 기기에서 알림 허용", "Meldingen op dit apparaat toestaan"],
+  "{name} läuft jetzt": ["{name} a commencé", "{name} está en curso", "{name} è in corso", "{name} está acontecendo", "{name} trwa", "{name} şu an devam ediyor", "{name} уже идёт", "{name} 正在进行", "{name} 開催中", "{name} 진행 중", "{name} is nu bezig"],
+  "Noch {time} bis {name}": ["Encore {time} avant {name}", "Faltan {time} para {name}", "Mancano {time} a {name}", "Faltam {time} para {name}", "Jeszcze {time} do: {name}", "{name} için {time} kaldı", "До {name}: {time}", "距离 {name} 还有 {time}", "{name} まであと {time}", "{name}까지 {time} 남음", "Nog {time} tot {name}"],
   "Tag 5 (leer = wie Tag 1 bis 4)": ["Jour 5 (vide = comme les jours 1 à 4)", "Día 5 (vacío = como los días 1 a 4)", "Giorno 5 (vuoto = come i giorni 1–4)", "Dia 5 (vazio = como os dias 1 a 4)", "Dzień 5 (puste = jak dni 1–4)", "5. gün (boş = 1–4. günlerle aynı)", "День 5 (пусто = как дни 1–4)", "第 5 天（留空 = 同第 1 至 4 天）", "5日目（空欄＝1～4日目と同じ）", "5일차(비우면 1~4일차와 동일)", "Dag 5 (leeg = zoals dag 1 t/m 4)"],
   "Die obere Zeile gilt für Tag 1 bis 4.": ["La ligne du haut vaut pour les jours 1 à 4.", "La línea de arriba vale para los días 1 a 4.", "La riga in alto vale per i giorni da 1 a 4.", "A linha de cima vale para os dias 1 a 4.", "Górny wiersz dotyczy dni 1–4.", "Üstteki satır 1–4. günler için geçerlidir.", "Верхняя строка — для дней 1–4.", "上面一行适用于第 1 至 4 天。", "上の行は1～4日目用です。", "위 줄은 1~4일차에 적용됩니다.", "De bovenste regel geldt voor dag 1 t/m 4."],
   "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Glissez la capture ici, ou cliquez ici et collez avec Ctrl+V (Mac : Cmd+V).", "Arrastra la captura aquí, o haz clic aquí y pega con Ctrl+V (Mac: Cmd+V).", "Trascina qui lo screenshot, oppure clicca qui e incolla con Ctrl+V (Mac: Cmd+V).", "Arraste a captura para aqui, ou clique aqui e cole com Ctrl+V (Mac: Cmd+V).", "Przeciągnij zrzut tutaj albo kliknij tutaj i wklej przez Ctrl+V (Mac: Cmd+V).", "Ekran görüntüsünü buraya sürükle veya buraya tıklayıp Ctrl+V (Mac: Cmd+V) ile yapıştır.", "Перетащите скриншот сюда или нажмите здесь и вставьте через Ctrl+V (Mac: Cmd+V).", "将截图拖到这里，或点击这里后按 Ctrl+V（Mac：Cmd+V）粘贴。", "スクショをここにドラッグするか、ここをクリックして Ctrl+V（Mac：Cmd+V）で貼り付け。", "스크린샷을 여기로 끌어오거나, 여기를 클릭하고 Ctrl+V(Mac: Cmd+V)로 붙여넣으세요.", "Sleep de screenshot hierheen, of klik hier en plak met Ctrl+V (Mac: Cmd+V)."],
@@ -6851,6 +6867,56 @@ function calendarFile(list = calItems(), lead = calLead()) {
   return new Blob([lines.join("\r\n") + "\r\n"], {type:"text/calendar"});
 }
 const googleLink = x => { const c = calTimes(x, new Date()); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(G(x.name)) + "&dates=" + c.from + "/" + c.to + "&recur=" + encodeURIComponent("RRULE:" + c.rule); };
+/* Pop-up vor jedem Termin; die Geräte-Meldung kommt nur, solange die App offen ist */
+const popStore = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch { return ""; } };
+const popList = k => popStore(k).split(",").filter(Boolean);
+const popAdd = (k, id) => popStore(k, [...popList(k), id].slice(-40).join(","));
+function popDue(now) {
+  const off = calOff(), lead = calLead() * 60000;
+  return EVENTS.flatMap((e, i) => {
+    if (off.has("event-" + i) || (e.name.startsWith("GVG") && off.has("gvg")) || (e.name.startsWith("SVS") && off.has("svs"))) return [];
+    const t = nextStart(e, now);
+    return t && t - now <= lead ? [{id:e.name + "@" + t.toISOString(), e, t}] : [];
+  });
+}
+function popNotify(text) {
+  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  const opts = {icon:"icon-192.png", tag:text};
+  const plain = () => { try { new Notification(text, opts); } catch {} };
+  if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(text, opts)).catch(plain);
+  else plain();
+}
+function popTick() {
+  const now = new Date(), gone = popList("ff-popup-zu"), box = $("popups");
+  const due = popDue(now);
+  box.replaceChildren(...due.filter(x => !gone.includes(x.id)).map(x => {
+    const min = Math.ceil((x.t - now) / 60000), name = G(x.e.name);
+    const text = min > 0 ? T("Noch {time} bis {name}", {time:min >= 60 ? Math.floor(min / 60) + " h " + (min % 60) + " min" : min + " min", name}) : T("{name} läuft jetzt", {name});
+    const card = cell("div", "", "popup"), close = cell("button", "×");
+    close.type = "button"; close.setAttribute("aria-label", T("Schließen"));
+    close.onclick = () => { popAdd("ff-popup-zu", x.id); popTick(); };
+    card.append(cell("span", "⏰ " + text), close);
+    const told = x.id + (min > 0 ? "" : "#start");
+    if (!popList("ff-popup-gemeldet").includes(told)) { popAdd("ff-popup-gemeldet", told); popNotify(text); }
+    return card;
+  }));
+}
+function popButton() {
+  const b = cell("button", ""); b.type = "button"; b.id = "popAllow";
+  const note = cell("p", T("Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender."), "muted");
+  const state = () => {
+    const can = "Notification" in window && !!document.querySelector('link[rel="manifest"]');
+    b.hidden = !can; if (!can) return;
+    b.textContent = T(Notification.permission === "granted" ? "Pop-ups sind auf diesem Gerät erlaubt." : Notification.permission === "denied" ? "Pop-ups sind im Browser blockiert." : "Pop-ups auf diesem Gerät erlauben");
+    b.disabled = Notification.permission !== "default";
+  };
+  b.onclick = async () => { try { await Notification.requestPermission(); } catch {} state(); if (Notification.permission === "granted") { popStore("ff-popup-gemeldet", ""); popTick(); } };
+  state();
+  const wrap = cell("div", ""); wrap.append(b, note); return wrap;
+}
+setInterval(popTick, 15000);
+setTimeout(popTick, 500);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 let calDrawn = "";
 function renderCal() {
   const now = new Date(), items = calItems();
@@ -6866,7 +6932,7 @@ function renderCal() {
   }));
   const lead = document.createElement("select"); lead.id = "calLead";
   lead.replaceChildren(...[[15, "15 min"], [30, "30 min"], [60, "1 h"]].map(([v, t]) => new Option(t, v)));
-  lead.value = calLead(); lead.onchange = () => cloudPut("-cal-vorher", lead.value);
+  lead.value = calLead(); lead.onchange = () => { cloudPut("-cal-vorher", lead.value); popTick(); };
   const leadRow = cell("label", T("Erinnern vorher") + " "); leadRow.append(lead);
   const go = cell("button", T("In den Kalender übernehmen")); go.type = "button"; go.id = "calBtn";
   go.onclick = async () => {
@@ -6878,7 +6944,7 @@ function renderCal() {
   const google = cell("details", ""), links = cell("ul", "");
   links.append(...items.map(x => { const li = cell("li", ""), a = cell("a", G(x.name)); a.href = googleLink(x); a.target = "_blank"; a.rel = "noopener"; li.append(a); return li; }));
   google.append(cell("summary", T("Google Kalender")), cell("p", T("Öffnet sich die Datei nicht? Trage die Termine hier einzeln ein. Die Erinnerung stellst du dann in Google ein.")), links);
-  $("calBox").replaceChildren(cell("h3", T("Erinnerungen")), cell("p", T("Wähle die Termine, an die dein Handy dich erinnern soll. GVG und SVS melden sich am Sonntagabend.")), checks, leadRow, go, msg, google);
+  $("calBox").replaceChildren(cell("h3", T("Erinnerungen")), cell("p", T("Wähle die Termine, an die dein Handy dich erinnern soll. GVG und SVS melden sich am Sonntagabend.")), checks, leadRow, popButton(), go, msg, google);
 }
 /* Bin ich dabei? Sucht den gewählten Namen in der veröffentlichten Aufstellung */
 function renderMine() {
