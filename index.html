@@ -797,6 +797,20 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
 #boardBox input{min-width:0}
 #boardBox label:has(#boardWith){display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;margin:8px 0}
 @media (max-width:600px){.boardwrap td .long{display:none}.boardcard th,.boardcard td{padding-left:3px;padding-right:3px;font-size:13px}}
+#guildArea .teamtabs{position:relative}
+#boardBox{margin-bottom:14px}
+#boardTable th{padding:6px 4px;font-size:12px}
+#boardTable td{padding:2px 4px}
+#boardTable input{min-height:32px;padding:3px 6px;background:transparent;border-color:transparent}
+#boardTable input:hover,#boardTable input:focus{border-color:var(--line)}
+#boardSaved>summary{cursor:pointer;font-weight:700;color:var(--accent);padding:4px 0}
+@media (max-width:600px){#boardTable input{border-color:var(--line)}}
+@media (max-width:600px){
+#boardTable tr{grid-template-columns:repeat(4,1fr)}
+#boardTable td:nth-child(3){grid-column:span 3}
+#boardTable td[data-l]::before{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#boardTable input{padding:3px 2px;font-size:13px}
+}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1088,7 +1102,6 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
 
   <nav class="tabs" aria-label="Bereiche">
     <button data-tab="table" aria-pressed="true">Tabelle</button>
-    <button data-tab="guilds" class="single" aria-pressed="false">Gilden</button>
     <button data-tab="eval" aria-pressed="false">Auswertung</button>
     <button data-tab="weeks" aria-pressed="false">Wochen</button>
     <button data-tab="store" aria-pressed="false">Speichern</button>
@@ -1096,6 +1109,20 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
   </nav>
 
   <div class="panel" id="tab-table">
+  <div class="single" id="guildArea">
+  <div class="teamtabs single" role="group" aria-label="Team"><button type="button" id="boardTeamA" aria-pressed="true">Team A 18 UTC</button><button type="button" id="boardTeamB" aria-pressed="false">Team B 23 UTC</button></div>
+  <section class="box single" id="boardBox">
+    <h2>Gildenergebnis</h2>
+    <div class="row">
+      <label>Datum<input type="date" id="boardDate"></label>
+      <label class="btnlike">Screenshot lesen<input type="file" id="boardFile" accept="image/*"></label>
+    </div>
+    <div class="boardwrap"><table id="boardTable"><thead><tr id="boardHead"></tr></thead><tbody id="boardBody"></tbody></table></div>
+    <label><input type="checkbox" id="boardWith" checked> <span id="boardLinkText"></span></label>
+    <div class="row"><button type="button" class="primary" id="boardSave">Kampf speichern</button></div>
+    <p id="boardMsg" role="status"></p>
+  </section>
+  </div>
   <section class="box" id="marker" hidden>
     <h2>Bereiche markieren</h2>
     <p>Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.</p>
@@ -1127,6 +1154,7 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
 
   <section class="box" id="tableSection">
     <p id="doneMsg" role="status" hidden></p>
+    <h2 class="single">Spieler</h2>
     <div class="row">
       <input type="search" id="q" class="grow" placeholder="Name suchen" aria-label="Name suchen">
       <select id="guild" class="grow" aria-label="Nach Gilde filtern"></select>
@@ -1181,6 +1209,11 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
     <div class="wrap"><table><thead><tr><th>Woche</th><th class="z">Punkte</th><th class="z chestUI">Kisten</th></tr></thead><tbody id="histBody"></tbody></table></div>
     <button id="histClose">Schließen</button>
   </section>
+  <div class="single"><section class="box">
+    <details id="boardSaved"><summary>Gespeicherte Kämpfe</summary>
+    <p id="boardSum"></p>
+    <div id="boardList"></div>
+  </details></section></div>
   </div>
 
   <div class="panel" id="tab-eval" hidden>
@@ -1227,27 +1260,6 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
     <textarea id="remText" rows="8" aria-label="Erinnerung für den Gildenchat" hidden></textarea>
     <button id="remCopy" hidden>Text kopieren</button>
     <p id="remMsg" role="status"></p>
-  </section>
-  </div>
-
-  <div class="panel" id="tab-guilds" hidden>
-  <div class="teamtabs single" role="group" aria-label="Team"><button type="button" id="boardTeamA" aria-pressed="true">Team A 18 UTC</button><button type="button" id="boardTeamB" aria-pressed="false">Team B 23 UTC</button></div>
-  <section class="box single" id="boardBox">
-    <h2>Gildenergebnis</h2>
-    <div class="row">
-      <label>Datum<input type="date" id="boardDate"></label>
-      <label class="btnlike">Screenshot lesen<input type="file" id="boardFile" accept="image/*"></label>
-    </div>
-    <div class="boardwrap"><table id="boardTable"><thead><tr id="boardHead"></tr></thead><tbody id="boardBody"></tbody></table></div>
-    <p class="muted">Spieler und Spielerpunkte kommen automatisch aus der Tabelle.</p>
-    <label><input type="checkbox" id="boardWith" checked> <span id="boardLinkText"></span></label>
-    <div class="row"><button type="button" class="primary" id="boardSave">Kampf speichern</button></div>
-    <p id="boardMsg" role="status"></p>
-  </section>
-  <section class="box single">
-    <h2>Gespeicherte Kämpfe</h2>
-    <p id="boardSum"></p>
-    <div id="boardList"></div>
   </section>
   </div>
 
@@ -4415,8 +4427,16 @@ function visible() {
       return cmpText(a.name, b.name) * sortDir;
     });
 }
+/* Die Spielertabelle zeigt das oben gewählte Team, solange nicht anders gefiltert wird */
+var teamChosen = null;
+function applyTeam() {
+  let t = "A";
+  try { t = document.getElementById("boardTeamB").getAttribute("aria-pressed") === "true" ? "B" : "A"; } catch {}
+  $("teamFilter").value = teamChosen !== null ? teamChosen : rows.some(r => r.team) ? t : "all";
+}
 function render() {
   sync();
+  if (!daysOn) { applyTeam(); queueMicrotask(() => { if (!daysOn) renderBoards(); }); }
   document.querySelector("main").classList.toggle("alldays", view === "all");
   $("delDays").hidden = !daysOn;
   queueMicrotask(syncTools);
@@ -4492,6 +4512,7 @@ function render() {
     const k = r.gilde.toLowerCase(), g = shown.get(k) || {name:r.gilde || T("Ohne Gilde"), n:0, s:0, kp:0};
     g.n++; g.s += num(r.zahl) || 0; g.kp += num(r.kp || "") || 0; shown.set(k, g);
   }
+  $("count").hidden = !daysOn;
   $("count").replaceChildren(...[...shown.values()].sort((a, b) => cmpText(a.name, b.name)).map(g => {
     const line = document.createElement("div");
     line.textContent = T("{g} – Personen: {n}, Gesamtpunktzahl: {s}", {g:g.name, n:g.n, s:g.s.toLocaleString(loc())});
@@ -4989,7 +5010,7 @@ $("files").addEventListener("change", () => queueMicrotask(syncTools));
 $("day").addEventListener("change", () => syncTools());
 $("reset").addEventListener("click", () => queueMicrotask(syncTools));
 $("files").onchange = () => { $("go").disabled = !$("files").files.length; };
-$("q").oninput = render; $("box").oninput = render; $("boxMode").onchange = render; $("guild").onchange = render; $("teamFilter").onchange = () => { clearReminder(); render(); };
+$("q").oninput = render; $("box").oninput = render; $("boxMode").onchange = render; $("guild").onchange = render; $("teamFilter").onchange = () => { teamChosen = $("teamFilter").value; clearReminder(); render(); };
 $("sort").onchange = () => { const [k, d] = $("sort").value.split(":"); sortKey = k; sortDir = +d; render(); };
 document.querySelectorAll("th button").forEach(b => b.onclick = () => {
   const k = b.dataset.k;
@@ -5513,15 +5534,14 @@ $("guild").addEventListener("change", clearReminder);
 /* Reiter */
 function showTab(name) {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === name)));
-  for (const n of ["table", "eval", "teams", "guilds", "weeks", "store"]) $("tab-" + n).hidden = n !== name;
-  if (name === "guilds") renderBoards();
+  for (const n of ["table", "eval", "teams", "weeks", "store"]) $("tab-" + n).hidden = n !== name;
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 
 /* Schattenfront: Gildenergebnis je Kampf (4 Gilden), Team A und Team B getrennt */
 const OUR_TAG = "FF";
-let boardTeam = "A", boardRows = [], boardEdit = "", boardArmed = "";
-const boardDraft = {A:{rows:[], edit:""}, B:{rows:[], edit:""}};
+let boardTeam = "A", boardRows = [], boardEdit = "", boardArmed = "", boardAuto = false;
+const boardDraft = {A:{rows:[], edit:"", auto:false}, B:{rows:[], edit:"", auto:false}};
 const boards = () => { const v = readStore("-gilden", []); return Array.isArray(v) ? v : []; };
 const boardNum = v => Number(String(v ?? "").replace(/\D/g, "")) || 0;
 const boardFmt = n => n.toLocaleString(lang === "de" ? "de-DE" : "en-US");
@@ -5621,9 +5641,13 @@ function playerList(list) {
   const wrap = cell("div", "", "boardwrap"); wrap.append(table); box.append(wrap);
   return box;
 }
+const rowsOf = m => emptyBoard().map((e, i) => m.list[i] ? Object.fromEntries(BOARD_FIELDS.map(k => [k, String(m.list[i][k] || "")])) : e);
 function renderBoards() {
   if (!$("boardDate").value) $("boardDate").value = fileDate();
   for (const t of ["A", "B"]) $("boardTeam" + t).setAttribute("aria-pressed", String(t === boardTeam));
+  const kept = boards().find(m => m.name === $("boardDate").value + " " + boardTeam);
+  if (boardAuto && !kept) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
+  if (kept && (boardAuto || (!boardEdit && !boardRows.some(r => r.points)))) { boardRows = rowsOf(kept); boardEdit = kept.name; boardAuto = true; }
   fromTable(); drawBoardInput(); linkInfo();
   const list = boards().filter(m => m.team === boardTeam).sort((a, b) => a.date < b.date ? 1 : -1);
   const mine = list.map(m => ({m, us:m.list.findIndex(g => boardKey(g.tag) === OUR_TAG)})).filter(x => x.us >= 0 && x.m.list[x.us].points);
@@ -5633,13 +5657,14 @@ function renderBoards() {
     const edit = cell("button", T("Bearbeiten")), del = cell("button", T(boardArmed === m.name ? "Wirklich löschen?" : "Löschen"));
     edit.type = del.type = "button";
     edit.onclick = () => {
-      boardEdit = m.name; $("boardDate").value = m.date;
-      boardRows = emptyBoard().map((e, i) => m.list[i] ? Object.fromEntries(BOARD_FIELDS.map(k => [k, String(m.list[i][k] || "")])) : e);
+      boardEdit = m.name; boardAuto = false; $("boardDate").value = m.date; boardRows = rowsOf(m);
       drawBoardInput(); $("boardMsg").textContent = ""; $("boardBox").scrollIntoView({block:"start"});
     };
     del.onclick = () => {
       if (boardArmed !== m.name) { boardArmed = m.name; return renderBoards(); }
-      boardArmed = ""; writeStore("-gilden", boards().filter(x => x.name !== m.name)); renderBoards();
+      boardArmed = ""; writeStore("-gilden", boards().filter(x => x.name !== m.name));
+      if (boardEdit === m.name) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
+      renderBoards();
     };
     row.append(edit, del); card.append(head, boardTable(m, list[n + 1]));
     const t = linkedTable(m.name); if (t) card.append(playerList(t.rows));
@@ -5662,7 +5687,7 @@ function saveBoard() {
     writeStore(key, [...saved.filter(t => t.board !== name && t.board !== boardEdit && t.name !== title), entry]);
     renderTables();
   }
-  boardEdit = ""; boardRows = emptyBoard(); $("boardMsg").textContent = T("Kampf gespeichert."); renderBoards();
+  boardEdit = ""; boardAuto = false; boardRows = emptyBoard(); $("boardMsg").textContent = T("Kampf gespeichert."); renderBoards();
 }
 async function loadBoard(file) {
   $("boardMsg").textContent = T("Der Screenshot wird gelesen …");
@@ -5670,17 +5695,23 @@ async function loadBoard(file) {
     const got = await readBoard(file);
     if (!got.length) return void ($("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."));
     /* eine neue Rangliste ersetzt die Zeilen, danach kommen die Tabellenwerte dazu */
-    if (!boardRows.length || got.some(g => g.points)) boardRows = emptyBoard();
+    if (!boardRows.length || got.some(g => g.points)) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
     fillBoard(got); fromTable(); drawBoardInput(); $("boardMsg").textContent = T("Bitte die Werte vor dem Speichern prüfen.");
   } catch (e) { console.error(e); $("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."); }
 }
 for (const t of ["A", "B"]) $("boardTeam" + t).onclick = () => {
   if (t === boardTeam) return;
-  boardDraft[boardTeam] = {rows:boardRows, edit:boardEdit};
-  boardTeam = t; ({rows:boardRows, edit:boardEdit} = boardDraft[t]); boardArmed = ""; $("boardMsg").textContent = ""; renderBoards();
+  boardDraft[boardTeam] = {rows:boardRows, edit:boardEdit, auto:boardAuto};
+  boardTeam = t; ({rows:boardRows, edit:boardEdit, auto:boardAuto} = boardDraft[t]); boardArmed = ""; $("boardMsg").textContent = "";
+  teamChosen = null; $("team").value = t; renderBoards(); render();
 };
+$("team").addEventListener("change", () => { const t = $("team").value; if (t && !daysOn) $("boardTeam" + t).onclick(); });
 $("boardFile").onchange = () => { const f = $("boardFile").files[0]; if (f) loadBoard(f); $("boardFile").value = ""; };
 $("boardSave").onclick = saveBoard;
+$("boardDate").onchange = () => {
+  if (boardAuto) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
+  $("boardMsg").textContent = ""; renderBoards();
+};
 /* Gespeicherte Tabelle zeigt das Gildenergebnis desselben Tages und Teams */
 function showLinked() {
   const t = readStore("-tabellen" + mode(), []).find(x => x.name === $("tabSel").value), m = t && t.board && boards().find(b => b.name === t.board);
