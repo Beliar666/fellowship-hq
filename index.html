@@ -5160,6 +5160,7 @@ $("delGo").onclick = () => {
 };
 $("clear").onclick = () => {
   if (!clearArmed) { clearArmed = true; $("clear").textContent = T("Wirklich leeren?"); setTimeout(() => { clearArmed = false; $("clear").textContent = T("Tabelle leeren"); }, 4000); return; }
+  if (!daysOn) clearBoards();
   rows = []; clearArmed = false; $("clear").textContent = T("Tabelle leeren"); save(); render();
 };
 try { const s = localStorage.getItem(KEY + "-stufen"); if (s) $("steps").value = s; } catch {}
@@ -5413,6 +5414,7 @@ $("undo").onclick = () => {
   while (list.length) {
     const step = list.pop(), old = JSON.parse(step.rows);
     if (sig(old) === sig(rows)) continue;
+    if (!daysOn && !rows.length && boardStash) { writeStore("-gildenentwurf", JSON.parse(boardStash)); boardStash = null; }
     rows = old; aliases = JSON.parse(step.aliases);
     writeStore("-namen", aliases);
     try { localStorage.setItem(KEY + mode(), JSON.stringify(rows)); } catch {}
@@ -5694,9 +5696,16 @@ function playerList(list) {
 }
 const rowsOf = m => emptyBoard().map((e, i) => m.list[i] ? Object.fromEntries(BOARD_FIELDS.map(k => [k, String(m.list[i][k] || "")])) : e);
 const boardDrafts = () => { const d = readStore("-gildenentwurf", {}); return {A:d.A || {}, B:d.B || {}}; };
+/* „Tabelle leeren“ räumt auch das Gildenergebnis oben weg; Gespeichertes bleibt */
+let boardStash = null;
+function clearBoards() {
+  const d = boardDrafts(), date = t => d[t].date || fileDate();
+  boardStash = JSON.stringify(d); boardRows = []; boardOpened.A = boardOpened.B = false; $("boardMsg").textContent = "";
+  writeStore("-gildenentwurf", {A:{date:date("A"), rows:[], cleared:true}, B:{date:date("B"), rows:[], cleared:true}});
+}
 function keepDraft(date) {
-  const d = boardDrafts();
-  d[boardTeam] = {date:date || $("boardDate").value, rows:boardRows};
+  const d = boardDrafts(), to = date || $("boardDate").value, old = d[boardTeam];
+  d[boardTeam] = {date:to, rows:boardRows, cleared:!!old.cleared && old.date === to && !boardRows.some(r => r.points)};
   writeStore("-gildenentwurf", d);
 }
 const savedBoard = (date, team) => boards().find(m => m.name === date + " " + team);
@@ -5710,7 +5719,7 @@ function renderBoards() {
   /* neue Woche: ein schon gespeicherter alter Kampf macht Platz für den nächsten */
   if (!boardOpened[boardTeam] && date < last && savedBoard(date, boardTeam)) { date = last; boardRows = []; }
   const kept = savedBoard(date, boardTeam);
-  if (kept && !boardRows.some(r => r.points)) boardRows = rowsOf(kept);
+  if (kept && !d.cleared && !boardRows.some(r => r.points)) boardRows = rowsOf(kept);
   $("boardDate").value = date;
   document.querySelectorAll("[data-bteam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bteam === boardTeam)));
   fromTable(); drawBoardInput(); keepDraft(date);
@@ -6452,9 +6461,9 @@ $("asImage").onclick = async () => {
   const c = await resultImage();
   const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
   if (!blob) return;
-  $("preview").src = c.toDataURL("image/png"); $("preview").hidden = false;
-  $("preview").scrollIntoView({block:"nearest"});
+  $("preview").hidden = true;
   const ok = await saveFile(blob, "FF-Rangliste.png");
+  if (!ok) { $("preview").src = c.toDataURL("image/png"); $("preview").hidden = false; $("preview").scrollIntoView({block:"nearest"}); }
   $("msg").textContent = ok ? T("Bild erstellt.") : T("Speichern hat hier nicht geklappt. Halte das Bild gedrückt oder klicke es mit rechts an, um es zu sichern.");
 };
 const allData = () => {
