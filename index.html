@@ -1215,6 +1215,15 @@ main .box.noupload>.modes button{margin:0;text-align:center}
       <label>Von der ersten bis zur letzten Kiste, getrennt mit Semikolon
         <input type="text" id="steps" value="25.000; 95.400; 180.000; 358.000; 525.000; 950.000; 1.450.000; 2.020.000; 3.200.000">
       </label>
+      <div id="daySteps">
+        <p class="muted">Die obere Zeile gilt für Tag 1 bis 4.</p>
+        <label>Tag 5 (leer = wie Tag 1 bis 4)
+          <input type="text" id="steps5" value="">
+        </label>
+        <label>Tag 6
+          <input type="text" id="steps6" value="120.000; 250.000; 752.000; 1.232.000; 1.572.000; 2.572.000; 3.172.000; 4.344.000; 8.500.000">
+        </label>
+      </div>
     </details>
     <img id="preview" alt="" hidden>
   </section>
@@ -3822,6 +3831,8 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Tag 5 (leer = wie Tag 1 bis 4)": ["Day 5 (empty = same as days 1 to 4)", "Ziua 5 (gol = ca zilele 1–4)"],
+  "Die obere Zeile gilt für Tag 1 bis 4.": ["The top line applies to days 1 to 4.", "Rândul de sus este pentru zilele 1–4."],
   "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Drag a screenshot here, or click here and paste with Ctrl+V (Mac: Cmd+V).", "Trage captura aici sau dă clic aici și lipește cu Ctrl+V (Mac: Cmd+V)."],
   "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Saves the guild result and players of Team {t}, {d}.", "Se salvează rezultatul breslelor și jucătorii echipei {t}, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Players and player points are filled in automatically from the table.", "Jucătorii și punctele lor vin automat din tabel."],
@@ -4163,6 +4174,8 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Tag 5 (leer = wie Tag 1 bis 4)": ["Jour 5 (vide = comme les jours 1 à 4)", "Día 5 (vacío = como los días 1 a 4)", "Giorno 5 (vuoto = come i giorni 1–4)", "Dia 5 (vazio = como os dias 1 a 4)", "Dzień 5 (puste = jak dni 1–4)", "5. gün (boş = 1–4. günlerle aynı)", "День 5 (пусто = как дни 1–4)", "第 5 天（留空 = 同第 1 至 4 天）", "5日目（空欄＝1～4日目と同じ）", "5일차(비우면 1~4일차와 동일)", "Dag 5 (leeg = zoals dag 1 t/m 4)"],
+  "Die obere Zeile gilt für Tag 1 bis 4.": ["La ligne du haut vaut pour les jours 1 à 4.", "La línea de arriba vale para los días 1 a 4.", "La riga in alto vale per i giorni da 1 a 4.", "A linha de cima vale para os dias 1 a 4.", "Górny wiersz dotyczy dni 1–4.", "Üstteki satır 1–4. günler için geçerlidir.", "Верхняя строка — для дней 1–4.", "上面一行适用于第 1 至 4 天。", "上の行は1～4日目用です。", "위 줄은 1~4일차에 적용됩니다.", "De bovenste regel geldt voor dag 1 t/m 4."],
   "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Glissez la capture ici, ou cliquez ici et collez avec Ctrl+V (Mac : Cmd+V).", "Arrastra la captura aquí, o haz clic aquí y pega con Ctrl+V (Mac: Cmd+V).", "Trascina qui lo screenshot, oppure clicca qui e incolla con Ctrl+V (Mac: Cmd+V).", "Arraste a captura para aqui, ou clique aqui e cole com Ctrl+V (Mac: Cmd+V).", "Przeciągnij zrzut tutaj albo kliknij tutaj i wklej przez Ctrl+V (Mac: Cmd+V).", "Ekran görüntüsünü buraya sürükle veya buraya tıklayıp Ctrl+V (Mac: Cmd+V) ile yapıştır.", "Перетащите скриншот сюда или нажмите здесь и вставьте через Ctrl+V (Mac: Cmd+V).", "将截图拖到这里，或点击这里后按 Ctrl+V（Mac：Cmd+V）粘贴。", "スクショをここにドラッグするか、ここをクリックして Ctrl+V（Mac：Cmd+V）で貼り付け。", "스크린샷을 여기로 끌어오거나, 여기를 클릭하고 Ctrl+V(Mac: Cmd+V)로 붙여넣으세요.", "Sleep de screenshot hierheen, of klik hier en plak met Ctrl+V (Mac: Cmd+V)."],
   "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Enregistre le résultat des guildes et les joueurs de l’équipe {t}, {d}.", "Se guardan el resultado de gremios y los jugadores del equipo {t}, {d}.", "Salva il risultato delle gilde e i giocatori della squadra {t}, {d}.", "Guarda o resultado das guildas e os jogadores da equipa {t}, {d}.", "Zapisywane są wynik gildii i gracze drużyny {t}, {d}.", "Takım {t} lonca sonucu ve oyuncuları kaydedilir, {d}.", "Сохраняются результат гильдий и игроки команды {t}, {d}.", "保存{t}队的公会战绩和玩家，{d}。", "チーム{t}のギルド結果とプレイヤーを保存します（{d}）。", "팀 {t}의 길드 결과와 플레이어를 저장합니다, {d}.", "Slaat de gildenuitslag en spelers van team {t} op, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Les joueurs et leurs points viennent automatiquement du tableau.", "Los jugadores y sus puntos salen automáticamente de la tabla.", "Giocatori e punti arrivano automaticamente dalla tabella.", "Os jogadores e os pontos vêm automaticamente da tabela.", "Gracze i ich punkty pobierają się automatycznie z tabeli.", "Oyuncular ve puanları tablodan otomatik gelir.", "Игроки и их очки берутся из таблицы автоматически.", "玩家数和玩家总分会自动从表格读取。", "プレイヤー数と合計は表から自動で入ります。", "플레이어 수와 점수는 표에서 자동으로 채워집니다.", "Spelers en spelerpunten komen automatisch uit de tabel."],
@@ -4403,12 +4416,17 @@ function num(t) {
 }
 let chestsOn = true;
 try { chestsOn = localStorage.getItem(KEY + "-umrechnen") !== "aus"; } catch {}
-const steps = () => $("steps").value.split(/[;\s]+/).map(num).filter(v => v > 0).sort((a, b) => a - b);
+const stepList = id => $(id).value.split(/[;\s]+/).map(num).filter(v => v > 0).sort((a, b) => a - b);
+/* GVG: Tag 5 und Tag 6 haben eigene Stufen; ein leeres Feld gilt wie Tag 1 bis 4 */
+const steps = day => {
+  const own = game === "gvg" && (day === "5" || day === "6") ? stepList("steps" + day) : [];
+  return own.length ? own : stepList("steps");
+};
 const DAYS = ["1", "2", "3", "4", "5", "6"];
 let view = "all";
 try { const v = localStorage.getItem(KEY + "-ansicht"); if (DAYS.includes(v)) view = v; } catch {}
-const countChests = v => steps().filter(x => v >= x).length;
-const chests = r => view === "all" ? DAYS.reduce((sum, k) => sum + countChests(num((r.d || {})[k] || "") || 0), 0) : countChests(num(r.zahl) || 0);
+const countChests = (v, day) => steps(day).filter(x => v >= x).length;
+const chests = r => view === "all" ? DAYS.reduce((sum, k) => sum + countChests(num((r.d || {})[k] || "") || 0, k), 0) : countChests(num(r.zahl) || 0, view);
 /* r.d = Punkte je Tag, r.c = abweichende Werte je Tag; r.zahl zeigt die gewählte Ansicht */
 /* Platz in der Rangliste: kleine ganze Zahl neben einer viel größeren Punktzahl derselben Person */
 function isRank(small, big) {
@@ -4526,8 +4544,9 @@ function render() {
     });
     return tr;
   }));
+  $("daySteps").hidden = game !== "gvg";
   $("chestBox").hidden = !rows.length || !chestsOn || view === "all";
-  $("chestBody").replaceChildren(...steps().map((x, i) => {
+  $("chestBody").replaceChildren(...steps(view).map((x, i) => {
     const tr = document.createElement("tr");
     [i + 1, x.toLocaleString(loc()), rows.filter(r => (num(r.zahl) || 0) >= x).length].forEach((v, j) => {
       const td = document.createElement("td"); td.textContent = v; if (j) td.className = "r"; tr.append(td);
@@ -5172,6 +5191,10 @@ $("clear").onclick = () => {
 };
 try { const s = localStorage.getItem(KEY + "-stufen"); if (s) $("steps").value = s; } catch {}
 $("steps").onchange = () => { try { localStorage.setItem(KEY + "-stufen", $("steps").value); } catch {} render(); };
+for (const d of ["5", "6"]) {
+  try { const s = localStorage.getItem(KEY + "-stufen" + d); if (s !== null) $("steps" + d).value = s; } catch {}
+  $("steps" + d).onchange = () => { try { localStorage.setItem(KEY + "-stufen" + d, $("steps" + d).value); } catch {} render(); };
+}
 /* Wer fehlt, Wochenvergleich, Bild, Sicherung, gemerkte Namen */
 let saver = null, canLink = true, aliases = {}, weeks = [], pendingBackup = null;
 const readStore = (k, fallback) => { try { const v = JSON.parse(localStorage.getItem(KEY + k)); return v && typeof v === "object" ? v : fallback; } catch { return fallback; } };
@@ -5223,7 +5246,7 @@ function learn(from, to) {
 }
 const dayValue = (r, d) => num((r.d || {})[d] || "");
 const totalOf = r => DAYS.reduce((sum, d) => sum + (dayValue(r, d) || 0), 0);
-const boxesOf = r => DAYS.reduce((sum, d) => sum + countChests(dayValue(r, d) || 0), 0);
+const boxesOf = r => DAYS.reduce((sum, d) => sum + countChests(dayValue(r, d) || 0, d), 0);
 const cell = (tag, text, cls) => { const c = document.createElement(tag); c.textContent = text; if (cls) c.className = cls; return c; };
 const line = cells => { const tr = document.createElement("tr"); tr.append(...cells); return tr; };
 const fmt = v => Math.round(v).toLocaleString(loc());
@@ -5233,7 +5256,7 @@ function missing() {
   const g = $("guild").value;
   const days = daysOn ? DAYS.filter(d => rows.some(r => dayValue(r, d) !== null)) : ["1"];
   const min = daysOn ? Math.max(0, Number($("minBox").value) || 0) : pointGoal();
-  const low = (r, d) => dayValue(r, d) === null || (daysOn ? countChests(dayValue(r, d)) : dayValue(r, d)) < min;
+  const low = (r, d) => dayValue(r, d) === null || (daysOn ? countChests(dayValue(r, d), d) : dayValue(r, d)) < min;
   const team = teamPick();
   let people = rows.filter(r => (!g || r.gilde === g.slice(2)) && (team === null || (r.team || "") === team));
   /* Einzelnes Gefecht: auch Spieler aus der letzten gespeicherten Woche, die jetzt ganz fehlen */
@@ -5281,7 +5304,7 @@ function renderMissing() {
   $("missInfo").textContent = list.length ? T("Unter dem Ziel: {n}", {n:list.length}) : T("Alle haben das Ziel erreicht.");
   $("missHead").replaceChildren(...(list.length ? [line([cell("th", T("Name")), cell("th", T("Gilde")), ...days.map(d => cell("th", daysOn ? T("Tag " + d) : T("Punkte")))])] : []));
   $("missBody").replaceChildren(...list.map(({r}) => line([missName(r), cell("td", r.gilde || "–"),
-    ...days.map(d => cell("td", dayValue(r, d) === null ? "–" : daysOn ? String(countChests(dayValue(r, d))) : fmt(dayValue(r, d)), low(r, d) ? "low" : ""))])));
+    ...days.map(d => cell("td", dayValue(r, d) === null ? "–" : daysOn ? String(countChests(dayValue(r, d), d)) : fmt(dayValue(r, d)), low(r, d) ? "low" : ""))])));
 }
 
 const REPORT = {
@@ -5578,7 +5601,7 @@ $("remMake").onclick = () => {
   const t = REM[$("remLang").value], nr = v => v.toLocaleString(LOCALE[$("remLang").value]);
   const lines = daysOn
     ? [t.head.replace("{m}", game === "svs" ? "SVS" : "GVG").replace("{n}", min).replace(/1 (Kisten|chests|de cufere|cufere)\b/, (x, w) => min === 1 ? "1 " + {Kisten:"Kiste", chests:"chest", cufere:"cufăr"}[w] : x),
-       ...list.map(({r}) => "• " + r.name + ": " + days.filter(d => dayValue(r, d) === null || countChests(dayValue(r, d)) < min).map(d => t.day + " " + d).join(", ")), t.tail]
+       ...list.map(({r}) => "• " + r.name + ": " + days.filter(d => dayValue(r, d) === null || countChests(dayValue(r, d), d) < min).map(d => t.day + " " + d).join(", ")), t.tail]
     : [min ? t.points.replace("{n}", nr(min)) : t.join,
        ...list.map(({r}) => "• " + r.name + (min ? ": " + (dayValue(r, "1") === null ? t.none : nr(dayValue(r, "1"))) : "")), t.later];
   $("remText").value = lines.join("\n");
@@ -6486,7 +6509,7 @@ $("asImage").onclick = async () => {
 };
 const allData = () => {
   const part = g => ({rows:g === game ? rows : readRows(g), weeks:g === game ? weeks : readStore("-wochen" + mode(g), []), tables:readStore("-tabellen" + mode(g), []), checked:readStore("-geprueft" + mode(g), []), ...(g === "shadow" && readStore("-gilden", null) ? {boards:readStore("-gilden", [])} : {})});
-  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), svs:part("svs"), aliases, steps:$("steps").value};
+  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), svs:part("svs"), aliases, steps:$("steps").value, steps5:$("steps5").value, steps6:$("steps6").value};
 };
 $("backup").onclick = async () => {
   const data = allData();
@@ -6508,7 +6531,7 @@ function parseBackup(text) {
     single:data.single && Array.isArray(data.single.rows) ? {rows:table(data.single.rows), weeks:weekList(data.single.weeks), tables:saved(data.single.tables), checked:marks(data.single.checked), ...(Array.isArray(data.single.boards) ? {boards:data.single.boards.filter(m => m && str(m.name) && str(m.date) && Array.isArray(m.list)).map(m => ({name:str(m.name), date:str(m.date), team:m.team === "B" ? "B" : "A", list:m.list.slice(0, 4).map(g => ({tag:str(g.tag), name:str(g.name), server:str(g.server), points:Number(g.points) || 0, people:Number(g.people) || 0, total:Number(g.total) || 0}))}))} : {})} : null,
     svs:data.svs && Array.isArray(data.svs.rows) ? {rows:table(data.svs.rows), weeks:weekList(data.svs.weeks), tables:saved(data.svs.tables), checked:marks(data.svs.checked)} : null,
     aliases:Object.fromEntries(Object.entries(data.aliases || {}).filter(([, v]) => typeof v === "string")),
-    steps:str(data.steps)
+    steps:str(data.steps), steps5:str(data.steps5), steps6:str(data.steps6)
   };
 }
 function applyBackup() {
@@ -6522,6 +6545,7 @@ function applyBackup() {
   if (pendingBackup.pointGoal !== "") { $("minPoints").value = pendingBackup.pointGoal; try { localStorage.setItem(KEY + "-punkteziel", pendingBackup.pointGoal); } catch {} }
   if (pendingBackup.goal !== "") { $("minBox").value = pendingBackup.goal; try { localStorage.setItem(KEY + "-ziel", pendingBackup.goal); } catch {} }
   if (pendingBackup.steps) { $("steps").value = pendingBackup.steps; try { localStorage.setItem(KEY + "-stufen", pendingBackup.steps); } catch {} }
+  for (const d of ["5", "6"]) { const v = pendingBackup["steps" + d]; if (v) { $("steps" + d).value = v; try { localStorage.setItem(KEY + "-stufen" + d, v); } catch {} } }
   pendingBackup = null; $("restoreOk").hidden = true;
   writeStore("-namen", aliases); render();
   $("backupMsg").textContent = T("Sicherung geladen.");
@@ -7118,7 +7142,7 @@ function showSync() {
 const SECTIONS = {gvg:"gvg", shadow:"single", svs:"svs", extra:null};
 const canonical = () => parseBackup(JSON.stringify(allData()));
 const section = (data, name) => name === "gvg" ? {rows:data.rows, weeks:data.weeks, tables:data.tables, checked:data.checked}
-  : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps} : data[SECTIONS[name]];
+  : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps, steps5:data.steps5, steps6:data.steps6} : data[SECTIONS[name]];
 const isEmpty = (part, name) => name === "extra"
   ? !Object.keys(part.aliases || {}).length && !/"[^"]+":"[^"]+"|\["[^"]|,"[^"]+"\]/.test(JSON.stringify(part.rosters || {}))
   : !["rows", "weeks", "tables", "boards"].some(k => part && (part[k] || []).length);
