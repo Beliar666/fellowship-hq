@@ -137,7 +137,7 @@ h3{font:700 12px/1.3 'Chakra Petch',system-ui,sans-serif;letter-spacing:.1em;tex
 .filters2 label{flex:1 1 180px}
 .teams{min-width:0}
 #doneMsg{border:1px solid var(--accent);padding:8px 12px;color:var(--accent);font-weight:700}
-main.norows #tableSection>:not(#empty):not(#doneMsg):not(#preview),main.norows .needRows,main.norows #clear,main.norows #dedupe,main.norows #newWeek{display:none}
+main.norows #tableSection>:not(#uploadArea):not(#empty):not(#doneMsg):not(#preview),main.norows .needRows,main.norows #clear,main.norows #dedupe,main.norows #newWeek{display:none}
 main.norows.noundo .side{display:none}
 main.norows.noundo .tablearea{grid-template-columns:minmax(0,1fr)}
 #empty{text-align:center;padding:16px 0}
@@ -820,6 +820,9 @@ main .box.noupload>#home{grid-column:1;justify-self:start;width:auto;min-width:0
 main .box.noupload>.modes{grid-column:2;margin:0;padding:0;justify-content:center}
 main .box.noupload>.modes button{margin:0;text-align:center}
 @media (max-width:600px){main section.box.noupload:has(>#home){gap:8px;padding:8px;grid-template-columns:auto 1fr}main .box.noupload>#home{white-space:nowrap}main .box.noupload>#home{padding:8px 10px;font-size:13px}main .box.noupload>.modes button{font-size:15px;letter-spacing:.04em;padding-left:0;padding-right:0}}
+#uploadArea{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+#uploadArea>*{margin-block:0}
+#uploadArea>[hidden]{display:none!important}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1065,46 +1068,14 @@ main .box.noupload>.modes button{margin:0;text-align:center}
     <div class="glinks" id="planGuides"></div>
   </section>
 
-  <section class="box">
+  <section class="box noupload">
     <button type="button" id="home">← Startseite</button>
     <div class="modes" role="group" aria-label="Spielmodus">
       <button id="modeGvg" tabindex="-1" aria-pressed="true">GVG</button>
       <button id="modeSvs" tabindex="-1" aria-pressed="false">SVS</button>
       <button id="modeShadow" tabindex="-1" aria-pressed="false">Schattenfront</button>
     </div>
-    <div class="uprow">
-    <label class="single">Dieser Upload ist von
-      <select id="team"><option value="A">Team A 18 UTC</option><option value="B">Team B 23 UTC</option><option value="">Ohne Team</option></select>
-    </label>
-    <label class="dayUI">Dieser Upload ist von
-      <select id="day"><option value="1">Tag 1</option><option value="2">Tag 2</option><option value="3">Tag 3</option><option value="4">Tag 4</option><option value="5">Tag 5</option><option value="6">Tag 6</option></select>
-    </label>
-    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
-      <input type="file" id="files" accept="video/*,image/*" multiple>
-      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
-    </label>
-    <div class="upgo">
-      <button class="primary" id="go" disabled>Tabelle erstellen</button>
-      <button id="stop" hidden>Stoppen</button>
-      <button id="reset">Upload zurücksetzen</button>
-      <button id="remark" hidden>Gemerkte Bereiche neu markieren</button>
-    </div>
-    </div>
-    
-    <p class="muted dayUI" id="dayHint" role="status" hidden></p>
-    <label class="dayUI" id="redoRow"><span class="redobox"><input type="checkbox" id="redo"><span>Diesen Tag neu hochladen (alte Werte vorher löschen)</span></span></label>
-    <details class="more" id="upMore">
-      <summary>Hilfe und Optionen</summary>
-      <label>Gilde, falls sie nicht in der Liste steht (freiwillig)
-      <input type="text" id="hint">
-    </label>
-    <p class="muted">Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.</p>
-      <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
-      <p class="muted">Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.</p>
-      </details>
-    <p class="muted" id="goHint">Wähle zuerst ein Video oder Screenshots aus.</p>
-    <progress id="bar" max="1" value="0" hidden></progress>
-    <p id="status" role="status"></p>
+  
   </section>
 
   
@@ -1162,6 +1133,41 @@ main .box.noupload>.modes button{margin:0;text-align:center}
   <section class="box" id="tableSection">
     <p id="doneMsg" role="status" hidden></p>
     <h2 class="single">Spieler</h2>
+    <div id="uploadArea">
+    <div class="uprow">
+    <label class="single">Dieser Upload ist von
+      <select id="team"><option value="A">Team A 18 UTC</option><option value="B">Team B 23 UTC</option><option value="">Ohne Team</option></select>
+    </label>
+    <label class="dayUI">Dieser Upload ist von
+      <select id="day"><option value="1">Tag 1</option><option value="2">Tag 2</option><option value="3">Tag 3</option><option value="4">Tag 4</option><option value="5">Tag 5</option><option value="6">Tag 6</option></select>
+    </label>
+    <label><span id="filesLabel">Video oder Screenshots für GVG hochladen</span>
+      <input type="file" id="files" accept="video/*,image/*" multiple>
+      <span class="filepick"><span class="filebtn">Dateien auswählen</span><span id="fileName"></span></span>
+    </label>
+    <div class="upgo">
+      <button class="primary" id="go" disabled>Tabelle erstellen</button>
+      <button id="stop" hidden>Stoppen</button>
+      <button id="reset">Upload zurücksetzen</button>
+      <button id="remark" hidden>Gemerkte Bereiche neu markieren</button>
+    </div>
+    </div>
+    
+    <p class="muted dayUI" id="dayHint" role="status" hidden></p>
+    <label class="dayUI" id="redoRow"><span class="redobox"><input type="checkbox" id="redo"><span>Diesen Tag neu hochladen (alte Werte vorher löschen)</span></span></label>
+    <details class="more" id="upMore">
+      <summary>Hilfe und Optionen</summary>
+      <label>Gilde, falls sie nicht in der Liste steht (freiwillig)
+      <input type="text" id="hint">
+    </label>
+    <p class="muted">Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.</p>
+      <p class="muted">Screenshots kannst du auch hierher ziehen oder mit Strg+V (Mac: Cmd+V) einfügen.</p>
+      <p class="muted">Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.</p>
+      </details>
+    <p class="muted" id="goHint">Wähle zuerst ein Video oder Screenshots aus.</p>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <p id="status" role="status"></p>
+    </div>
     <div class="row">
       <input type="search" id="q" class="grow" placeholder="Name suchen" aria-label="Name suchen">
       <select id="guild" class="grow" aria-label="Nach Gilde filtern"></select>
@@ -5584,8 +5590,6 @@ $("guild").addEventListener("change", clearReminder);
 function showTab(name) {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === name)));
   for (const n of ["table", "eval", "teams", "weeks", "store"]) $("tab-" + n).hidden = n !== name;
-  /* Hochladen gibt es nur im Reiter „Tabelle“ */
-  $("home").parentElement.classList.toggle("noupload", name !== "table");
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
 /* hineingezogene oder eingefügte Bilder führen zur Tabelle */
