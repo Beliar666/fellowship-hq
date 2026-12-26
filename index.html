@@ -1239,9 +1239,9 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
       <label class="btnlike">Screenshot lesen<input type="file" id="boardFile" accept="image/*"></label>
     </div>
     <div class="boardwrap"><table id="boardTable"><thead><tr id="boardHead"></tr></thead><tbody id="boardBody"></tbody></table></div>
-    <p class="muted">Gewölbe stehen nicht im Screenshot. Du kannst sie selbst eintragen.</p>
+    <p class="muted">Spieler und Spielerpunkte kommen automatisch aus der Tabelle.</p>
     <label><input type="checkbox" id="boardWith" checked> <span id="boardLinkText"></span></label>
-    <div class="row"><button type="button" id="boardFill">Aus Spielertabelle übernehmen</button><button type="button" class="primary" id="boardSave">Kampf speichern</button></div>
+    <div class="row"><button type="button" class="primary" id="boardSave">Kampf speichern</button></div>
     <p id="boardMsg" role="status"></p>
   </section>
   <section class="box single">
@@ -3787,6 +3787,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Players and player points are filled in automatically from the table.", "Jucătorii și punctele lor vin automat din tabel."],
   "Spieler": ["Players", "Jucători"],
   "Spielerpunkte": ["Player points", "Punctele jucătorilor"],
   "Spielertabelle mitspeichern (Team {t}, Spieler: {n})": ["Save the player table too (Team {t}, players: {n})", "Salvează și tabelul jucătorilor (echipa {t}, jucători: {n})"],
@@ -4125,6 +4126,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Les joueurs et leurs points viennent automatiquement du tableau.", "Los jugadores y sus puntos salen automáticamente de la tabla.", "Giocatori e punti arrivano automaticamente dalla tabella.", "Os jogadores e os pontos vêm automaticamente da tabela.", "Gracze i ich punkty pobierają się automatycznie z tabeli.", "Oyuncular ve puanları tablodan otomatik gelir.", "Игроки и их очки берутся из таблицы автоматически.", "玩家数和玩家总分会自动从表格读取。", "プレイヤー数と合計は表から自動で入ります。", "플레이어 수와 점수는 표에서 자동으로 채워집니다.", "Spelers en spelerpunten komen automatisch uit de tabel."],
   "Spieler": ["Joueurs", "Jugadores", "Giocatori", "Jogadores", "Gracze", "Oyuncular", "Игроки", "玩家", "プレイヤー", "플레이어", "Spelers"],
   "Spielerpunkte": ["Points des joueurs", "Puntos de jugadores", "Punti dei giocatori", "Pontos dos jogadores", "Punkty graczy", "Oyuncu puanı", "Очки игроков", "玩家总分", "プレイヤー合計", "플레이어 점수", "Spelerpunten"],
   "Spielertabelle mitspeichern (Team {t}, Spieler: {n})": ["Enregistrer aussi le tableau des joueurs (équipe {t}, joueurs : {n})", "Guardar también la tabla de jugadores (equipo {t}, jugadores: {n})", "Salva anche la tabella dei giocatori (squadra {t}, giocatori: {n})", "Guardar também a tabela de jogadores (equipa {t}, jogadores: {n})", "Zapisz też tabelę graczy (drużyna {t}, graczy: {n})", "Oyuncu tablosunu da kaydet (takım {t}, oyuncu: {n})", "Сохранить и таблицу игроков (команда {t}, игроков: {n})", "同时保存玩家表（{t}队，玩家：{n}）", "プレイヤー表も保存（チーム{t}、{n}人）", "플레이어 표도 저장 (팀 {t}, {n}명)", "Spelerstabel ook opslaan (team {t}, spelers: {n})"],
@@ -5524,7 +5526,7 @@ const boards = () => { const v = readStore("-gilden", []); return Array.isArray(
 const boardNum = v => Number(String(v ?? "").replace(/\D/g, "")) || 0;
 const boardFmt = n => n.toLocaleString(lang === "de" ? "de-DE" : "en-US");
 const boardKey = t => String(t || "").toUpperCase().replace(/[^\p{L}\p{N}]/gu, "");
-const BOARD_FIELDS = ["tag", "name", "server", "points", "vaults", "people", "total"];
+const BOARD_FIELDS = ["tag", "name", "server", "points", "people", "total"];
 const emptyBoard = () => Array.from({length:4}, () => Object.fromEntries(BOARD_FIELDS.map(k => [k, ""])));
 const fileDate = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 2) % 7); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 /* Spielertabelle dieses Teams; ohne Team-Angaben gilt die ganze Tabelle */
@@ -5540,22 +5542,29 @@ function fillBoard(got) {
     }
   }
 }
-function fromTable(onlyEmpty) {
+/* Spieler und Spielerpunkte kommen von selbst aus der Tabelle; beim Bearbeiten bleibt der gespeicherte Stand */
+function fromTable() {
+  if (boardEdit) return;
+  if (!boardRows.length) boardRows = emptyBoard();
+  boardRows = boardRows.map(r => {
+    if (!r.auto) return r;
+    if (!r.points && !r.name) return emptyBoard()[0];
+    return {...r, people:"", total:"", auto:false};
+  });
   const sums = new Map();
   for (const r of teamPlayers()) {
     const k = boardKey(r.gilde); if (!k) continue;
     const g = sums.get(k) || {tag:r.gilde, people:0, total:0};
     g.people++; g.total += num(r.zahl) || 0; sums.set(k, g);
   }
-  if (!boardRows.length) boardRows = emptyBoard();
-  const known_ = new Set(boardRows.map(r => boardKey(r.tag)).filter(Boolean));
-  const list = [...sums.values()].sort((a, b) => b.total - a.total).filter(g => !known_.size || known_.has(boardKey(g.tag)) || boardRows.some(r => !r.tag && !r.name));
-  fillBoard(list.map(g => { const r = boardRows.find(x => boardKey(x.tag) === boardKey(g.tag)); return onlyEmpty && r ? {tag:g.tag, people:r.people || g.people, total:r.total || g.total} : g; }));
-  return sums.size;
+  for (const [k, g] of [...sums].sort((a, b) => b[1].total - a[1].total)) {
+    const r = boardRows.find(x => boardKey(x.tag) === k) || boardRows.find(x => !x.tag && !x.name && !x.points);
+    if (r) Object.assign(r, {tag:r.tag || g.tag, people:String(g.people), total:String(g.total), auto:true});
+  }
 }
 function drawBoardInput() {
   if (!boardRows.length) boardRows = emptyBoard();
-  const cols = [["tag", "Kürzel"], ["name", "Gilde"], ["server", "Server"], ["points", "Punkte"], ["vaults", "Gewölbe"], ["people", "Spieler"], ["total", "Spielerpunkte"]];
+  const cols = [["tag", "Kürzel"], ["name", "Gilde"], ["server", "Server"], ["points", "Punkte"], ["people", "Spieler"], ["total", "Spielerpunkte"]];
   $("boardHead").replaceChildren(...["Platz", ...cols.map(c => c[1])].map(t => cell("th", T(t))));
   $("boardBody").replaceChildren(...boardRows.map((r, i) => {
     const tr = document.createElement("tr");
@@ -5575,11 +5584,11 @@ function drawBoardInput() {
 function linkInfo() {
   const n = teamPlayers().length;
   $("boardLinkText").textContent = n ? T("Spielertabelle mitspeichern (Team {t}, Spieler: {n})", {t:boardTeam, n}) : T("Für Team {t} steht keine Spielertabelle bereit.", {t:boardTeam});
-  $("boardWith").hidden = !n; $("boardFill").disabled = !n;
+  $("boardWith").hidden = !n;
 }
 function boardTable(m, prev) {
   const table = document.createElement("table"), has = k => m.list.some(g => g[k]);
-  const cols = [["points", "Punkte"], ...(has("vaults") ? [["vaults", "Gewölbe"]] : []), ...(has("people") ? [["people", "Spieler"]] : []), ...(has("total") ? [["total", "Spielerpunkte"]] : [])];
+  const cols = [["points", "Punkte"], ...(has("people") ? [["people", "Spieler"]] : []), ...(has("total") ? [["total", "Spielerpunkte"]] : [])];
   const head = document.createElement("tr");
   head.append(...["Platz", "Gilde", ...cols.map(c => c[1])].map(t => cell("th", T(t))));
   table.append(head, ...m.list.map((g, i) => {
@@ -5615,7 +5624,7 @@ function playerList(list) {
 function renderBoards() {
   if (!$("boardDate").value) $("boardDate").value = fileDate();
   for (const t of ["A", "B"]) $("boardTeam" + t).setAttribute("aria-pressed", String(t === boardTeam));
-  drawBoardInput(); linkInfo();
+  fromTable(); drawBoardInput(); linkInfo();
   const list = boards().filter(m => m.team === boardTeam).sort((a, b) => a.date < b.date ? 1 : -1);
   const mine = list.map(m => ({m, us:m.list.findIndex(g => boardKey(g.tag) === OUR_TAG)})).filter(x => x.us >= 0 && x.m.list[x.us].points);
   $("boardSum").textContent = mine.length ? T("Unsere Bilanz – Kämpfe: {n}, Siege: {w}, Punkte im Schnitt: {p}", {n:mine.length, w:mine.filter(x => x.us === 0).length, p:boardFmt(Math.round(mine.reduce((s, x) => s + x.m.list[x.us].points, 0) / mine.length))}) : "";
@@ -5640,8 +5649,7 @@ function renderBoards() {
 }
 function saveBoard() {
   const date = $("boardDate").value, team = boardTeam, players = $("boardWith").checked ? teamPlayers() : [];
-  if (players.length) fromTable(true);
-  const list = boardRows.map(r => ({tag:r.tag.trim().replace(/[\[\]]/g, "").slice(0, 8), name:r.name.trim().slice(0, 40), server:String(boardNum(r.server) || ""), points:boardNum(r.points), vaults:boardNum(r.vaults), people:boardNum(r.people), total:boardNum(r.total)}))
+  const list = boardRows.map(r => ({tag:r.tag.trim().replace(/[\[\]]/g, "").slice(0, 8), name:r.name.trim().slice(0, 40), server:String(boardNum(r.server) || ""), points:boardNum(r.points), people:boardNum(r.people), total:boardNum(r.total)}))
     .filter(r => (r.tag || r.name) && (r.points || r.total)).sort((a, b) => b.points - a.points || b.total - a.total);
   if (!list.length || !date) { drawBoardInput(); return void ($("boardMsg").textContent = T("Bitte mindestens eine Gilde mit Punkten eintragen.")); }
   const name = date + " " + team;
@@ -5661,8 +5669,9 @@ async function loadBoard(file) {
   try {
     const got = await readBoard(file);
     if (!got.length) return void ($("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."));
-    if (!boardRows.length) boardRows = emptyBoard();
-    fillBoard(got); drawBoardInput(); $("boardMsg").textContent = T("Bitte die Werte vor dem Speichern prüfen.");
+    /* eine neue Rangliste ersetzt die Zeilen, danach kommen die Tabellenwerte dazu */
+    if (!boardRows.length || got.some(g => g.points)) boardRows = emptyBoard();
+    fillBoard(got); fromTable(); drawBoardInput(); $("boardMsg").textContent = T("Bitte die Werte vor dem Speichern prüfen.");
   } catch (e) { console.error(e); $("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."); }
 }
 for (const t of ["A", "B"]) $("boardTeam" + t).onclick = () => {
@@ -5671,7 +5680,6 @@ for (const t of ["A", "B"]) $("boardTeam" + t).onclick = () => {
   boardTeam = t; ({rows:boardRows, edit:boardEdit} = boardDraft[t]); boardArmed = ""; $("boardMsg").textContent = ""; renderBoards();
 };
 $("boardFile").onchange = () => { const f = $("boardFile").files[0]; if (f) loadBoard(f); $("boardFile").value = ""; };
-$("boardFill").onclick = () => { $("boardMsg").textContent = fromTable() ? T("Bitte die Werte vor dem Speichern prüfen.") : T("Für Team {t} steht keine Spielertabelle bereit.", {t:boardTeam}); drawBoardInput(); };
 $("boardSave").onclick = saveBoard;
 /* Gespeicherte Tabelle zeigt das Gildenergebnis desselben Tages und Teams */
 function showLinked() {
@@ -6372,7 +6380,7 @@ function parseBackup(text) {
   return {
     goal:str(data.goal), pointGoal:str(data.pointGoal), rosters:data.rosters && typeof data.rosters === "object" ? {...Object.fromEntries(["A", "A2", "A3", "AR", "B", "B2", "B3", "BR", "pool"].map(k => [k, str(data.rosters[k])])), cmdA:[0, 1, 2].map(i => str((data.rosters.cmdA || [])[i])), cmdB:[0, 1, 2].map(i => str((data.rosters.cmdB || [])[i])), power:Object.fromEntries(Object.entries(data.rosters.power || {}).filter(([, v]) => Number.isFinite(v) && v > 0))} : null, checked:marks(data.checked),
     rows:table(data.rows), weeks:weekList(data.weeks), tables:saved(data.tables),
-    single:data.single && Array.isArray(data.single.rows) ? {rows:table(data.single.rows), weeks:weekList(data.single.weeks), tables:saved(data.single.tables), checked:marks(data.single.checked), ...(Array.isArray(data.single.boards) ? {boards:data.single.boards.filter(m => m && str(m.name) && str(m.date) && Array.isArray(m.list)).map(m => ({name:str(m.name), date:str(m.date), team:m.team === "B" ? "B" : "A", list:m.list.slice(0, 4).map(g => ({tag:str(g.tag), name:str(g.name), server:str(g.server), points:Number(g.points) || 0, vaults:Number(g.vaults) || 0, people:Number(g.people) || 0, total:Number(g.total) || 0}))}))} : {})} : null,
+    single:data.single && Array.isArray(data.single.rows) ? {rows:table(data.single.rows), weeks:weekList(data.single.weeks), tables:saved(data.single.tables), checked:marks(data.single.checked), ...(Array.isArray(data.single.boards) ? {boards:data.single.boards.filter(m => m && str(m.name) && str(m.date) && Array.isArray(m.list)).map(m => ({name:str(m.name), date:str(m.date), team:m.team === "B" ? "B" : "A", list:m.list.slice(0, 4).map(g => ({tag:str(g.tag), name:str(g.name), server:str(g.server), points:Number(g.points) || 0, people:Number(g.people) || 0, total:Number(g.total) || 0}))}))} : {})} : null,
     svs:data.svs && Array.isArray(data.svs.rows) ? {rows:table(data.svs.rows), weeks:weekList(data.svs.weeks), tables:saved(data.svs.tables), checked:marks(data.svs.checked)} : null,
     aliases:Object.fromEntries(Object.entries(data.aliases || {}).filter(([, v]) => typeof v === "string")),
     steps:str(data.steps)
