@@ -6390,31 +6390,61 @@ async function saveFile(blob, filename) {
   } catch { return false; }
 }
 async function resultImage() {
-  const list = visible().slice(0, 200), W = 1000, H = 44, top = 250;
-  const c = document.createElement("canvas"); c.width = W; c.height = top + H * (list.length + 1) + 70;
+  /* Querformat wie ein PC-Bildschirm: oben das Gildenergebnis, darunter die Spieler in Spalten */
+  const list = visible().slice(0, 200), W = 1920, M = 40;
+  const guilds = daysOn ? [] : boardList(), GH = 42, gTop = 196, gHigh = guilds.length ? 40 + GH * (guilds.length + 1) + 24 : 0;
+  const top = gTop + gHigh, room = 1080 - top - 56;
+  const k = list.length <= 12 ? 1 : Math.min(4, Math.max(2, Math.ceil(list.length / (Math.floor(room / 34) - 1))));
+  const per = Math.max(1, Math.ceil(list.length / k)), H = Math.max(24, Math.min(42, Math.floor(room / (per + 1))));
+  const c = document.createElement("canvas"); c.width = W; c.height = Math.max(1080, top + H * (per + 1) + 56);
   const x = c.getContext("2d"), font = (px, w) => `${w || 500} ${px}px "Chakra Petch", system-ui, sans-serif`;
   try { await document.fonts.load(font(30, 700)); await document.fonts.load(font(22)); } catch {}
   const bg = x.createLinearGradient(0, 0, 0, c.height); bg.addColorStop(0, "#0c0418"); bg.addColorStop(1, "#2a0d40");
   x.fillStyle = bg; x.fillRect(0, 0, W, c.height);
   const logo = document.querySelector("img.logo");
-  try { await logo.decode(); x.save(); x.beginPath(); x.arc(130, 125, 100, 0, 7); x.clip(); x.drawImage(logo, 30, 25, 200, 200); x.restore(); } catch {}
+  try { await logo.decode(); x.save(); x.beginPath(); x.arc(M + 74, 98, 74, 0, 7); x.clip(); x.drawImage(logo, M, 24, 148, 148); x.restore(); } catch {}
   x.textBaseline = "middle";
-  x.fillStyle = "#f7c652"; x.font = font(46, 700); x.fillText("Frontier Fellowship", 260, 100, W - 290);
-  x.fillStyle = "#f9f0ff"; x.font = font(28);
-  const g = $("guild").value;
-  x.fillText([{gvg:"GVG", shadow:T("Schattenfront"), svs:"SVS"}[game], !daysOn ? "" : view === "all" ? T("Alle Tage (Gesamt)") : T("Tag " + view), g ? g.slice(2) || T("Ohne Gilde") : "", teamPick() === null ? "" : teamPick() ? "Team " + TL(teamPick()) : T("Ohne Team")].filter(Boolean).join(" · "), 260, 158, W - 290);
-  const cols = [["#", 30, 60], ["Name", 100, 320], [T("Gesamtpunktzahl"), 440, 230], ...(chestsOn ? [[T("Kisten"), 690, 90]] : []), [T("Gilde"), 800, 180]];
-  x.fillStyle = "#2e1152"; x.fillRect(20, top, W - 40, H);
-  x.fillStyle = "#f7c652"; x.font = font(22, 700);
-  for (const [t, at, wide] of cols) x.fillText(t, at, top + H / 2, wide);
-  list.forEach((r, i) => {
-    const y = top + H * (i + 1);
-    if (i % 2) { x.fillStyle = "#ffffff12"; x.fillRect(20, y, W - 40, H); }
-    x.fillStyle = i < 3 ? "#f7c652" : "#f9f0ff"; x.font = font(22);
-    const values = [String(i + 1), r.name, r.zahl || "–", ...(chestsOn ? [String(chests(r))] : []), r.gilde || "–"];
-    cols.forEach(([, at, wide], j) => x.fillText(values[j], at, y + H / 2, wide));
-  });
-  x.fillStyle = "#c3aadb"; x.font = font(20); x.fillText("Fellowship HQ · Creator: Beliar666", 30, c.height - 34);
+  const text = (t, at, y, wide, right) => { x.textAlign = right ? "right" : "left"; x.fillText(t, right ? at + wide : at, y, wide); x.textAlign = "left"; };
+  x.fillStyle = "#f7c652"; x.font = font(56, 700); x.fillText("Frontier Fellowship", 220, 76, W - 260);
+  x.fillStyle = "#f9f0ff"; x.font = font(30);
+  const g = $("guild").value, date = daysOn ? today() : ($("boardDate").value || fileDate()).split("-").reverse().join(".");
+  x.fillText([{gvg:"GVG", shadow:T("Schattenfront"), svs:"SVS"}[game], !daysOn ? "" : view === "all" ? T("Alle Tage (Gesamt)") : T("Tag " + view), g ? g.slice(2) || T("Ohne Gilde") : "", teamPick() === null ? "" : teamPick() ? "Team " + TL(teamPick()) : T("Ohne Team"), date].filter(Boolean).join(" · "), 220, 136, W - 260);
+  const line = (at, y, wide, high, i) => { if (i % 2) { x.fillStyle = "#ffffff12"; x.fillRect(at, y, wide, high); } };
+  const head = (at, y, wide, high) => { x.fillStyle = "#2e1152"; x.fillRect(at, y, wide, high); x.fillStyle = "#f7c652"; };
+  if (guilds.length) {
+    x.fillStyle = "#f7c652"; x.font = font(26, 700); x.fillText(T("Gildenergebnis") + " · Team " + boardTeam, M, gTop + 14);
+    const cols = [[T("Platz"), 60, 110], [T("Gilde"), 190, 790], [T("Punkte"), 1000, 250, true], [T("Spieler"), 1290, 180, true], [T("Spielerpunkte"), 1500, 360, true]];
+    const y0 = gTop + 40;
+    head(M, y0, W - 2 * M, GH); x.font = font(22, 700);
+    for (const [t, at, wide, right] of cols) text(t, at, y0 + GH / 2, wide, right);
+    guilds.forEach((r, i) => {
+      const y = y0 + GH * (i + 1);
+      line(M, y, W - 2 * M, GH, i);
+      const ours = boardKey(r.tag) === OUR_TAG;
+      x.fillStyle = ours ? "#f7c652" : "#f9f0ff"; x.font = font(24, ours ? 700 : 500);
+      const v = [String(i + 1), (r.tag ? "[" + r.tag + "] " : "") + r.name + (r.server ? " #" + r.server : ""), r.points ? boardFmt(r.points) : "–", r.people ? boardFmt(r.people) : "–", r.total ? boardFmt(r.total) : "–"];
+      cols.forEach(([, at, wide, right], j) => text(v[j], at, y + GH / 2, wide, right));
+    });
+  }
+  const gap = 24, col = (W - 2 * M - gap * (k - 1)) / k, size = Math.min(23, Math.round(H * .6));
+  for (let n = 0; n < k; n++) {
+    const part = list.slice(n * per, (n + 1) * per), left = M + n * (col + gap);
+    if (!part.length) continue;
+    const num_ = 48, pts = Math.min(180, col * .24), box = chestsOn ? Math.min(70, col * .11) : 0, tag = Math.min(130, col * .13);
+    const name = col - num_ - pts - box - tag - 28;
+    const at = [left + 10, left + num_, left + num_ + name + 6, left + num_ + name + pts + 20, left + col - tag - 8];
+    const cols = [["#", at[0], num_ - 14], ["Name", at[1], name], [T("Punkte"), at[2], pts, true], ...(chestsOn ? [[T("Kisten"), at[3], box - 10, true]] : []), [T("Gilde"), at[4] + 8, tag - 8]];
+    head(left, top, col, H); x.font = font(Math.max(15, size - 3), 700);
+    for (const [t, a, wide, right] of cols) text(t, a, top + H / 2, wide, right);
+    part.forEach((r, i) => {
+      const y = top + H * (i + 1), place = n * per + i;
+      line(left, y, col, H, i);
+      x.fillStyle = place < 3 ? "#f7c652" : "#f9f0ff"; x.font = font(size);
+      const v = [String(place + 1), r.name, r.zahl || "–", ...(chestsOn ? [String(chests(r))] : []), r.gilde || "–"];
+      cols.forEach(([, a, wide, right], j) => text(v[j], a, y + H / 2, wide, right));
+    });
+  }
+  x.fillStyle = "#c3aadb"; x.font = font(20); x.fillText("Fellowship HQ · Creator: Beliar666", M, c.height - 30);
   return c;
 }
 $("asImage").onclick = async () => {
