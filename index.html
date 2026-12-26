@@ -811,6 +811,8 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
 #boardTable td[data-l]::before{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #boardTable input{padding:3px 2px;font-size:13px}
 }
+#tab-store .teamtabs{margin-bottom:6px}
+#tab-store h3{color:var(--accent);margin:12px 0 4px}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1118,8 +1120,6 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
       <label class="btnlike">Screenshot lesen<input type="file" id="boardFile" accept="image/*"></label>
     </div>
     <div class="boardwrap"><table id="boardTable"><thead><tr id="boardHead"></tr></thead><tbody id="boardBody"></tbody></table></div>
-    <label><input type="checkbox" id="boardWith" checked> <span id="boardLinkText"></span></label>
-    <div class="row"><button type="button" class="primary" id="boardSave">Kampf speichern</button></div>
     <p id="boardMsg" role="status"></p>
   </section>
   </div>
@@ -1209,14 +1209,18 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
     <div class="wrap"><table><thead><tr><th>Woche</th><th class="z">Punkte</th><th class="z chestUI">Kisten</th></tr></thead><tbody id="histBody"></tbody></table></div>
     <button id="histClose">Schließen</button>
   </section>
-  <div class="single"><section class="box">
-    <details id="boardSaved"><summary>Gespeicherte Kämpfe</summary>
-    <p id="boardSum"></p>
-    <div id="boardList"></div>
-  </details></section></div>
+  
   </div>
 
   <div class="panel" id="tab-eval" hidden>
+  <div class="single">
+  <div class="teamtabs" role="group" aria-label="Team"><button type="button" data-bteam="A" aria-pressed="true">Team A 18 UTC</button><button type="button" data-bteam="B" aria-pressed="false">Team B 23 UTC</button></div>
+  <section class="box">
+    <h2>Gildenergebnis</h2>
+    <p id="boardSum"></p>
+    <div id="boardList"></div>
+  </section>
+  </div>
   <p class="box muted" id="evalEmpty">Noch keine Daten zum Auswerten. Erstelle zuerst eine Tabelle.</p>
   
 
@@ -1444,6 +1448,7 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
   <div class="panel" id="tab-store" hidden>
   <section class="box" id="tableBox">
     <h2>Meine Tabellen</h2>
+    <div class="single"><div class="teamtabs" role="group" aria-label="Team"><button type="button" data-bteam="A" aria-pressed="true">Team A 18 UTC</button><button type="button" data-bteam="B" aria-pressed="false">Team B 23 UTC</button></div><p id="saveInfo"></p></div>
     <div class="row">
       <input type="text" id="tabName" class="grow" placeholder="Name der Tabelle" aria-label="Name der Tabelle">
       <button id="tabSave">Tabelle speichern</button>
@@ -3799,6 +3804,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Saves the guild result and players of Team {t}, {d}.", "Se salvează rezultatul breslelor și jucătorii echipei {t}, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Players and player points are filled in automatically from the table.", "Jucătorii și punctele lor vin automat din tabel."],
   "Spieler": ["Players", "Jucători"],
   "Spielerpunkte": ["Player points", "Punctele jucătorilor"],
@@ -4138,6 +4144,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Enregistre le résultat des guildes et les joueurs de l’équipe {t}, {d}.", "Se guardan el resultado de gremios y los jugadores del equipo {t}, {d}.", "Salva il risultato delle gilde e i giocatori della squadra {t}, {d}.", "Guarda o resultado das guildas e os jogadores da equipa {t}, {d}.", "Zapisywane są wynik gildii i gracze drużyny {t}, {d}.", "Takım {t} lonca sonucu ve oyuncuları kaydedilir, {d}.", "Сохраняются результат гильдий и игроки команды {t}, {d}.", "保存{t}队的公会战绩和玩家，{d}。", "チーム{t}のギルド結果とプレイヤーを保存します（{d}）。", "팀 {t}의 길드 결과와 플레이어를 저장합니다, {d}.", "Slaat de gildenuitslag en spelers van team {t} op, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Les joueurs et leurs points viennent automatiquement du tableau.", "Los jugadores y sus puntos salen automáticamente de la tabla.", "Giocatori e punti arrivano automaticamente dalla tabella.", "Os jogadores e os pontos vêm automaticamente da tabela.", "Gracze i ich punkty pobierają się automatycznie z tabeli.", "Oyuncular ve puanları tablodan otomatik gelir.", "Игроки и их очки берутся из таблицы автоматически.", "玩家数和玩家总分会自动从表格读取。", "プレイヤー数と合計は表から自動で入ります。", "플레이어 수와 점수는 표에서 자동으로 채워집니다.", "Spelers en spelerpunten komen automatisch uit de tabel."],
   "Spieler": ["Joueurs", "Jugadores", "Giocatori", "Jogadores", "Gracze", "Oyuncular", "Игроки", "玩家", "プレイヤー", "플레이어", "Spelers"],
   "Spielerpunkte": ["Points des joueurs", "Puntos de jugadores", "Punti dei giocatori", "Pontos dos jogadores", "Punkty graczy", "Oyuncu puanı", "Очки игроков", "玩家总分", "プレイヤー合計", "플레이어 점수", "Spelerpunten"],
@@ -5439,7 +5446,13 @@ function renderProfile(k) {
 $("histClose").onclick = () => { histName = ""; renderHist(); };
 
 /* Mehrere Tabellen speichern */
-const tables = () => readStore("-tabellen" + mode(), []);
+const tables = () => {
+  const list = readStore("-tabellen" + mode(), []);
+  if (daysOn) return list;
+  /* Kämpfe ohne Spielertabelle stehen ebenfalls in der Liste */
+  const linked = new Set(list.map(t => t.board));
+  return [...list, ...boards().filter(m => !linked.has(m.name)).map(m => ({name:m.date.split("-").reverse().join(".") + " · Team " + m.team, rows:[], board:m.name}))];
+};
 function renderTables() {
   const list = tables(), sel = $("tabSel"), cur = sel.value;
   sel.replaceChildren(...list.map(t => new Option(t.name, t.name)));
@@ -5454,7 +5467,26 @@ const disarmTables = () => {
   $("tabSave").textContent = T("Tabelle speichern"); $("tabDel").textContent = T("Löschen");
 };
 const putTables = list => { try { localStorage.setItem(KEY + "-tabellen" + mode(), JSON.stringify(list)); return true; } catch { return false; } };
+function saveBoth() {
+  const date = $("boardDate").value || fileDate(), team = boardTeam, key = date + " " + team;
+  const players = teamPlayers(), list = boardList(), typed = $("tabName").value.trim(), name = typed || boardTitle(date, team);
+  if (!players.length && !list.some(g => g.points)) { $("tabMsg").textContent = T("Die Tabelle ist leer."); return; }
+  const saved = tables(), clash = saved.find(t => t.name === name || t.board === key);
+  if (clash && $("tabSave").dataset.armed !== name) { disarmTables(); $("tabSave").dataset.armed = name; $("tabSave").textContent = T("„{name}“ ersetzen?", {name:clash.name}); tabTimer = setTimeout(disarmTables, 5000); return; }
+  disarmTables(); sync();
+  const entry = {name, rows:JSON.parse(JSON.stringify(players)), ...(list.length ? {board:key} : {})};
+  if (list.length) writeStore("-gilden", [...boards().filter(m => m.name !== key), {name:key, date, team, list}].slice(-200));
+  if (!putTables([...saved.filter(t => t.name !== name && t.board !== key), entry])) { $("tabMsg").textContent = T("Speichern hat hier nicht geklappt."); return; }
+  $("tabName").value = ""; renderTables(); $("tabSel").value = name; showLinked(); renderBoards();
+  $("tabMsg").textContent = T("Tabelle „{name}“ gespeichert.", {name});
+  const week = typed || today();
+  if (players.length && (weeks.some(w => w.name === week) || weeks.length < MAXWEEKS) && storeWeek(week)) {
+    renderWeeks(); $("weekSel").value = String(weeks.findIndex(w => w.name === week)); renderWeeks(); renderSeason(); renderRoster();
+    $("tabMsg").textContent = T("Tabelle „{name}“ gespeichert und unter „Wochen“ abgelegt.", {name});
+  }
+}
 $("tabSave").onclick = () => {
+  if (!daysOn) return saveBoth();
   if (!rows.length) { $("tabMsg").textContent = T("Die Tabelle ist leer."); return; }
   const name = $("tabName").value.trim() || new Date().toLocaleString(loc(), {dateStyle:"short", timeStyle:"short"});
   const list = tables(), at = list.findIndex(t => t.name === name);
@@ -5478,13 +5510,23 @@ $("tabOpen").onclick = () => {
   const t = tables().find(x => x.name === $("tabSel").value);
   if (!t) return;
   if (!$("stop").hidden) { $("tabMsg").textContent = T("Während des Auslesens geht das nicht."); return; }
-  disarmTables(); rows = t.rows; save(); render();
+  disarmTables();
+  const m = !daysOn && t.board && boards().find(b => b.name === t.board);
+  if (m) {
+    pickTeam(m.team); boardOpened[m.team] = true; boardRows = rowsOf(m); keepDraft(m.date);
+    /* nur die Spieler dieses Teams ersetzen, das andere Team bleibt stehen */
+    if (t.rows.length) rows = t.rows.every(r => r.team === m.team) ? [...rows.filter(r => r.team && r.team !== m.team), ...t.rows] : t.rows;
+  } else rows = t.rows;
+  save(); render();
   $("tabMsg").textContent = T("Tabelle „{name}“ geöffnet. Mit „Rückgängig“ holst du die vorige zurück.", {name:t.name});
 };
 $("tabDel").onclick = () => {
   if (!$("tabDel").dataset.armed) { disarmTables(); $("tabDel").dataset.armed = "1"; $("tabDel").textContent = T("Wirklich löschen?"); tabTimer = setTimeout(disarmTables, 4000); return; }
   const name = $("tabSel").value;
-  disarmTables(); putTables(tables().filter(t => t.name !== name)); $("tabMsg").textContent = ""; renderTables();
+  disarmTables();
+  const gone = !daysOn && tables().find(t => t.name === name);
+  if (gone && gone.board) { writeStore("-gilden", boards().filter(m => m.name !== gone.board)); writeStore("-gildenentwurf", {}); }
+  putTables(tables().filter(t => t.name !== name)); if (!daysOn) renderBoards(); $("tabMsg").textContent = ""; renderTables();
 };
 
 /* Erinnerung für den Gildenchat */
@@ -5540,8 +5582,8 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab
 
 /* Schattenfront: Gildenergebnis je Kampf (4 Gilden), Team A und Team B getrennt */
 const OUR_TAG = "FF";
-let boardTeam = "A", boardRows = [], boardEdit = "", boardArmed = "", boardAuto = false;
-const boardDraft = {A:{rows:[], edit:"", auto:false}, B:{rows:[], edit:"", auto:false}};
+let boardTeam = "A", boardRows = [];
+const boardOpened = {A:false, B:false};
 const boards = () => { const v = readStore("-gilden", []); return Array.isArray(v) ? v : []; };
 const boardNum = v => Number(String(v ?? "").replace(/\D/g, "")) || 0;
 const boardFmt = n => n.toLocaleString(lang === "de" ? "de-DE" : "en-US");
@@ -5564,7 +5606,6 @@ function fillBoard(got) {
 }
 /* Spieler und Spielerpunkte kommen von selbst aus der Tabelle; beim Bearbeiten bleibt der gespeicherte Stand */
 function fromTable() {
-  if (boardEdit) return;
   if (!boardRows.length) boardRows = emptyBoard();
   boardRows = boardRows.map(r => {
     if (!r.auto) return r;
@@ -5595,16 +5636,11 @@ function drawBoardInput() {
       td.dataset.l = T(label);
       input.type = "text"; input.value = r[key]; input.setAttribute("aria-label", T(label) + " " + (i + 1)); input.dataset.k = key;
       if (key !== "tag" && key !== "name") input.inputMode = "numeric";
-      input.oninput = () => { r[key] = input.value; tr.classList.toggle("ours", boardKey(r.tag) === OUR_TAG); };
+      input.oninput = () => { r[key] = input.value; keepDraft(); tr.classList.toggle("ours", boardKey(r.tag) === OUR_TAG); };
       td.append(input); tr.append(td);
     }
     return tr;
   }));
-}
-function linkInfo() {
-  const n = teamPlayers().length;
-  $("boardLinkText").textContent = n ? T("Spielertabelle mitspeichern (Team {t}, Spieler: {n})", {t:boardTeam, n}) : T("Für Team {t} steht keine Spielertabelle bereit.", {t:boardTeam});
-  $("boardWith").hidden = !n;
 }
 function boardTable(m, prev) {
   const table = document.createElement("table"), has = k => m.list.some(g => g[k]);
@@ -5642,52 +5678,37 @@ function playerList(list) {
   return box;
 }
 const rowsOf = m => emptyBoard().map((e, i) => m.list[i] ? Object.fromEntries(BOARD_FIELDS.map(k => [k, String(m.list[i][k] || "")])) : e);
+const boardDrafts = () => { const d = readStore("-gildenentwurf", {}); return {A:d.A || {}, B:d.B || {}}; };
+function keepDraft(date) {
+  const d = boardDrafts();
+  d[boardTeam] = {date:date || $("boardDate").value, rows:boardRows};
+  writeStore("-gildenentwurf", d);
+}
+const savedBoard = (date, team) => boards().find(m => m.name === date + " " + team);
+const boardTitle = (date, team) => date.split("-").reverse().join(".") + " · Team " + team;
+const boardList = () => boardRows.map(r => ({tag:String(r.tag || "").trim().replace(/[\[\]]/g, "").slice(0, 8), name:String(r.name || "").trim().slice(0, 40), server:String(boardNum(r.server) || ""), points:boardNum(r.points), people:boardNum(r.people), total:boardNum(r.total)}))
+  .filter(r => (r.tag || r.name) && (r.points || r.total)).sort((a, b) => b.points - a.points || b.total - a.total);
 function renderBoards() {
-  if (!$("boardDate").value) $("boardDate").value = fileDate();
-  for (const t of ["A", "B"]) $("boardTeam" + t).setAttribute("aria-pressed", String(t === boardTeam));
-  const kept = boards().find(m => m.name === $("boardDate").value + " " + boardTeam);
-  if (boardAuto && !kept) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
-  if (kept && (boardAuto || (!boardEdit && !boardRows.some(r => r.points)))) { boardRows = rowsOf(kept); boardEdit = kept.name; boardAuto = true; }
-  fromTable(); drawBoardInput(); linkInfo();
+  const d = boardDrafts()[boardTeam], last = fileDate();
+  let date = d.date || last;
+  boardRows = Array.isArray(d.rows) ? d.rows : [];
+  /* neue Woche: ein schon gespeicherter alter Kampf macht Platz für den nächsten */
+  if (!boardOpened[boardTeam] && date < last && savedBoard(date, boardTeam)) { date = last; boardRows = []; }
+  const kept = savedBoard(date, boardTeam);
+  if (kept && !boardRows.some(r => r.points)) boardRows = rowsOf(kept);
+  $("boardDate").value = date;
+  document.querySelectorAll("[data-bteam]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bteam === boardTeam)));
+  fromTable(); drawBoardInput(); keepDraft(date);
+  $("saveInfo").textContent = T("Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.", {t:boardTeam, d:date.split("-").reverse().join(".")});
+  $("tabName").placeholder = daysOn ? T("Name der Tabelle") : boardTitle(date, boardTeam);
   const list = boards().filter(m => m.team === boardTeam).sort((a, b) => a.date < b.date ? 1 : -1);
   const mine = list.map(m => ({m, us:m.list.findIndex(g => boardKey(g.tag) === OUR_TAG)})).filter(x => x.us >= 0 && x.m.list[x.us].points);
   $("boardSum").textContent = mine.length ? T("Unsere Bilanz – Kämpfe: {n}, Siege: {w}, Punkte im Schnitt: {p}", {n:mine.length, w:mine.filter(x => x.us === 0).length, p:boardFmt(Math.round(mine.reduce((s, x) => s + x.m.list[x.us].points, 0) / mine.length))}) : "";
   $("boardList").replaceChildren(...(list.length ? list.map((m, n) => {
-    const card = cell("div", "", "boardcard"), head = cell("h3", m.date.split("-").reverse().join(".") + " · Team " + m.team), row = cell("div", "", "row");
-    const edit = cell("button", T("Bearbeiten")), del = cell("button", T(boardArmed === m.name ? "Wirklich löschen?" : "Löschen"));
-    edit.type = del.type = "button";
-    edit.onclick = () => {
-      boardEdit = m.name; boardAuto = false; $("boardDate").value = m.date; boardRows = rowsOf(m);
-      drawBoardInput(); $("boardMsg").textContent = ""; $("boardBox").scrollIntoView({block:"start"});
-    };
-    del.onclick = () => {
-      if (boardArmed !== m.name) { boardArmed = m.name; return renderBoards(); }
-      boardArmed = ""; writeStore("-gilden", boards().filter(x => x.name !== m.name));
-      if (boardEdit === m.name) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
-      renderBoards();
-    };
-    row.append(edit, del); card.append(head, boardTable(m, list[n + 1]));
-    const t = linkedTable(m.name); if (t) card.append(playerList(t.rows));
-    card.append(row);
+    const card = cell("div", "", "boardcard");
+    card.append(cell("h3", boardTitle(m.date, m.team)), boardTable(m, list[n + 1]));
     return card;
   }) : [cell("p", T("Noch keine Kämpfe gespeichert."), "muted")]));
-}
-function saveBoard() {
-  const date = $("boardDate").value, team = boardTeam, players = $("boardWith").checked ? teamPlayers() : [];
-  const list = boardRows.map(r => ({tag:r.tag.trim().replace(/[\[\]]/g, "").slice(0, 8), name:r.name.trim().slice(0, 40), server:String(boardNum(r.server) || ""), points:boardNum(r.points), people:boardNum(r.people), total:boardNum(r.total)}))
-    .filter(r => (r.tag || r.name) && (r.points || r.total)).sort((a, b) => b.points - a.points || b.total - a.total);
-  if (!list.length || !date) { drawBoardInput(); return void ($("boardMsg").textContent = T("Bitte mindestens eine Gilde mit Punkten eintragen.")); }
-  const name = date + " " + team;
-  writeStore("-gilden", [...boards().filter(x => x.name !== name && x.name !== boardEdit), {name, date, team, list}].slice(-200));
-  /* Die Spielertabelle zum selben Tag und Team landet unter „Speichern“ */
-  const key = "-tabellen" + mode("shadow"), saved = readStore(key, []), title = date.split("-").reverse().join(".") + " · Team " + team;
-  const moved = boardEdit && boardEdit !== name ? saved.find(t => t.board === boardEdit) : null;
-  if (players.length || moved) {
-    const entry = {name:title, board:name, rows:players.length && !(boardEdit && linkedTable(boardEdit)) ? JSON.parse(JSON.stringify(players)) : (moved || linkedTable(name) || {rows:JSON.parse(JSON.stringify(players))}).rows};
-    writeStore(key, [...saved.filter(t => t.board !== name && t.board !== boardEdit && t.name !== title), entry]);
-    renderTables();
-  }
-  boardEdit = ""; boardAuto = false; boardRows = emptyBoard(); $("boardMsg").textContent = T("Kampf gespeichert."); renderBoards();
 }
 async function loadBoard(file) {
   $("boardMsg").textContent = T("Der Screenshot wird gelesen …");
@@ -5695,28 +5716,29 @@ async function loadBoard(file) {
     const got = await readBoard(file);
     if (!got.length) return void ($("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."));
     /* eine neue Rangliste ersetzt die Zeilen, danach kommen die Tabellenwerte dazu */
-    if (!boardRows.length || got.some(g => g.points)) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
-    fillBoard(got); fromTable(); drawBoardInput(); $("boardMsg").textContent = T("Bitte die Werte vor dem Speichern prüfen.");
+    if (!boardRows.length || got.some(g => g.points)) boardRows = emptyBoard();
+    fillBoard(got); fromTable(); drawBoardInput(); keepDraft(); $("boardMsg").textContent = T("Bitte die Werte vor dem Speichern prüfen.");
   } catch (e) { console.error(e); $("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."); }
 }
-for (const t of ["A", "B"]) $("boardTeam" + t).onclick = () => {
+function pickTeam(t) {
   if (t === boardTeam) return;
-  boardDraft[boardTeam] = {rows:boardRows, edit:boardEdit, auto:boardAuto};
-  boardTeam = t; ({rows:boardRows, edit:boardEdit, auto:boardAuto} = boardDraft[t]); boardArmed = ""; $("boardMsg").textContent = "";
-  teamChosen = null; $("team").value = t; renderBoards(); render();
-};
-$("team").addEventListener("change", () => { const t = $("team").value; if (t && !daysOn) $("boardTeam" + t).onclick(); });
+  boardTeam = t; $("boardMsg").textContent = ""; teamChosen = null; $("team").value = t; renderBoards(); render();
+}
+document.querySelectorAll("[data-bteam]").forEach(b => b.onclick = () => pickTeam(b.dataset.bteam));
+$("team").addEventListener("change", () => { const t = $("team").value; if (t && !daysOn) pickTeam(t); });
 $("boardFile").onchange = () => { const f = $("boardFile").files[0]; if (f) loadBoard(f); $("boardFile").value = ""; };
-$("boardSave").onclick = saveBoard;
 $("boardDate").onchange = () => {
-  if (boardAuto) { boardRows = emptyBoard(); boardEdit = ""; boardAuto = false; }
-  $("boardMsg").textContent = ""; renderBoards();
+  const d = boardDrafts()[boardTeam], old = d.date && savedBoard(d.date, boardTeam);
+  if (old) boardRows = [];
+  boardOpened[boardTeam] = true; $("boardMsg").textContent = ""; keepDraft($("boardDate").value || fileDate()); renderBoards();
 };
 /* Gespeicherte Tabelle zeigt das Gildenergebnis desselben Tages und Teams */
 function showLinked() {
   const t = readStore("-tabellen" + mode(), []).find(x => x.name === $("tabSel").value), m = t && t.board && boards().find(b => b.name === t.board);
   const prev = m && boards().filter(b => b.team === m.team && b.date < m.date).sort((a, b) => a.date < b.date ? 1 : -1)[0];
-  $("tabBoard").replaceChildren(...(m ? [cell("h3", T("Gildenergebnis")), boardTable(m, prev)] : []));
+  const players = m && t.rows.length ? playerList(t.rows) : null;
+  if (players) players.open = true;
+  $("tabBoard").replaceChildren(...(m ? [cell("h3", T("Gildenergebnis")), boardTable(m, prev), ...(players ? [players] : [])] : []));
 }
 $("tabSel").addEventListener("change", showLinked);
 
