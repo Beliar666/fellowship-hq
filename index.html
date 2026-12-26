@@ -823,6 +823,10 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #uploadArea{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 #uploadArea>*{margin-block:0}
 #uploadArea>[hidden]{display:none!important}
+#boardDrop{border:1px dashed var(--line);padding:12px;text-align:center;font-size:14px;margin:10px 0;cursor:pointer}
+#boardBox.target #boardDrop,#boardBox.over #boardDrop{border-color:var(--accent);color:var(--accent);border-style:solid}
+#boardBox.over{outline:3px solid var(--accent);outline-offset:3px}
+@media (pointer:coarse){#boardDrop{display:none}}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -1097,6 +1101,7 @@ main .box.noupload>.modes button{margin:0;text-align:center}
       <label>Datum<input type="date" id="boardDate"></label>
       <label class="btnlike">Screenshot lesen<input type="file" id="boardFile" accept="image/*"></label>
     </div>
+    <div id="boardDrop" tabindex="0">Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).</div>
     <div class="boardwrap"><table id="boardTable"><thead><tr id="boardHead"></tr></thead><tbody id="boardBody"></tbody></table></div>
     <p id="boardMsg" role="status"></p>
   </section>
@@ -3817,6 +3822,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Drag a screenshot here, or click here and paste with Ctrl+V (Mac: Cmd+V).", "Trage captura aici sau dă clic aici și lipește cu Ctrl+V (Mac: Cmd+V)."],
   "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Saves the guild result and players of Team {t}, {d}.", "Se salvează rezultatul breslelor și jucătorii echipei {t}, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Players and player points are filled in automatically from the table.", "Jucătorii și punctele lor vin automat din tabel."],
   "Spieler": ["Players", "Jucători"],
@@ -4157,6 +4163,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Screenshot hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Glissez la capture ici, ou cliquez ici et collez avec Ctrl+V (Mac : Cmd+V).", "Arrastra la captura aquí, o haz clic aquí y pega con Ctrl+V (Mac: Cmd+V).", "Trascina qui lo screenshot, oppure clicca qui e incolla con Ctrl+V (Mac: Cmd+V).", "Arraste a captura para aqui, ou clique aqui e cole com Ctrl+V (Mac: Cmd+V).", "Przeciągnij zrzut tutaj albo kliknij tutaj i wklej przez Ctrl+V (Mac: Cmd+V).", "Ekran görüntüsünü buraya sürükle veya buraya tıklayıp Ctrl+V (Mac: Cmd+V) ile yapıştır.", "Перетащите скриншот сюда или нажмите здесь и вставьте через Ctrl+V (Mac: Cmd+V).", "将截图拖到这里，或点击这里后按 Ctrl+V（Mac：Cmd+V）粘贴。", "スクショをここにドラッグするか、ここをクリックして Ctrl+V（Mac：Cmd+V）で貼り付け。", "스크린샷을 여기로 끌어오거나, 여기를 클릭하고 Ctrl+V(Mac: Cmd+V)로 붙여넣으세요.", "Sleep de screenshot hierheen, of klik hier en plak met Ctrl+V (Mac: Cmd+V)."],
   "Gespeichert werden Gildenergebnis und Spieler von Team {t}, {d}.": ["Enregistre le résultat des guildes et les joueurs de l’équipe {t}, {d}.", "Se guardan el resultado de gremios y los jugadores del equipo {t}, {d}.", "Salva il risultato delle gilde e i giocatori della squadra {t}, {d}.", "Guarda o resultado das guildas e os jogadores da equipa {t}, {d}.", "Zapisywane są wynik gildii i gracze drużyny {t}, {d}.", "Takım {t} lonca sonucu ve oyuncuları kaydedilir, {d}.", "Сохраняются результат гильдий и игроки команды {t}, {d}.", "保存{t}队的公会战绩和玩家，{d}。", "チーム{t}のギルド結果とプレイヤーを保存します（{d}）。", "팀 {t}의 길드 결과와 플레이어를 저장합니다, {d}.", "Slaat de gildenuitslag en spelers van team {t} op, {d}."],
   "Spieler und Spielerpunkte kommen automatisch aus der Tabelle.": ["Les joueurs et leurs points viennent automatiquement du tableau.", "Los jugadores y sus puntos salen automáticamente de la tabla.", "Giocatori e punti arrivano automaticamente dalla tabella.", "Os jogadores e os pontos vêm automaticamente da tabela.", "Gracze i ich punkty pobierają się automatycznie z tabeli.", "Oyuncular ve puanları tablodan otomatik gelir.", "Игроки и их очки берутся из таблицы автоматически.", "玩家数和玩家总分会自动从表格读取。", "プレイヤー数と合計は表から自動で入ります。", "플레이어 수와 점수는 표에서 자동으로 채워집니다.", "Spelers en spelerpunten komen automatisch uit de tabel."],
   "Spieler": ["Joueurs", "Jugadores", "Giocatori", "Jogadores", "Gracze", "Oyuncular", "Игроки", "玩家", "プレイヤー", "플레이어", "Spelers"],
@@ -5879,9 +5886,19 @@ function addFiles(list) {
 }
 $("go").addEventListener("click", () => { used = true; dayChosen = false; $("dayHint").hidden = true; }, true);
 $("files").addEventListener("input", () => { used = false; });
+/* Screenshots fürs Gildenergebnis: ins Feld ziehen, oder Feld anklicken und einfügen */
+let boardPaste = false;
+const boardOpen = () => !daysOn && $("boardBox").offsetParent !== null;
+const boardAim = on => { boardPaste = on; $("boardBox").classList.toggle("target", on); };
+addEventListener("pointerdown", e => boardAim(!!(e.target.closest && e.target.closest("#boardBox"))));
+async function addBoard(files) {
+  for (const f of [...files].filter(f => /^image\//.test(f.type))) await loadBoard(f);
+}
 addEventListener("paste", e => {
   const data = e.clipboardData;
   if (!data) return;
+  const inBoard = boardPaste || (e.target.closest && e.target.closest("#boardBox"));
+  if (inBoard && boardOpen() && !shotsOpen() && [...data.files].some(f => /^image\//.test(f.type))) { e.preventDefault(); addBoard(data.files); return; }
   if (shotsOpen()) {
     if (!(data.getData("text/plain") && e.target.closest && e.target.closest("input[type=text]")) && addShots(data.files)) e.preventDefault();
     return;
@@ -5898,8 +5915,9 @@ addEventListener("paste", e => {
 });
 const hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
 addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); if (shotsOpen()) $("shotDrop").classList.add("over"); else document.body.classList.add("dragging"); } });
-addEventListener("dragleave", e => { if (!e.relatedTarget) { document.body.classList.remove("dragging"); $("shotDrop").classList.remove("over"); } });
-addEventListener("drop", e => { document.body.classList.remove("dragging"); $("shotDrop").classList.remove("over"); if (hasFiles(e)) { e.preventDefault(); if (shotsOpen()) return void addShots(e.dataTransfer.files); const t = teamOf(e.target); if (t) queueRoster(t, images(e.dataTransfer.files)); else addFiles(e.dataTransfer.files); } });
+addEventListener("dragover", e => { if (hasFiles(e)) $("boardBox").classList.toggle("over", !!(e.target.closest && e.target.closest("#boardBox"))); });
+addEventListener("dragleave", e => { if (!e.relatedTarget) { $("boardBox").classList.remove("over"); document.body.classList.remove("dragging"); $("shotDrop").classList.remove("over"); } });
+addEventListener("drop", e => { document.body.classList.remove("dragging"); $("shotDrop").classList.remove("over"); if (hasFiles(e)) { e.preventDefault(); if (shotsOpen()) return void addShots(e.dataTransfer.files); $("boardBox").classList.remove("over"); if (boardOpen() && e.target.closest && e.target.closest("#boardBox")) return void addBoard(e.dataTransfer.files); const t = teamOf(e.target); if (t) queueRoster(t, images(e.dataTransfer.files)); else addFiles(e.dataTransfer.files); } });
 
 /* Schattenfront: Aufstellung je Team mit den Ergebnissen vergleichen */
 const TEAMS = ["A", "B"];
