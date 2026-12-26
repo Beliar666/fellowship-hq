@@ -813,6 +813,7 @@ main #events #eventCard{grid-template-columns:420px minmax(0,1fr)}
 }
 #tab-store .teamtabs{margin-bottom:6px}
 #tab-store h3{color:var(--accent);margin:12px 0 4px}
+.box.noupload>:not(#home):not(.modes){display:none!important}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
@@ -5577,8 +5578,12 @@ $("guild").addEventListener("change", clearReminder);
 function showTab(name) {
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === name)));
   for (const n of ["table", "eval", "teams", "weeks", "store"]) $("tab-" + n).hidden = n !== name;
+  /* Hochladen gibt es nur im Reiter „Tabelle“ */
+  $("home").parentElement.classList.toggle("noupload", name !== "table");
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+/* hineingezogene oder eingefügte Bilder führen zur Tabelle */
+$("files").addEventListener("change", () => { if ($("files").files.length) showTab("table"); });
 
 /* Schattenfront: Gildenergebnis je Kampf (4 Gilden), Team A und Team B getrennt */
 const OUR_TAG = "FF";
