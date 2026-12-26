@@ -1,4 +1,4 @@
-const CACHE = "video-tabelle-v275";
+const CACHE = "video-tabelle-v276";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "manifest.webmanifest", "icon-192.png"]))); self.skipWaiting(); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -17,3 +17,19 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({type:"window", includeUncontrolled:true}).then(list => list.length ? list[0].focus() : clients.openWindow("./")));
 });
+const PUSH_URL = "";
+async function showPush() {
+  let due = [];
+  try {
+    const sub = await self.registration.pushManager.getSubscription();
+    due = await (await fetch(PUSH_URL + "/due", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:sub.endpoint})})).json();
+  } catch {}
+  const show = (title, body, tag) => self.registration.showNotification(title, {body, tag, icon:"icon-192.png", badge:"icon-192.png"});
+  if (!due.length) return show("⏰ Fellowship HQ", "Event soon", "ff-soon");
+  return Promise.all(due.map(e => {
+    const min = Math.max(0, Math.round((e.start - Date.now()) / 60000));
+    const at = new Date(e.start).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    return show("⏰ " + e.name, at + (min ? " · " + min + " min" : ""), e.id + "@" + e.start);
+  }));
+}
+self.addEventListener("push", e => e.waitUntil(showPush()));

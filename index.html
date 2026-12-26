@@ -3835,6 +3835,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Damit wirst du auch erinnert, wenn die App geschlossen ist.": ["This reminds you even when the app is closed.", "Așa primești mementouri și cu aplicația închisă."],
   "Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender.": ["Pop-ups arrive while the app is open. For reminders when the app is closed, use the calendar.", "Notificările apar cât timp aplicația este deschisă. Pentru mementouri cu aplicația închisă, folosește calendarul."],
   "Pop-ups sind im Browser blockiert.": ["Pop-ups are blocked in the browser.", "Notificările sunt blocate în browser."],
   "Pop-ups sind auf diesem Gerät erlaubt.": ["Pop-ups are allowed on this device.", "Notificările sunt permise pe acest dispozitiv."],
@@ -4184,6 +4185,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Damit wirst du auch erinnert, wenn die App geschlossen ist.": ["Vous serez ainsi prévenu même si l'application est fermée.", "Así recibirás avisos aunque la app esté cerrada.", "Così ricevi i promemoria anche ad app chiusa.", "Assim você é avisado mesmo com o app fechado.", "Dzięki temu dostaniesz przypomnienie także przy zamkniętej aplikacji.", "Böylece uygulama kapalıyken de hatırlatılırsın.", "Так вы получите напоминание, даже если приложение закрыто.", "这样即使应用已关闭也会提醒你。", "アプリを閉じていてもお知らせが届きます。", "앱을 닫아도 알림을 받습니다.", "Zo krijg je ook een herinnering als de app dicht is."],
   "Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender.": ["Les notifications arrivent tant que l'application est ouverte. Application fermée, utilisez le calendrier.", "Los avisos llegan mientras la app está abierta. Con la app cerrada, usa el calendario.", "Le notifiche arrivano finché l'app è aperta. Ad app chiusa, usa il calendario.", "Os avisos chegam enquanto o app está aberto. Com o app fechado, use o calendário.", "Powiadomienia przychodzą, gdy aplikacja jest otwarta. Przy zamkniętej użyj kalendarza.", "Bildirimler uygulama açıkken gelir. Uygulama kapalıyken takvimi kullan.", "Уведомления приходят, пока приложение открыто. Когда оно закрыто, используйте календарь.", "应用打开时才会弹出通知。关闭应用时请使用日历。", "通知はアプリを開いている間だけ届きます。閉じているときはカレンダーを使ってください。", "알림은 앱이 열려 있을 때 옵니다. 앱을 닫았을 때는 캘린더를 사용하세요.", "Meldingen komen zolang de app open is. Gebruik de agenda als de app dicht is."],
   "Pop-ups sind im Browser blockiert.": ["Les notifications sont bloquées dans le navigateur.", "Los avisos están bloqueados en el navegador.", "Le notifiche sono bloccate nel browser.", "Os avisos estão bloqueados no navegador.", "Powiadomienia są zablokowane w przeglądarce.", "Bildirimler tarayıcıda engellendi.", "Уведомления заблокированы в браузере.", "浏览器已屏蔽通知。", "ブラウザで通知がブロックされています。", "브라우저에서 알림이 차단되었습니다.", "Meldingen zijn geblokkeerd in de browser."],
   "Pop-ups sind auf diesem Gerät erlaubt.": ["Les notifications sont autorisées sur cet appareil.", "Los avisos están permitidos en este dispositivo.", "Le notifiche sono consentite su questo dispositivo.", "Os avisos estão permitidos neste dispositivo.", "Powiadomienia są dozwolone na tym urządzeniu.", "Bu cihazda bildirimlere izin verildi.", "Уведомления на этом устройстве разрешены.", "此设备已允许通知。", "この端末では通知が許可されています。", "이 기기에서 알림이 허용되었습니다.", "Meldingen zijn toegestaan op dit apparaat."],
@@ -6867,7 +6869,26 @@ function calendarFile(list = calItems(), lead = calLead()) {
   return new Blob([lines.join("\r\n") + "\r\n"], {type:"text/calendar"});
 }
 const googleLink = x => { const c = calTimes(x, new Date()); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(G(x.name)) + "&dates=" + c.from + "/" + c.to + "&recur=" + encodeURIComponent("RRULE:" + c.rule); };
-/* Pop-up vor jedem Termin; die Geräte-Meldung kommt nur, solange die App offen ist */
+/* Pop-up vor jedem Termin. Mit PUSH_URL (Cloudflare-Dienst) kommen Meldungen auch bei geschlossener App */
+const PUSH_URL = "";
+const pushable = () => !!PUSH_URL && "serviceWorker" in navigator && "PushManager" in window;
+async function pushSync(create) {
+  if (!pushable() || Notification.permission !== "granted") return false;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      if (!create) return false;
+      const {key} = await (await fetch(PUSH_URL + "/key")).json();
+      const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+      sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw});
+    }
+    const res = await fetch(PUSH_URL + "/subscribe", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:sub.endpoint, lead:calLead(), off:[...calOff()]})});
+    popStore("ff-push", res.ok ? "1" : "");
+    return res.ok;
+  } catch { popStore("ff-push", ""); return false; }
+}
+setTimeout(() => { if ("Notification" in window) pushSync(false); }, 3000);
 const popStore = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ""; localStorage.setItem(k, v); } catch { return ""; } };
 const popList = k => popStore(k).split(",").filter(Boolean);
 const popAdd = (k, id) => popStore(k, [...popList(k), id].slice(-40).join(","));
@@ -6880,7 +6901,7 @@ function popDue(now) {
   });
 }
 function popNotify(text) {
-  if (!("Notification" in window) || Notification.permission !== "granted") return;
+  if (popStore("ff-push") === "1" || !("Notification" in window) || Notification.permission !== "granted") return;
   const opts = {icon:"icon-192.png", tag:text};
   const plain = () => { try { new Notification(text, opts); } catch {} };
   if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then(r => r.showNotification(text, opts)).catch(plain);
@@ -6903,14 +6924,19 @@ function popTick() {
 }
 function popButton() {
   const b = cell("button", ""); b.type = "button"; b.id = "popAllow";
-  const note = cell("p", T("Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender."), "muted");
+  const note = cell("p", T(pushable() ? "Damit wirst du auch erinnert, wenn die App geschlossen ist." : "Pop-ups kommen, solange die App offen ist. Für Erinnerungen bei geschlossener App nutze den Kalender."), "muted");
   const state = () => {
     const can = "Notification" in window && !!document.querySelector('link[rel="manifest"]');
     b.hidden = !can; if (!can) return;
-    b.textContent = T(Notification.permission === "granted" ? "Pop-ups sind auf diesem Gerät erlaubt." : Notification.permission === "denied" ? "Pop-ups sind im Browser blockiert." : "Pop-ups auf diesem Gerät erlauben");
-    b.disabled = Notification.permission !== "default";
+    const p = Notification.permission, done = p === "granted" && (!pushable() || popStore("ff-push") === "1");
+    b.textContent = T(done ? "Pop-ups sind auf diesem Gerät erlaubt." : p === "denied" ? "Pop-ups sind im Browser blockiert." : "Pop-ups auf diesem Gerät erlauben");
+    b.disabled = done || p === "denied";
   };
-  b.onclick = async () => { try { await Notification.requestPermission(); } catch {} state(); if (Notification.permission === "granted") { popStore("ff-popup-gemeldet", ""); popTick(); } };
+  b.onclick = async () => {
+    try { await Notification.requestPermission(); } catch {}
+    await pushSync(true); state();
+    if (Notification.permission === "granted") { popStore("ff-popup-gemeldet", ""); popTick(); }
+  };
   state();
   const wrap = cell("div", ""); wrap.append(b, note); return wrap;
 }
@@ -6927,12 +6953,12 @@ function renderCal() {
   const checks = cell("div", "", "calchecks");
   checks.append(...items.map(x => {
     const l = cell("label", ""), c = document.createElement("input"); c.type = "checkbox"; c.value = x.id; c.checked = !off.has(x.id);
-    c.onchange = () => { const o = calOff(); c.checked ? o.delete(x.id) : o.add(x.id); cloudPut("-cal-aus", [...o].join(",")); };
+    c.onchange = () => { const o = calOff(); c.checked ? o.delete(x.id) : o.add(x.id); cloudPut("-cal-aus", [...o].join(",")); popTick(); pushSync(false); };
     l.append(c, cell("span", G(x.name))); return l;
   }));
   const lead = document.createElement("select"); lead.id = "calLead";
   lead.replaceChildren(...[[15, "15 min"], [30, "30 min"], [60, "1 h"]].map(([v, t]) => new Option(t, v)));
-  lead.value = calLead(); lead.onchange = () => { cloudPut("-cal-vorher", lead.value); popTick(); };
+  lead.value = calLead(); lead.onchange = () => { cloudPut("-cal-vorher", lead.value); popTick(); pushSync(false); };
   const leadRow = cell("label", T("Erinnern vorher") + " "); leadRow.append(lead);
   const go = cell("button", T("In den Kalender übernehmen")); go.type = "button"; go.id = "calBtn";
   go.onclick = async () => {
