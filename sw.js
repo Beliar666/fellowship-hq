@@ -1,4 +1,4 @@
-const CACHE = "video-tabelle-v276";
+const CACHE = "video-tabelle-v277";
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./", "manifest.webmanifest", "icon-192.png"]))); self.skipWaiting(); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
@@ -17,7 +17,7 @@ self.addEventListener("notificationclick", e => {
   e.notification.close();
   e.waitUntil(clients.matchAll({type:"window", includeUncontrolled:true}).then(list => list.length ? list[0].focus() : clients.openWindow("./")));
 });
-const PUSH_URL = "";
+const PUSH_URL = "https://ff-push.keksi0135.workers.dev";
 async function showPush() {
   let due = [];
   try {

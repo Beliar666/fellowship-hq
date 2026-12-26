@@ -6870,7 +6870,7 @@ function calendarFile(list = calItems(), lead = calLead()) {
 }
 const googleLink = x => { const c = calTimes(x, new Date()); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(G(x.name)) + "&dates=" + c.from + "/" + c.to + "&recur=" + encodeURIComponent("RRULE:" + c.rule); };
 /* Pop-up vor jedem Termin. Mit PUSH_URL (Cloudflare-Dienst) kommen Meldungen auch bei geschlossener App */
-const PUSH_URL = "";
+const PUSH_URL = "https://ff-push.keksi0135.workers.dev";
 const pushable = () => !!PUSH_URL && "serviceWorker" in navigator && "PushManager" in window;
 async function pushSync(create) {
   if (!pushable() || Notification.permission !== "granted") return false;
