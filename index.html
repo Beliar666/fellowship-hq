@@ -5161,12 +5161,15 @@ $("copy").onclick = async () => {
 };
 /* Doppelte: gleicher Name ohne Akzente, Leer- und Sonderzeichen, und passende Gilde */
 const norm = t => { const l = String(t || "").toLowerCase(); return l.normalize("NFKD").replace(/[^\p{L}\p{N}]/gu, "") || l; };
-/* gleich geschrieben, oder nur ein verlesenes J, I oder l davor und keine widersprechenden Zahlen */
+/* Name ohne hochgestellte Ziffern am Ende: „Beliar⁶⁶⁶“ wird oft nur als „Beliar“ gelesen */
+const bareName = n => norm(String(n || "").replace(/[\u00b2\u00b3\u00b9\u2070\u2074-\u2079]+\s*$/, ""));
+/* gleich geschrieben, oder nur ein verlesenes J, I oder l davor (oder fehlende hochgestellte Ziffern) und keine widersprechenden Zahlen */
 function samePlayer(a, b) {
   const x = norm(a.name), y = norm(b.name);
   if (x === y) return true;
   const [short, long] = x.length < y.length ? [x, y] : [y, x];
-  if (short.length < 4 || long.length !== short.length + 1 || long.slice(1) !== short || !"jil".includes(long[0])) return false;
+  const sup = short.length >= 4 && (bareName(a.name) === y || bareName(b.name) === x);
+  if (!sup && (short.length < 4 || long.length !== short.length + 1 || long.slice(1) !== short || !"jil".includes(long[0]))) return false;
   prepareRow(a); prepareRow(b);
   return DAYS.every(d => !a.d[d] || !b.d[d] || num(a.d[d]) === num(b.d[d]) || isRank(a.d[d], b.d[d]) || isRank(b.d[d], a.d[d]));
 }
@@ -5299,6 +5302,7 @@ function memberName(n, guild) {
   if (near || !ours) return near || n;
   const like = lookalike(k), room = like.length >= 8 ? 2 : like.length >= 5 ? 1 : 0;
   return only(list.filter(m => lookalike(norm(m)) === like))
+    || (k.length >= 4 ? only(list.filter(m => bareName(m) === k)) : "")
     /* ein verlesenes J, I oder l vor dem Namen */
     || only(list.filter(m => /^[jil1]/.test(k) && norm(m).length >= 3 && norm(m) === k.slice(1)))
     /* das J, I oder l am Anfang wurde verschluckt */
