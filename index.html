@@ -848,6 +848,10 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #starsList ol{list-style:none;margin:6px 0 0;padding:0}
 #starsList li{display:block;margin:0 0 6px;padding:0;border:0;text-align:center}
 #starsList li span,#starsList li strong{display:block;font-size:.85rem;overflow-wrap:anywhere}
+#starsAdmin{display:flex;flex-direction:column;align-items:center;gap:6px}
+#starsAdmin button{width:100%;max-width:520px;margin:0}
+#starsMsg{margin:0}
+#starsMsg:empty{display:none}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
 <div id="updates" role="status"></div>
@@ -929,6 +933,7 @@ main .box.noupload>.modes button{margin:0;text-align:center}
     <h2 id="coverTitle">Admin-Bereich</h2>
     <div class="admintop"><button type="button" id="adminBack">← Startseite</button><button type="button" id="passBtn" hidden><span aria-hidden="true">🔑</span> <span>Passwort ändern</span></button><button type="button" id="adminLock">Abmelden</button></div>
     <div class="infobox" id="backupDue" hidden><p id="backupDueText"></p><button type="button" id="backupNow">Jetzt sichern</button></div>
+    <div id="starsAdmin"><button type="button" id="starsImage">🏆 Top 3 als Bild herunterladen</button><p id="starsMsg" role="status"></p><img id="starsPreview" alt="Top 3" hidden></div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
       <nav id="adminNav"><div class="agroup"><h3>Team</h3><div class="tiles"><button type="button" data-open="signup"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="48" rx="6" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><rect x="17" y="17" width="30" height="36" rx="3" fill="#fff7e0"/><rect x="23" y="5" width="18" height="11" rx="3" fill="#7b4fd6" stroke="#3a2163" stroke-width="2"/><path d="M22 35l7 8 14-16" fill="none" stroke="#2fae62" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Anmeldungen</button><button type="button" data-open="lineup"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 5l23 8v17c0 15-10 24-23 29C19 54 9 45 9 30V13z" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="23" r="6" fill="#fff7e0"/><circle cx="21" cy="38" r="5" fill="#5cc8ff"/><circle cx="43" cy="38" r="5" fill="#6fe0a0"/><path d="M32 29L21 38M32 29l11 9" stroke="#f5c451" stroke-width="3"/></svg></span> Aufstellung</button><button type="button" data-open="absence"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="7" y="12" width="50" height="44" rx="7" fill="#fff7e0" stroke="#173f86" stroke-width="2"/><path d="M7 19a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v8H7z" fill="#e8545a"/><rect x="17" y="6" width="6" height="12" rx="3" fill="#f5c451"/><rect x="41" y="6" width="6" height="12" rx="3" fill="#f5c451"/><path d="M38 31a12 12 0 1 0 8 19 10 10 0 0 1-8-19z" fill="#4b7be5" stroke="#173f86" stroke-width="2" stroke-linejoin="round"/></svg></span> Abwesenheiten</button><button type="button" data-open="members"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><g stroke-width="2" stroke-linejoin="round"><circle cx="17" cy="24" r="8" fill="#4f9be8" stroke="#173f86"/><path d="M4 50c0-10 6-15 13-15s13 5 13 15z" fill="#4f9be8" stroke="#173f86"/><circle cx="47" cy="24" r="8" fill="#48b86b" stroke="#1d6b34"/><path d="M34 50c0-10 6-15 13-15s13 5 13 15z" fill="#48b86b" stroke="#1d6b34"/><circle cx="32" cy="23" r="11" fill="#f5c451" stroke="#8a5a10"/><path d="M15 57c0-13 8-20 17-20s17 7 17 20z" fill="#f5c451" stroke="#8a5a10"/></g></svg></span> Mitglieder</button></div></div><div class="agroup"><h3>Kommunikation</h3><div class="tiles"><button type="button" data-open="chat"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 12a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-11 9v-9a6 6 0 0 1-5-6z" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M26 30a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5v9l-10-9H31a5 5 0 0 1-5-5z" fill="#fff7e0" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><g fill="#4a2d75"><circle cx="34" cy="37" r="3"/><circle cx="42" cy="37" r="3"/><circle cx="50" cy="37" r="3"/></g></svg></span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 25h12l26-14v42L20 39H8z" fill="#f5c451" stroke="#8a5a10" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 39h9l5 17h-9z" fill="#c9871f" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><rect x="44" y="9" width="8" height="46" rx="4" fill="#e4572e" stroke="#7a2410" stroke-width="2"/><path d="M56 24q6 8 0 16" fill="none" stroke="#7fd0ff" stroke-width="3.5" stroke-linecap="round"/></svg></span> Ankündigungen</button><button type="button" data-open="guide"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 15C25 9 15 9 5 12v40c10-3 20-3 27 3z" fill="#3b82d6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M32 15c7-6 17-6 27-3v40c-10-3-20-3-27 3z" fill="#4f9be8" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M11 22q8-2 15 2M11 31q8-2 15 2M11 40q8-2 15 2M38 24q7-4 15-2M38 33q7-4 15-2M38 42q7-4 15-2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Guide hinzufügen</button><button type="button" id="shotBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="7" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18l4-8h12l4 8" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="36" r="11" fill="#9fd8ff" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>Screenshots</span><small>Cloud</small></button></div></div><div class="agroup"><h3>Verwaltung</h3><div class="tiles"><button type="button" data-open="history"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="34" cy="33" r="23" fill="#fff7e0" stroke="#7b4fd6" stroke-width="6"/><path d="M34 19v15l11 7" fill="none" stroke="#173f86" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 25h18l-9 14z" fill="#f5c451" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/></svg></span> Frühere Stände</button><button type="button" id="logBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#fdf3d6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 20h22M21 31h22M21 42h14" fill="none" stroke="#7b4fd6" stroke-width="4" stroke-linecap="round"/></svg></span> <span>Protokoll</span></button><button type="button" id="visitBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z" fill="#9fd8ff" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="10" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>Besucher</span></button><button type="button" id="headBtn" data-open="head" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 20l13 11 11-20 11 20 13-11-5 30H13z" fill="#f5c451" stroke="#b8791a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="5" fill="#7b4fd6"/></svg></span> <span>Head-Admin</span></button></div></div></nav>
@@ -3855,6 +3860,9 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Noch keine Top 3 gespeichert.": ["No Top 3 saved yet.", "Încă nu există un Top 3 salvat."],
+  "Top 3 als Bild herunterladen": ["Download Top 3 as picture", "Descarcă Top 3 ca imagine"],
+  "Neu im Admin-Bereich: die Top 3 als Bild herunterladen.": ["New in the admin area: download the Top 3 as a picture.", "Nou în zona admin: descarcă Top 3 ca imagine."],
   "Top 3 in drei Spalten: GVG/SVS, Schattenfront Team A und Team B.": ["Top 3 in three columns: GVG/SVS, Shadowfront Team A and Team B.", "Top 3 în trei coloane: GVG/SVS, Shadowfront echipa A și echipa B."],
   "Top 3 umschaltbar: GVG, SVS und Schattenfront Team A und B.": ["Top 3 with tabs: GVG, SVS and Shadowfront Team A and B.", "Top 3 cu file: GVG, SVS și Shadowfront echipele A și B."],
   "Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront.": ["New: a getting-started checklist, a Shadowfront sign-up reminder and Top 3 for Shadowfront too.", "Nou: listă de pași pentru început, memento de înscriere la Shadowfront și Top 3 și pentru Shadowfront."],
@@ -4228,6 +4236,9 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Noch keine Top 3 gespeichert.": ["Aucun Top 3 enregistré pour l'instant.", "Aún no hay ningún Top 3 guardado.", "Nessuna Top 3 salvata.", "Ainda não há Top 3 salvo.", "Nie zapisano jeszcze Top 3.", "Henüz kayıtlı ilk 3 yok.", "Топ-3 пока не сохранён.", "尚未保存前三名。", "トップ3はまだ保存されていません。", "저장된 톱 3이 아직 없습니다.", "Nog geen top 3 opgeslagen."],
+  "Top 3 als Bild herunterladen": ["Télécharger le Top 3 en image", "Descargar Top 3 como imagen", "Scarica la Top 3 come immagine", "Baixar Top 3 como imagem", "Pobierz Top 3 jako obraz", "İlk 3'ü resim olarak indir", "Скачать топ-3 картинкой", "下载前三名图片", "トップ3を画像で保存", "톱 3 이미지 다운로드", "Top 3 als afbeelding downloaden"],
+  "Neu im Admin-Bereich: die Top 3 als Bild herunterladen.": ["Nouveau dans l'espace admin : télécharger le Top 3 en image.", "Nuevo en el área admin: descargar el Top 3 como imagen.", "Novità nell'area admin: scarica la Top 3 come immagine.", "Novo na área admin: baixar o Top 3 como imagem.", "Nowość w panelu admina: pobierz Top 3 jako obraz.", "Admin alanında yeni: ilk 3'ü resim olarak indir.", "Новое в админ-разделе: скачать топ-3 картинкой.", "管理区新增：将前三名下载为图片。", "管理エリアの新機能：トップ3を画像でダウンロード。", "관리자 영역 새 기능: 톱 3을 이미지로 다운로드.", "Nieuw in het beheerdersgedeelte: de top 3 als afbeelding downloaden."],
   "Top 3 in drei Spalten: GVG/SVS, Schattenfront Team A und Team B.": ["Top 3 en trois colonnes : GVG/SVS, Shadowfront équipe A et équipe B.", "Top 3 en tres columnas: GVG/SVS, Shadowfront equipo A y equipo B.", "Top 3 in tre colonne: GVG/SVS, Shadowfront squadra A e squadra B.", "Top 3 em três colunas: GVG/SVS, Shadowfront equipe A e equipe B.", "Top 3 w trzech kolumnach: GVG/SVS, Shadowfront drużyna A i drużyna B.", "Üç sütunda ilk 3: GVG/SVS, Shadowfront A takımı ve B takımı.", "Топ-3 в трёх колонках: GVG/SVS, Shadowfront команда A и команда B.", "前三名分三栏显示：GVG/SVS、暗影前线A队和B队。", "トップ3を3列表示：GVG/SVS、シャドウフロントAチームとBチーム。", "톱 3 세 칸 보기: GVG/SVS, 섀도우프론트 A팀과 B팀.", "Top 3 in drie kolommen: GVG/SVS, Shadowfront team A en team B."],
   "Top 3 umschaltbar: GVG, SVS und Schattenfront Team A und B.": ["Top 3 à onglets : GVG, SVS et Shadowfront équipes A et B.", "Top 3 con pestañas: GVG, SVS y Shadowfront equipos A y B.", "Top 3 a schede: GVG, SVS e Shadowfront squadre A e B.", "Top 3 em abas: GVG, SVS e Shadowfront equipes A e B.", "Top 3 w zakładkach: GVG, SVS i Shadowfront drużyny A i B.", "Sekmeli ilk 3: GVG, SVS ve Shadowfront A ve B takımları.", "Топ-3 с вкладками: GVG, SVS и Shadowfront, команды A и B.", "前三名可切换：GVG、SVS、暗影前线A队和B队。", "トップ3を切り替え表示：GVG、SVS、シャドウフロントA・Bチーム。", "톱 3 전환 보기: GVG, SVS, 섀도우프론트 A팀과 B팀.", "Top 3 met tabbladen: GVG, SVS en Shadowfront team A en B."],
   "Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront.": ["Nouveau : liste de démarrage, rappel d'inscription Shadowfront et Top 3 aussi pour Shadowfront.", "Nuevo: lista de primeros pasos, recordatorio de inscripción a Shadowfront y Top 3 también para Shadowfront.", "Novità: checklist iniziale, promemoria iscrizione Shadowfront e Top 3 anche per Shadowfront.", "Novo: lista de primeiros passos, lembrete de inscrição do Shadowfront e Top 3 também para o Shadowfront.", "Nowość: lista na start, przypomnienie o zapisach na Shadowfront i Top 3 także dla Shadowfront.", "Yeni: başlangıç listesi, Shadowfront kayıt hatırlatması ve Shadowfront için de ilk 3.", "Новое: чек-лист новичка, напоминание о записи на Shadowfront и топ-3 для Shadowfront.", "新增：新手清单、暗影前线报名提醒，以及暗影前线前三名。", "新機能：はじめてリスト、シャドウフロント登録のお知らせ、シャドウフロントのトップ3。", "새 기능: 시작 체크리스트, 섀도우프론트 신청 알림, 섀도우프론트 톱 3.", "Nieuw: startchecklist, herinnering voor Shadowfront-aanmelding en top 3 ook voor Shadowfront."],
@@ -6443,11 +6454,15 @@ function starItems() {
   return own;
 }
 /* drei Spalten: GVG oder SVS (die zuletzt gespeicherte), Schattenfront Team A und Team B */
-function renderStars() {
+function starColumns() {
   const items = starItems(), of = g => items.filter(x => x.game === g);
   const newest = items.filter(x => x.game === "gvg" || x.game === "svs").reduce((a, x) => !a || x.at > a.at ? x : a, null);
   const duel = newest ? newest.game : "gvg", legacy = !of("shadowA").length && !of("shadowB").length && of("shadow").length;
   const cols = [[newest ? duel.toUpperCase() : "GVG / SVS", of(duel)], legacy ? ["SF", of("shadow")] : ["SF Team A", of("shadowA")], ["SF Team B", of("shadowB")]];
+  return cols;
+}
+function renderStars() {
+  const cols = starColumns();
   $("starsBox").hidden = !cols.some(c => c[1].length);
   if ($("starsBox").hidden) return;
   $("starsTitle").textContent = T("Spieler der Woche");
@@ -6458,6 +6473,44 @@ function renderStars() {
     return col;
   }));
 }
+/* Top 3 als Bild, nur im Admin-Bereich */
+async function starsImage(cols) {
+  const c = document.createElement("canvas"); c.width = 1920; c.height = 1080;
+  const x = c.getContext("2d"), font = (px, w) => `${w || 500} ${px}px "Chakra Petch", system-ui, sans-serif`;
+  try { await document.fonts.load(font(40, 700)); await document.fonts.load(font(36)); } catch {}
+  const bg = x.createLinearGradient(0, 0, 0, 1080); bg.addColorStop(0, "#0c0418"); bg.addColorStop(1, "#2a0d40");
+  x.fillStyle = bg; x.fillRect(0, 0, 1920, 1080);
+  const logo = document.querySelector("img.logo");
+  try { await logo.decode(); x.save(); x.beginPath(); x.arc(150, 140, 100, 0, 7); x.clip(); x.drawImage(logo, 50, 40, 200, 200); x.restore(); } catch {}
+  x.textBaseline = "middle"; x.textAlign = "center";
+  const text = (t, at, y, wide, color, px, w) => { x.fillStyle = color; x.font = font(px, w); x.fillText(t, at, y, wide); };
+  text("Frontier Fellowship", 960, 100, 1300, "#f9f0ff", 46, 700);
+  text(T("Spieler der Woche"), 960, 185, 1300, "#f7c652", 72, 700);
+  cols.forEach(([title, top], i) => {
+    const left = 50 + i * 615, mid = left + 295;
+    x.fillStyle = "#1c0b32"; x.fillRect(left, 290, 590, 720);
+    x.strokeStyle = "#f5c451"; x.lineWidth = 3; x.strokeRect(left, 290, 590, 720);
+    text(title, mid, 350, 550, "#f7c652", 50, 700);
+    text(top.length ? top[0].week : "–", mid, 408, 550, "#bfaed6", 32);
+    top.forEach((e, k) => {
+      const y = 505 + k * 180;
+      text(["🥇", "🥈", "🥉"][k] + " " + e.name, mid, y, 550, "#f9f0ff", 46, 600);
+      text(fmt(Number(e.total)), mid, y + 68, 550, "#f7c652", 54, 700);
+    });
+  });
+  return c;
+}
+$("starsImage").onclick = async () => {
+  const say = key => { $("starsMsg").textContent = key ? T(key) : ""; };
+  const cols = starColumns();
+  $("starsPreview").hidden = true;
+  if (!unlocked) return;
+  if (!cols.some(c => c[1].length)) return say("Noch keine Top 3 gespeichert.");
+  const c = await starsImage(cols), blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+  if (blob && await saveFile(blob, "FF-Top3.png")) return say("Bild erstellt.");
+  $("starsPreview").src = c.toDataURL("image/png"); $("starsPreview").hidden = false;
+  say("Speichern hat hier nicht geklappt. Halte das Bild gedrückt oder klicke es mit rechts an, um es zu sichern.");
+};
 async function publishStars(g, list) {
   if (!CLOUD || !unlocked || !cloudGet(signKey())) return renderStars();
   try {
@@ -7043,6 +7096,7 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
+  {id:"top3-image", admin:true, text:"Neu im Admin-Bereich: die Top 3 als Bild herunterladen."},
   {id:"top3-cols", text:"Top 3 in drei Spalten: GVG/SVS, Schattenfront Team A und Team B."},
   {id:"start", text:"Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront."},
   {id:"push", text:"Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben."},
