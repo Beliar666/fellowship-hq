@@ -830,8 +830,13 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #popups{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(440px,calc(100% - 24px));display:grid;gap:8px;z-index:60}
 #popups .popup{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:2px solid var(--accent);border-radius:10px;background:#1d0d35;color:#f9f0ff;font-size:17px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 #popups button{min-width:40px;margin:0;padding:6px 10px;font-size:20px;line-height:1}
+#updates{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));width:min(440px,calc(100% - 24px));z-index:61}
+#updates .popup{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto;padding:14px 16px;border:2px solid var(--accent);border-radius:10px;background:#1d0d35;color:#f9f0ff;box-shadow:0 8px 24px rgba(0,0,0,.55)}
+#updates ul{margin:0;padding-left:18px;display:grid;gap:6px;text-align:left}
+#updates button{align-self:flex-end;margin:0}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
+<div id="updates" role="status"></div>
 <style>body{margin:0}[hidden]{display:none!important}</style>
 </head>
 <body>
@@ -3835,6 +3840,12 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Alles klar": ["Got it", "Am înțeles"],
+  "Nur für Admins": ["Admins only", "Doar pentru admini"],
+  "Neu in Fellowship HQ": ["New in Fellowship HQ", "Noutăți în Fellowship HQ"],
+  "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG: day 6 now has its own chest levels.", "GVG: ziua 6 are acum propriile praguri de cufere."],
+  "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront: drag screenshots into the guild result or paste them with Ctrl+V.", "Shadowfront: trage capturile în rezultatul breslei sau lipește-le cu Ctrl+V."],
+  "Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben.": ["Reminders before every event, even when the app is closed: Event calendar → “Reminders” → allow pop-ups.", "Mementouri înaintea fiecărui eveniment, chiar și cu aplicația închisă: Calendar → „Mementouri” → permite notificările."],
   "Anmeldung fehlgeschlagen: {why}": ["Registration failed: {why}", "Înregistrarea a eșuat: {why}"],
   "Keine Abfrage? Auf Android: App-Symbol lange drücken, „App-Info“ → „Benachrichtigungen“ einschalten. Danach die App neu öffnen.": ["No prompt? On Android: long-press the app icon, open “App info” → turn on “Notifications”. Then reopen the app.", "Nu apare întrebarea? Pe Android: ține apăsat pe pictograma aplicației, „Informații aplicație” → activează „Notificări”. Apoi redeschide aplicația."],
   "Dieser Browser kann keine Pop-ups. Öffne die Seite in Chrome, nicht im Browser von Discord oder einer anderen App.": ["This browser can't show pop-ups. Open the page in Chrome, not in the browser inside Discord or another app.", "Acest browser nu poate afișa notificări. Deschide pagina în Chrome, nu în browserul din Discord sau din altă aplicație."],
@@ -4189,6 +4200,12 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Alles klar": ["Compris", "Entendido", "Ho capito", "Entendi", "Rozumiem", "Anladım", "Понятно", "知道了", "了解", "확인", "Begrepen"],
+  "Nur für Admins": ["Réservé aux admins", "Solo para admins", "Solo per admin", "Só para admins", "Tylko dla adminów", "Yalnızca adminler", "Только для админов", "仅限管理员", "管理者向け", "관리자 전용", "Alleen voor admins"],
+  "Neu in Fellowship HQ": ["Nouveautés de Fellowship HQ", "Novedades en Fellowship HQ", "Novità in Fellowship HQ", "Novidades no Fellowship HQ", "Nowości w Fellowship HQ", "Fellowship HQ'da yenilikler", "Новое в Fellowship HQ", "Fellowship HQ 更新内容", "Fellowship HQ の新機能", "Fellowship HQ 새 소식", "Nieuw in Fellowship HQ"],
+  "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG : le jour 6 a désormais ses propres paliers de coffres.", "GVG: el día 6 tiene ahora sus propios niveles de cofres.", "GVG: il giorno 6 ha ora soglie dei forzieri proprie.", "GVG: o dia 6 agora tem níveis de baú próprios.", "GVG: dzień 6 ma teraz własne progi skrzyń.", "GVG: 6. günün artık kendi sandık seviyeleri var.", "GVG: у дня 6 теперь свои пороги сундуков.", "GVG：第 6 天现在有独立的宝箱档位。", "GVG：6日目は専用の宝箱段階になりました。", "GVG: 6일차에 전용 상자 단계가 적용됩니다.", "GVG: dag 6 heeft nu eigen kistniveaus."],
+  "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront : glissez les captures dans le résultat de guilde ou collez-les avec Ctrl+V.", "Shadowfront: arrastra las capturas al resultado del gremio o pégalas con Ctrl+V.", "Shadowfront: trascina gli screenshot nel risultato di gilda o incollali con Ctrl+V.", "Shadowfront: arraste as capturas para o resultado da guilda ou cole com Ctrl+V.", "Shadowfront: przeciągnij zrzuty do wyniku gildii lub wklej przez Ctrl+V.", "Shadowfront: ekran görüntülerini lonca sonucuna sürükle veya Ctrl+V ile yapıştır.", "Shadowfront: перетаскивайте скриншоты в результат гильдии или вставляйте Ctrl+V.", "暗影前线：可将截图拖入公会结果，或按 Ctrl+V 粘贴。", "シャドウフロント：スクショをギルド結果にドラッグするか Ctrl+V で貼り付けできます。", "섀도우프론트: 스크린샷을 길드 결과에 끌어오거나 Ctrl+V로 붙여넣으세요.", "Shadowfront: sleep screenshots naar het gildenresultaat of plak ze met Ctrl+V."],
+  "Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben.": ["Rappels avant chaque événement, même appli fermée : Calendrier → « Rappels » → autorisez les notifications.", "Recordatorios antes de cada evento, incluso con la app cerrada: Calendario → «Recordatorios» → permitir avisos.", "Promemoria prima di ogni evento, anche ad app chiusa: Calendario → “Promemoria” → consenti le notifiche.", "Lembretes antes de cada evento, mesmo com o app fechado: Calendário → “Lembretes” → permitir avisos.", "Przypomnienia przed każdym wydarzeniem, także przy zamkniętej aplikacji: Kalendarz → „Przypomnienia” → zezwól na powiadomienia.", "Her etkinlikten önce hatırlatma, uygulama kapalıyken bile: Takvim → “Hatırlatmalar” → bildirimlere izin ver.", "Напоминания перед каждым событием, даже если приложение закрыто: Календарь → «Напоминания» → разрешить уведомления.", "每场活动前提醒，应用关闭时也会收到：活动日历 → “提醒”→允许通知。", "各イベントの前にお知らせ（アプリを閉じていても）：イベントカレンダー→「リマインダー」→通知を許可。", "모든 이벤트 전에 알림(앱을 닫아도): 이벤트 캘린더 → ‘알림’ → 알림 허용.", "Herinneringen vóór elk event, ook als de app dicht is: Agenda → “Herinneringen” → meldingen toestaan."],
   "Anmeldung fehlgeschlagen: {why}": ["Échec de l'inscription : {why}", "Falló el registro: {why}", "Registrazione non riuscita: {why}", "Falha no registro: {why}", "Rejestracja nieudana: {why}", "Kayıt başarısız: {why}", "Не удалось подписаться: {why}", "注册失败：{why}", "登録に失敗しました：{why}", "등록 실패: {why}", "Aanmelden mislukt: {why}"],
   "Keine Abfrage? Auf Android: App-Symbol lange drücken, „App-Info“ → „Benachrichtigungen“ einschalten. Danach die App neu öffnen.": ["Pas de demande ? Sur Android : appui long sur l'icône, « Infos sur l'appli » → activez « Notifications ». Puis rouvrez l'appli.", "¿No pregunta? En Android: mantén pulsado el icono, «Información de la app» → activa «Notificaciones». Luego vuelve a abrir la app.", "Nessuna richiesta? Su Android: tieni premuta l'icona, “Informazioni app” → attiva “Notifiche”. Poi riapri l'app.", "Não apareceu o pedido? No Android: toque e segure o ícone, “Informações do app” → ative “Notificações”. Depois reabra o app.", "Brak pytania? Android: przytrzymaj ikonę aplikacji, „Informacje o aplikacji” → włącz „Powiadomienia”. Potem otwórz aplikację ponownie.", "Soru çıkmıyor mu? Android'de: uygulama simgesine uzun bas, “Uygulama bilgisi” → “Bildirimler”i aç. Sonra uygulamayı yeniden aç.", "Нет запроса? Android: удерживайте значок приложения, «О приложении» → включите «Уведомления». Затем откройте приложение заново.", "没有弹出询问？Android：长按应用图标，进入“应用信息”→开启“通知”，然后重新打开应用。", "確認が出ない場合（Android）：アプリのアイコンを長押し→「アプリ情報」→「通知」をオンにして、開き直してください。", "요청 창이 없나요? Android: 앱 아이콘을 길게 눌러 ‘앱 정보’ → ‘알림’을 켠 뒤 앱을 다시 여세요.", "Geen vraag? Android: houd het app-pictogram ingedrukt, “App-info” → zet “Meldingen” aan. Open de app daarna opnieuw."],
   "Dieser Browser kann keine Pop-ups. Öffne die Seite in Chrome, nicht im Browser von Discord oder einer anderen App.": ["Ce navigateur ne gère pas les notifications. Ouvrez la page dans Chrome, pas dans le navigateur de Discord ou d'une autre appli.", "Este navegador no permite avisos. Abre la página en Chrome, no en el navegador de Discord o de otra app.", "Questo browser non supporta le notifiche. Apri la pagina in Chrome, non nel browser di Discord o di un'altra app.", "Este navegador não permite avisos. Abra a página no Chrome, não no navegador do Discord ou de outro app.", "Ta przeglądarka nie obsługuje powiadomień. Otwórz stronę w Chrome, nie w przeglądarce Discorda ani innej aplikacji.", "Bu tarayıcı bildirim gösteremiyor. Sayfayı Discord veya başka bir uygulamanın tarayıcısında değil, Chrome'da aç.", "Этот браузер не поддерживает уведомления. Откройте страницу в Chrome, а не во встроенном браузере Discord или другого приложения.", "此浏览器无法弹出通知。请用 Chrome 打开页面，不要用 Discord 或其他应用内置的浏览器。", "このブラウザは通知に対応していません。Discordなどのアプリ内ブラウザではなく、Chromeで開いてください。", "이 브라우저는 알림을 지원하지 않습니다. Discord 등 앱 내 브라우저가 아닌 Chrome에서 여세요.", "Deze browser kan geen meldingen tonen. Open de pagina in Chrome, niet in de browser van Discord of een andere app."],
@@ -6964,6 +6981,28 @@ function popButton() {
 setInterval(popTick, 15000);
 setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
+/* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
+const UPDATES = [
+  {id:"push", text:"Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben."},
+  {id:"board-paste", admin:true, text:"Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen."},
+  {id:"chest-day6", admin:true, text:"GVG: Tag 6 hat jetzt eigene Kistenstufen."},
+];
+function renderUpdates() {
+  const box = $("updates"), seen = popList("ff-neu");
+  const open = UPDATES.filter(u => !seen.includes(u.id) && (!u.admin || unlocked));
+  if (!open.length) return void box.replaceChildren();
+  const card = cell("div", "", "popup"), list = items => { const ul = cell("ul", ""); ul.append(...items.map(u => cell("li", T(u.text)))); return ul; };
+  card.append(cell("strong", "✨ " + T("Neu in Fellowship HQ")));
+  const all = open.filter(u => !u.admin), mine = open.filter(u => u.admin);
+  if (all.length) card.append(list(all));
+  if (mine.length) card.append(cell("em", T("Nur für Admins")), list(mine));
+  const ok = cell("button", T("Alles klar")); ok.type = "button";
+  ok.onclick = () => { popStore("ff-neu", [...popList("ff-neu"), ...open.map(u => u.id)].slice(-60).join(",")); renderUpdates(); };
+  card.append(ok);
+  box.replaceChildren(card);
+}
+setTimeout(renderUpdates, 800);
+document.addEventListener("change", () => setTimeout(renderUpdates, 100));
 let calDrawn = "";
 function renderCal() {
   const now = new Date(), items = calItems();
@@ -7633,7 +7672,7 @@ async function hasAccess(token) {
 }
 function dropAccess() {
   cloudPut(signKey(), ""); cloudPut(signKey() + "-wer", ""); idToken = null; unlocked = false;
-  renderAdmin(); showCover(true);
+  renderAdmin(); showCover(true); renderUpdates();
 }
 let accessItems = [];
 function renderAccess() {
@@ -8172,7 +8211,7 @@ $("adminBack").onclick = () => showCover(true);
 $("adminLock").onclick = () => {
   unlocked = false;
   cloudPut("-frei", ""); cloudPut(signKey(), ""); idToken = null;
-  renderAdmin(); showCover(true);
+  renderAdmin(); showCover(true); renderUpdates();
 };
 $("lockClose").onclick = () => $("lockBox").close();
 $("lockShow").onchange = () => { $("lockInput").type = $("lockShow").checked ? "text" : "password"; };
@@ -8190,7 +8229,7 @@ $("lockForm").onsubmit = async e => {
   if (CLOUD) { cloudPut("-zuletzt", $("lockWho").value); renderAccess(); }
   if (!CLOUD) cloudPut("-frei", LOCK_HASH);
   $("lockInput").value = "";
-  $("lockBox").close(); renderAdmin(); showAdmin(); syncLists();
+  $("lockBox").close(); renderAdmin(); showAdmin(); syncLists(); renderUpdates();
 };
 $("home").onclick = () => unlocked ? showAdmin() : showCover(true);
 
