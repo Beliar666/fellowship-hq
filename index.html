@@ -6880,20 +6880,23 @@ const googleLink = x => { const c = calTimes(x, new Date()); return "https://cal
 /* Pop-up vor jedem Termin. Mit PUSH_URL (Cloudflare-Dienst) kommen Meldungen auch bei geschlossener App */
 const PUSH_URL = "https://ff-push.keksi0135.workers.dev";
 const pushable = () => !!PUSH_URL && "serviceWorker" in navigator && "PushManager" in window;
-let pushError = "";
+let pushError = "", pushSay = () => {};
+/* jeder Schritt hat eine Frist, damit die Anmeldung nicht stumm hängen bleibt */
+const pushStep = (n, job) => { pushSay(n); return Promise.race([job, new Promise((_, no) => setTimeout(() => no(new Error("Timeout " + n + "/4")), 20000))]); };
 async function pushSync(create) {
   pushError = "";
   if (!pushable() || Notification.permission !== "granted") return false;
   try {
-    const reg = await navigator.serviceWorker.ready;
+    await navigator.serviceWorker.register("sw.js").catch(() => {});
+    const reg = await pushStep(1, navigator.serviceWorker.ready);
     let sub = await reg.pushManager.getSubscription();
     if (!sub) {
       if (!create) return false;
-      const {key} = await (await fetch(PUSH_URL + "/key")).json();
+      const {key} = await pushStep(2, fetch(PUSH_URL + "/key").then(r => r.json()));
       const raw = Uint8Array.from(atob(key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-      sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw});
+      sub = await pushStep(3, reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:raw}));
     }
-    const res = await fetch(PUSH_URL + "/subscribe", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:sub.endpoint, lead:calLead(), off:[...calOff()]})});
+    const res = await pushStep(4, fetch(PUSH_URL + "/subscribe", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({endpoint:sub.endpoint, lead:calLead(), off:[...calOff()]})}));
     popStore("ff-push", res.ok ? "1" : "");
     if (!res.ok) pushError = "HTTP " + res.status;
     return res.ok;
@@ -6944,9 +6947,9 @@ function popButton() {
     b.disabled = done || p === "denied";
   };
   b.onclick = async () => {
-    b.disabled = true; info.textContent = "…";
+    b.disabled = true; pushSay = n => { b.textContent = "⏳ " + n + "/4"; }; b.textContent = "⏳"; info.textContent = "";
     try { await Notification.requestPermission(); } catch {}
-    await pushSync(true); state();
+    await pushSync(true); pushSay = () => {}; state();
     info.textContent = Notification.permission !== "granted" ? T("Keine Abfrage? Auf Android: App-Symbol lange drücken, „App-Info“ → „Benachrichtigungen“ einschalten. Danach die App neu öffnen.") : pushError ? T("Anmeldung fehlgeschlagen: {why}", {why:pushError}) : "";
     if (Notification.permission === "granted") { popStore("ff-popup-gemeldet", ""); popTick(); }
   };
