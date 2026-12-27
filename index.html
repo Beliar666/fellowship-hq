@@ -6416,7 +6416,10 @@ function staleLineup() {
   return TEAMS.filter(t => now.some(p => p.team === t)).every(t => lineupKey(now, t) === lineupKey(last.lineup, t)) ? last.name : "";
 }
 /* Spieler der Woche: die besten drei je Modus (GVG, SVS, Schattenfront) */
-const topThree = (g, week) => week.list.filter(x => x.total > 0).sort((a, b) => b.total - a.total).slice(0, 3).map(x => ({game:g, week:week.name, name:x.name, total:String(x.total), at:week.at || ""}));
+/* nur eigene Leute: Gildenkürzel FF oder Name aus der Mitgliederliste */
+const isMember = (name, tag) => allMembers().some(m => lookalike(norm(m)) === lookalike(norm(known(name, tag))));
+const isFF = r => String(r.gilde || "").replace(/[^\p{L}\p{N}]/gu, "").toUpperCase() === "FF" || isMember(r.name, r.gilde);
+const topThree = (g, week) => week.list.filter(x => x.total > 0 && (x.ff ?? isMember(x.name))).sort((a, b) => b.total - a.total).slice(0, 3).map(x => ({game:g, week:week.name, name:x.name, total:String(x.total), at:week.at || ""}));
 function starItems() {
   if (CLOUD) return online.stars || [];
   const own = ["gvg", "svs", "shadow"].flatMap(g => { const list = readStore("-wochen" + mode(g), []); return Array.isArray(list) && list.length ? topThree(g, list[list.length - 1]) : []; });
@@ -6446,7 +6449,7 @@ async function publishStars(g, list) {
 }
 function storeWeek(name) {
   sync();
-  const entry = {name, list:rows.map(r => ({name:r.name, total:totalOf(r), boxes:boxesOf(r), ...(daysOn ? {best:Math.max(0, ...DAYS.map(d => dayValue(r, d) || 0))} : {}), ...(!daysOn && r.team ? {team:r.team} : {})}))};
+  const entry = {name, list:rows.map(r => ({name:r.name, ff:isFF(r), total:totalOf(r), boxes:boxesOf(r), ...(daysOn ? {best:Math.max(0, ...DAYS.map(d => dayValue(r, d) || 0))} : {}), ...(!daysOn && r.team ? {team:r.team} : {})}))};
   const lineup = lineupNow();
   if (lineup.length) entry.lineup = lineup;
   const next = weeks.slice(), at = next.findIndex(w => w.name === name);
