@@ -8360,15 +8360,45 @@ function showAdmin() {
   if (CLOUD) openSub("");
   renderStart(); main.classList.remove("oncover", "onplan", "onguides", "ongilde"); main.classList.add("onadmin"); window.scrollTo(0, 0);
 }
-/* Neu laden im Admin-Bereich: dort bleiben, auch auf der offenen Unterseite */
-const pageStore = v => { try { if (v === undefined) return sessionStorage.getItem("ff-seite"); v === null ? sessionStorage.removeItem("ff-seite") : sessionStorage.setItem("ff-seite", v); } catch {} return null; };
+/* Neu laden: dieselbe Seite, derselbe Reiter, dieselben aufgeklappten Abschnitte und dieselbe Stelle */
+const PAGES = ["oncover", "onplan", "onguides", "ongilde", "onevents", "onadmin"];
+const pageStore = v => { try { if (v === undefined) return JSON.parse(sessionStorage.getItem("ff-seite")); sessionStorage.setItem("ff-seite", JSON.stringify(v)); } catch {} return null; };
+const folds = () => [...document.querySelectorAll("main details")].filter(d => d.offsetParent);
+const foldName = d => (d.querySelector("summary") || d).textContent.trim();
+function pageNow() {
+  const main = document.querySelector("main"), tab = document.querySelector('.tabs [aria-pressed="true"]');
+  return {view:PAGES.find(c => main.classList.contains(c)) || "", sub:$("admin").classList.contains("sub") ? openPage : "", tab:tab ? tab.dataset.tab : "table", plan:planGame, open:folds().filter(d => d.open).map(foldName), y:Math.round(window.scrollY)};
+}
+function restorePage(was) {
+  if (was.view === "onadmin") { if (!unlocked) return; showAdmin(); if (CLOUD && was.sub) openSub(was.sub); }
+  else if (was.view === "onplan") { planGame = was.plan; showPlan(true); }
+  else if (was.view === "onguides") showGuides(true);
+  else if (was.view === "ongilde") $("goGilde").click();
+  else if (was.view === "onevents") showEvents();
+  else if (was.view === "") { if (!unlocked) return; showCover(false); showTab(was.tab); }
+  /* Inhalte aus dem Online-Speicher kommen nach: kurz nachführen, bis der Mensch selbst etwas tut */
+  let tries = 0, stop = false;
+  const done = new Set(), cancel = () => { stop = true; };
+  for (const e of ["touchstart", "wheel", "keydown", "mousedown"]) addEventListener(e, cancel, {once:true, passive:true});
+  const step = () => {
+    if (stop || tries++ > 20) return;
+    for (const d of folds()) { const n = foldName(d); if (was.open.includes(n) && !done.has(n)) { d.open = true; done.add(n); } }
+    if (Math.abs(window.scrollY - was.y) > 2) window.scrollTo(0, was.y);
+    setTimeout(step, 200);
+  };
+  step();
+}
 setTimeout(() => {
-  const main = document.querySelector("main"), was = pageStore();
-  if (was !== null && unlocked) { showAdmin(); if (CLOUD && was) openSub(was); }
-  const keep = () => pageStore(unlocked && main.classList.contains("onadmin") ? ($("admin").classList.contains("sub") ? openPage : "") : null);
-  keep();
-  for (const el of [main, $("admin")]) new MutationObserver(keep).observe(el, {attributes:true, attributeFilter:["class"]});
-  for (const id of ["adminNav", "subBack"]) if ($(id)) $(id).addEventListener("click", () => setTimeout(keep));
+  try { history.scrollRestoration = "manual"; } catch {}
+  const was = pageStore();
+  if (was) restorePage(was);
+  let wait = 0;
+  const keep = () => { clearTimeout(wait); wait = 0; pageStore(pageNow()); };
+  const later = () => { if (!wait) wait = setTimeout(keep, 250); };
+  addEventListener("scroll", later, {passive:true});
+  addEventListener("click", later, true);
+  addEventListener("pagehide", keep);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) keep(); });
 }, 0);
 $("adminBtn").onclick = () => {
   if (unlocked) return showAdmin();
