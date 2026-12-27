@@ -834,6 +834,12 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #updates .popup{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto;padding:14px 16px;border:2px solid var(--accent);border-radius:10px;background:#1d0d35;color:#f9f0ff;box-shadow:0 8px 24px rgba(0,0,0,.55)}
 #updates ul{margin:0;padding-left:18px;display:grid;gap:6px;text-align:left}
 #updates button{align-self:flex-end;margin:0}
+#checkBox{display:flex;flex-direction:column;gap:8px}
+#checkBox[hidden]{display:none}
+#checkBox button{margin:0;text-align:left}
+#checkBox button.done{opacity:.65}
+#starsList li.starhead{list-style:none;justify-content:center;margin-top:8px}
+#updates{display:grid;gap:8px}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
 <div id="updates" role="status"></div>
@@ -889,6 +895,7 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 
   <section id="cover" aria-labelledby="coverTitle">
       <section id="newsBox" class="infobox" hidden></section>
+    <section id="checkBox" class="infobox" hidden></section>
     <section id="starsBox" class="infobox" hidden><h2 id="starsTitle"></h2><ol id="starsList"></ol></section>
     <section id="leadPanel" aria-labelledby="leadTitle">
         <h2 id="leadTitle">Gildenleitung</h2>
@@ -3840,6 +3847,17 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront.": ["New: a getting-started checklist, a Shadowfront sign-up reminder and Top 3 for Shadowfront too.", "Nou: listă de pași pentru început, memento de înscriere la Shadowfront și Top 3 și pentru Shadowfront."],
+  "Ausblenden": ["Hide", "Ascunde"],
+  "Für Schattenfront anmelden": ["Sign up for Shadowfront", "Înscrie-te la Shadowfront"],
+  "Pop-ups erlauben": ["Allow pop-ups", "Permite notificările"],
+  "Regeln und Guides ansehen": ["Read the rules and guides", "Citește regulile și ghidurile"],
+  "Deinen Namen wählen": ["Pick your name", "Alege-ți numele"],
+  "Neu hier? Deine ersten Schritte": ["New here? Your first steps", "Nou aici? Primii tăi pași"],
+  "Schattenfront am Freitag: Bitte anmelden oder abmelden.": ["Shadowfront on Friday: please sign up or sign off.", "Shadowfront vineri: te rugăm să te înscrii sau să anunți că lipsești."],
+  "Später": ["Later", "Mai târziu"],
+  "Schon erledigt": ["Already done", "Deja făcut"],
+  "Zur Anmeldung": ["Go to sign-up", "La înscriere"],
   "Alles klar": ["Got it", "Am înțeles"],
   "Nur für Admins": ["Admins only", "Doar pentru admini"],
   "Neu in Fellowship HQ": ["New in Fellowship HQ", "Noutăți în Fellowship HQ"],
@@ -4200,6 +4218,17 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront.": ["Nouveau : liste de démarrage, rappel d'inscription Shadowfront et Top 3 aussi pour Shadowfront.", "Nuevo: lista de primeros pasos, recordatorio de inscripción a Shadowfront y Top 3 también para Shadowfront.", "Novità: checklist iniziale, promemoria iscrizione Shadowfront e Top 3 anche per Shadowfront.", "Novo: lista de primeiros passos, lembrete de inscrição do Shadowfront e Top 3 também para o Shadowfront.", "Nowość: lista na start, przypomnienie o zapisach na Shadowfront i Top 3 także dla Shadowfront.", "Yeni: başlangıç listesi, Shadowfront kayıt hatırlatması ve Shadowfront için de ilk 3.", "Новое: чек-лист новичка, напоминание о записи на Shadowfront и топ-3 для Shadowfront.", "新增：新手清单、暗影前线报名提醒，以及暗影前线前三名。", "新機能：はじめてリスト、シャドウフロント登録のお知らせ、シャドウフロントのトップ3。", "새 기능: 시작 체크리스트, 섀도우프론트 신청 알림, 섀도우프론트 톱 3.", "Nieuw: startchecklist, herinnering voor Shadowfront-aanmelding en top 3 ook voor Shadowfront."],
+  "Ausblenden": ["Masquer", "Ocultar", "Nascondi", "Ocultar", "Ukryj", "Gizle", "Скрыть", "隐藏", "非表示", "숨기기", "Verbergen"],
+  "Für Schattenfront anmelden": ["S'inscrire à Shadowfront", "Apuntarse a Shadowfront", "Iscriversi a Shadowfront", "Inscrever-se no Shadowfront", "Zapisz się na Shadowfront", "Shadowfront'a kaydol", "Записаться на Shadowfront", "报名暗影前线", "シャドウフロントに登録", "섀도우프론트 신청", "Aanmelden voor Shadowfront"],
+  "Pop-ups erlauben": ["Autoriser les notifications", "Permitir avisos", "Consentire le notifiche", "Permitir avisos", "Zezwól na powiadomienia", "Bildirimlere izin ver", "Разрешить уведомления", "允许通知", "通知を許可する", "알림 허용", "Meldingen toestaan"],
+  "Regeln und Guides ansehen": ["Lire les règles et guides", "Ver reglas y guías", "Leggi regole e guide", "Ver regras e guias", "Przeczytaj zasady i poradniki", "Kuralları ve rehberleri oku", "Посмотреть правила и гайды", "查看规则和指南", "ルールとガイドを見る", "규칙과 가이드 보기", "Regels en gidsen bekijken"],
+  "Deinen Namen wählen": ["Choisir votre nom", "Elegir tu nombre", "Scegli il tuo nome", "Escolher seu nome", "Wybierz swoje imię", "Adını seç", "Выбрать своё имя", "选择你的名字", "名前を選ぶ", "이름 선택", "Kies je naam"],
+  "Neu hier? Deine ersten Schritte": ["Nouveau ? Vos premiers pas", "¿Nuevo? Tus primeros pasos", "Nuovo? I tuoi primi passi", "Novo aqui? Seus primeiros passos", "Nowy? Twoje pierwsze kroki", "Yeni misin? İlk adımların", "Новичок? Первые шаги", "新成员？第一步", "はじめての方へ", "처음이신가요? 첫 단계", "Nieuw hier? Je eerste stappen"],
+  "Schattenfront am Freitag: Bitte anmelden oder abmelden.": ["Shadowfront vendredi : inscrivez-vous ou désinscrivez-vous.", "Shadowfront el viernes: apúntate o indica que no puedes.", "Shadowfront venerdì: iscriviti o segnala che non ci sei.", "Shadowfront na sexta: inscreva-se ou avise que não pode.", "Shadowfront w piątek: zapisz się lub wypisz.", "Cuma Shadowfront: lütfen katıl ya da katılamayacağını bildir.", "Shadowfront в пятницу: запишитесь или откажитесь.", "周五暗影前线：请报名或请假。", "金曜はシャドウフロント：参加か不参加を登録してください。", "금요일 섀도우프론트: 참가 또는 불참을 알려주세요.", "Shadowfront op vrijdag: meld je aan of af."],
+  "Später": ["Plus tard", "Más tarde", "Più tardi", "Mais tarde", "Później", "Sonra", "Позже", "稍后", "あとで", "나중에", "Later"],
+  "Schon erledigt": ["Déjà fait", "Ya está hecho", "Già fatto", "Já fiz", "Już zrobione", "Zaten yaptım", "Уже сделано", "已完成", "済み", "이미 완료", "Al gedaan"],
+  "Zur Anmeldung": ["Aller à l'inscription", "Ir a la inscripción", "Vai all'iscrizione", "Ir para a inscrição", "Do zapisów", "Kayda git", "К записи", "去报名", "登録へ", "신청하기", "Naar aanmelden"],
   "Alles klar": ["Compris", "Entendido", "Ho capito", "Entendi", "Rozumiem", "Anladım", "Понятно", "知道了", "了解", "확인", "Begrepen"],
   "Nur für Admins": ["Réservé aux admins", "Solo para admins", "Solo per admin", "Só para admins", "Tylko dla adminów", "Yalnızca adminler", "Только для админов", "仅限管理员", "管理者向け", "관리자 전용", "Alleen voor admins"],
   "Neu in Fellowship HQ": ["Nouveautés de Fellowship HQ", "Novedades en Fellowship HQ", "Novità in Fellowship HQ", "Novidades no Fellowship HQ", "Nowości w Fellowship HQ", "Fellowship HQ'da yenilikler", "Новое в Fellowship HQ", "Fellowship HQ 更新内容", "Fellowship HQ の新機能", "Fellowship HQ 새 소식", "Nieuw in Fellowship HQ"],
@@ -6386,23 +6415,27 @@ function staleLineup() {
   if (results(last.list) === results(rows.map(r => ({name:r.name, total:totalOf(r)})))) return "";
   return TEAMS.filter(t => now.some(p => p.team === t)).every(t => lineupKey(now, t) === lineupKey(last.lineup, t)) ? last.name : "";
 }
-/* Spieler der Woche: die besten drei der zuletzt gespeicherten GVG- oder SVS-Woche */
+/* Spieler der Woche: die besten drei je Modus (GVG, SVS, Schattenfront) */
 const topThree = (g, week) => week.list.filter(x => x.total > 0).sort((a, b) => b.total - a.total).slice(0, 3).map(x => ({game:g, week:week.name, name:x.name, total:String(x.total), at:week.at || ""}));
 function starItems() {
   if (CLOUD) return online.stars || [];
-  const own = ["gvg", "svs"].flatMap(g => { const list = readStore("-wochen" + mode(g), []); return Array.isArray(list) && list.length ? topThree(g, list[list.length - 1]) : []; });
+  const own = ["gvg", "svs", "shadow"].flatMap(g => { const list = readStore("-wochen" + mode(g), []); return Array.isArray(list) && list.length ? topThree(g, list[list.length - 1]) : []; });
   return own;
 }
 function renderStars() {
-  const items = starItems(), newest = items.reduce((a, x) => !a || x.at > a.at ? x : a, null);
-  const top = newest ? items.filter(x => x.game === newest.game) : [];
-  $("starsBox").hidden = !top.length;
-  if (!top.length) return;
-  $("starsTitle").textContent = T("Spieler der Woche") + " · " + newest.game.toUpperCase() + " „" + newest.week + "“";
-  $("starsList").replaceChildren(...top.map((x, i) => { const li = document.createElement("li"); li.append(cell("span", ["🥇", "🥈", "🥉"][i] + " " + x.name), cell("strong", fmt(Number(x.total)))); return li; }));
+  const items = starItems(), newest = x => Math.max(...items.filter(y => y.game === x).map(y => Date.parse(y.at) || 0));
+  const games = [...new Set(items.map(x => x.game))].sort((a, b) => newest(b) - newest(a));
+  $("starsBox").hidden = !games.length;
+  if (!games.length) return;
+  $("starsTitle").textContent = T("Spieler der Woche");
+  $("starsList").replaceChildren(...games.flatMap(g => {
+    const top = items.filter(x => x.game === g), head = cell("li", "", "starhead");
+    head.append(cell("strong", (g === "shadow" ? T("Schattenfront") : g.toUpperCase()) + " „" + top[0].week + "“"));
+    return [head, ...top.map((x, i) => { const li = document.createElement("li"); li.append(cell("span", ["🥇", "🥈", "🥉"][i] + " " + x.name), cell("strong", fmt(Number(x.total)))); return li; })];
+  }));
 }
 async function publishStars(g, list) {
-  if (!CLOUD || !unlocked || g === "shadow" || !cloudGet(signKey())) return renderStars();
+  if (!CLOUD || !unlocked || !cloudGet(signKey())) return renderStars();
   try {
     const token = await cloudToken(), doc = await cloudRead("public/stars", token);
     const rest = (validItems(doc, ["game", "week", "name", "total", "at"]) || []).filter(x => x.game !== g);
@@ -6983,6 +7016,7 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
+  {id:"start", text:"Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront."},
   {id:"push", text:"Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben."},
   {id:"board-paste", admin:true, text:"Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen."},
   {id:"chest-day6", admin:true, text:"GVG: Tag 6 hat jetzt eigene Kistenstufen."},
@@ -6990,7 +7024,8 @@ const UPDATES = [
 function renderUpdates() {
   const box = $("updates"), seen = popList("ff-neu");
   const open = UPDATES.filter(u => !seen.includes(u.id) && (!u.admin || unlocked));
-  if (!open.length) return void box.replaceChildren();
+  const due = signupCard();
+  if (!open.length) return void box.replaceChildren(...(due ? [due] : []));
   const card = cell("div", "", "popup"), list = items => { const ul = cell("ul", ""); ul.append(...items.map(u => cell("li", T(u.text)))); return ul; };
   card.append(cell("strong", "✨ " + T("Neu in Fellowship HQ")));
   const all = open.filter(u => !u.admin), mine = open.filter(u => u.admin);
@@ -6999,10 +7034,56 @@ function renderUpdates() {
   const ok = cell("button", T("Alles klar")); ok.type = "button";
   ok.onclick = () => { popStore("ff-neu", [...popList("ff-neu"), ...open.map(u => u.id)].slice(-60).join(",")); renderUpdates(); };
   card.append(ok);
-  box.replaceChildren(card);
+  box.replaceChildren(card, ...(due ? [due] : []));
 }
 setTimeout(renderUpdates, 800);
 document.addEventListener("change", () => setTimeout(renderUpdates, 100));
+/* Anmelde-Erinnerung Mittwoch bis Freitag, solange auf diesem Gerät nichts gemeldet wurde */
+function signupDue(now = new Date()) {
+  if (!CLOUD || ![3, 4, 5].includes(now.getUTCDay())) return "";
+  const day = sfDate(now), [from, to] = popStore("ff-abw").split("_");
+  if (popStore("ff-sf") === day || (from && from <= day && to >= day) || popStore("ff-sf-zu") === isoDay(now)) return "";
+  return day;
+}
+function signupCard() {
+  if (!signupDue()) return null;
+  const card = cell("div", "", "popup"), row = cell("div", "", "row");
+  const go = cell("button", T("Zur Anmeldung")), done = cell("button", T("Schon erledigt")), later = cell("button", T("Später"));
+  for (const b of [go, done, later]) b.type = "button";
+  go.onclick = () => { popStore("ff-sf-zu", isoDay(new Date())); renderUpdates(); openSignup(); };
+  done.onclick = () => { popStore("ff-sf", sfDate()); renderUpdates(); renderChecklist(); };
+  later.onclick = () => { popStore("ff-sf-zu", isoDay(new Date())); renderUpdates(); };
+  row.append(go, done, later);
+  card.append(cell("strong", "📋 " + T("Schattenfront am Freitag: Bitte anmelden oder abmelden.")), row);
+  return card;
+}
+function openSignup() {
+  showCover(true); renderMember();
+  const tile = $("tile-signup");
+  if (!tile) return;
+  if (!$("panel-signup").offsetParent) tile.click();
+  tile.scrollIntoView({block:"start"});
+}
+/* Start-Checkliste für neue Mitglieder */
+function renderChecklist() {
+  const box = $("checkBox");
+  const steps = [
+    ["Deinen Namen wählen", !!memberName_, openSignup],
+    ["Regeln und Guides ansehen", !!popStore("ff-gelesen"), () => $("goGuides").click()],
+    ["Pop-ups erlauben", popStore("ff-push") === "1" || ("Notification" in window && Notification.permission === "granted"), () => $("goEvents").click()],
+    ["Für Schattenfront anmelden", !!popStore("ff-sf"), openSignup]];
+  box.hidden = !CLOUD || unlocked || !!popStore("ff-start-zu") || steps.every(x => x[1]);
+  if (box.hidden) return;
+  const hide = cell("button", T("Ausblenden")); hide.type = "button";
+  hide.onclick = () => { popStore("ff-start-zu", "1"); renderChecklist(); };
+  box.replaceChildren(cell("h2", T("Neu hier? Deine ersten Schritte")), ...steps.map(([text, ok, go]) => {
+    const b = cell("button", (ok ? "✅ " : "⬜ ") + T(text), ok ? "done" : ""); b.type = "button"; b.onclick = go; return b;
+  }), hide);
+}
+for (const id of ["goGuides", "goGilde"]) $(id).addEventListener("click", () => popStore("ff-gelesen", "1"));
+for (const ev of ["click", "change"]) document.addEventListener(ev, () => setTimeout(renderChecklist, 400));
+setTimeout(renderChecklist, 900);
+setInterval(renderUpdates, 600000);
 let calDrawn = "";
 function renderCal() {
   const now = new Date(), items = calItems();
@@ -7503,7 +7584,7 @@ async function send(kind, coll, values) {
   if (!await needCode()) return;
   say("Wird gesendet …");
   if (cloudGet("-gate")) values = {...values, code:cloudGet("-code")};
-  try { await addEntry(coll, values); say("Gespeichert. Danke!"); } catch { say("Das hat nicht geklappt. Bitte später erneut versuchen."); }
+  try { await addEntry(coll, values); say("Gespeichert. Danke!"); if (coll === "signups") popStore("ff-sf", values.week); else if (coll === "absences") popStore("ff-abw", values.from + "_" + values.to); renderUpdates(); renderChecklist(); } catch { say("Das hat nicht geklappt. Bitte später erneut versuchen."); }
 }
 const MEMBER_ICONS = {"mine": '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="20" r="12" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><path d="M6 56c0-14 10-21 22-21s22 7 22 21z" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><circle cx="47" cy="42" r="14" fill="#3fbf6f" stroke="#fff" stroke-width="2"/><path d="M40 42l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', "remind": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-11 0-18 8-18 19v11L8 46h48l-6-10V25C50 14 43 6 32 6z" fill="#f5c451" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M25 50a7 7 0 0 0 14 0z" fill="#d8901f" stroke="#8a5a10" stroke-width="2"/><circle cx="47" cy="15" r="9" fill="#e5484d" stroke="#fff" stroke-width="2"/></svg>', "signup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"12\" y=\"10\" width=\"40\" height=\"48\" rx=\"6\" fill=\"#f5c451\" stroke=\"#8a5a10\" stroke-width=\"2\"/><rect x=\"17\" y=\"17\" width=\"30\" height=\"36\" rx=\"3\" fill=\"#fff7e0\"/><rect x=\"23\" y=\"5\" width=\"18\" height=\"11\" rx=\"3\" fill=\"#7b4fd6\" stroke=\"#3a2163\" stroke-width=\"2\"/><path d=\"M22 35l7 8 14-16\" fill=\"none\" stroke=\"#2fae62\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "absence": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"7\" y=\"12\" width=\"50\" height=\"44\" rx=\"7\" fill=\"#fff7e0\" stroke=\"#173f86\" stroke-width=\"2\"/><path d=\"M7 19a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v8H7z\" fill=\"#e8545a\"/><rect x=\"17\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><rect x=\"41\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><path d=\"M38 31a12 12 0 1 0 8 19 10 10 0 0 1-8-19z\" fill=\"#4b7be5\" stroke=\"#173f86\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "lineup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 5l23 8v17c0 15-10 24-23 29C19 54 9 45 9 30V13z\" fill=\"#7b4fd6\" stroke=\"#f5c451\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"23\" r=\"6\" fill=\"#fff7e0\"/><circle cx=\"21\" cy=\"38\" r=\"5\" fill=\"#5cc8ff\"/><circle cx=\"43\" cy=\"38\" r=\"5\" fill=\"#6fe0a0\"/><path d=\"M32 29L21 38M32 29l11 9\" stroke=\"#f5c451\" stroke-width=\"3\"/></svg>"};
 let memberOpen = "";
