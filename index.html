@@ -8360,6 +8360,16 @@ function showAdmin() {
   if (CLOUD) openSub("");
   renderStart(); main.classList.remove("oncover", "onplan", "onguides", "ongilde"); main.classList.add("onadmin"); window.scrollTo(0, 0);
 }
+/* Neu laden im Admin-Bereich: dort bleiben, auch auf der offenen Unterseite */
+const pageStore = v => { try { if (v === undefined) return sessionStorage.getItem("ff-seite"); v === null ? sessionStorage.removeItem("ff-seite") : sessionStorage.setItem("ff-seite", v); } catch {} return null; };
+setTimeout(() => {
+  const main = document.querySelector("main"), was = pageStore();
+  if (was !== null && unlocked) { showAdmin(); if (CLOUD && was) openSub(was); }
+  const keep = () => pageStore(unlocked && main.classList.contains("onadmin") ? ($("admin").classList.contains("sub") ? openPage : "") : null);
+  keep();
+  for (const el of [main, $("admin")]) new MutationObserver(keep).observe(el, {attributes:true, attributeFilter:["class"]});
+  for (const id of ["adminNav", "subBack"]) if ($(id)) $(id).addEventListener("click", () => setTimeout(keep));
+}, 0);
 $("adminBtn").onclick = () => {
   if (unlocked) return showAdmin();
   $("lockInput").value = ""; $("lockMsg").textContent = ""; $("lockShowText").textContent = T("Passwort anzeigen"); if (CLOUD) fillWho(); $("lockBox").showModal();
