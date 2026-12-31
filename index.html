@@ -852,6 +852,12 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #starsAdmin button{width:100%;max-width:520px;margin:0}
 #starsMsg{margin:0}
 #starsMsg:empty{display:none}
+.teamtabs,.teams-switch,#teamFilter,#team,label[for="team"],#seasonTeamPick,#lineTeams,#sideA,#sideB{display:none!important}
+#tbody td.single,thead th.single{display:none}
+#admin .covergrid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}
+@media (max-width:860px){#admin .covergrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}}
+.covergrid button>.sfteam{margin-top:-10px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+@media (max-width:860px){.covergrid button>.sfteam{font-size:12px;letter-spacing:0}}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
 <div id="updates" role="status"></div>
@@ -1054,9 +1060,21 @@ main .box.noupload>.modes button{margin:0;text-align:center}
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
-        <span class="strip"><span class="seg "><span>Team A 18 UTC</span><small data-left="A"></small></span><span class="seg "><span>Team B 23 UTC</span><small data-left="B"></small></span></span>
+        <span class="sfteam">Team A · 18 UTC</span>
+        <span class="strip"><span class="seg long"><span>Team A 18 UTC</span><small data-left="A"></small></span></span>
         <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
         <span class="stand" id="stand-shadow"></span>
+        <span class="cta">Öffnen →</span>
+      </button>
+      <button type="button" id="goShadowB">
+        <img class="modeicon" data-from="goPlanShadow" alt="">
+        <span class="wk"></span>
+        <span class="ctag">4 Gilden, immer freitags</span>
+        <b>Schattenfront</b>
+        <span class="sfteam">Team B · 23 UTC</span>
+        <span class="strip"><span class="seg long"><span>Team B 23 UTC</span><small data-left="B"></small></span></span>
+        <span class="facts"><span>2 zentrale und 8 kleinere Gewölbe.</span><span>Die meisten Punkte gewinnen.</span><span>Die anderen belegen Platz 2, 3 und 4.</span></span>
+        <span class="stand" id="stand-shadowB"></span>
         <span class="cta">Öffnen →</span>
       </button>
     </div>
@@ -1106,7 +1124,8 @@ main .box.noupload>.modes button{margin:0;text-align:center}
     <div class="modes" role="group" aria-label="Spielmodus">
       <button id="modeGvg" tabindex="-1" aria-pressed="true">GVG</button>
       <button id="modeSvs" tabindex="-1" aria-pressed="false">SVS</button>
-      <button id="modeShadow" tabindex="-1" aria-pressed="false">Schattenfront</button>
+      <button id="modeShadow" tabindex="-1" aria-pressed="false">Schattenfront Team A · 18 UTC</button>
+      <button id="modeShadowB" tabindex="-1" aria-pressed="false">Schattenfront Team B · 23 UTC</button>
     </div>
   
   </section>
@@ -3860,6 +3879,7 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche.": ["Shadowfront: Team A (18 UTC) and Team B (23 UTC) are now two completely separate areas.", "Shadowfront: echipa A (18 UTC) și echipa B (23 UTC) sunt acum două zone complet separate."],
   "Noch keine Top 3 gespeichert.": ["No Top 3 saved yet.", "Încă nu există un Top 3 salvat."],
   "Top 3 als Bild herunterladen": ["Download Top 3 as picture", "Descarcă Top 3 ca imagine"],
   "Neu im Admin-Bereich: die Top 3 als Bild herunterladen.": ["New in the admin area: download the Top 3 as a picture.", "Nou în zona admin: descarcă Top 3 ca imagine."],
@@ -4236,6 +4256,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche.": ["Shadowfront : l'équipe A (18 UTC) et l'équipe B (23 UTC) sont désormais deux espaces totalement séparés.", "Shadowfront: el equipo A (18 UTC) y el equipo B (23 UTC) son ahora dos áreas totalmente separadas.", "Shadowfront: squadra A (18 UTC) e squadra B (23 UTC) sono ora due aree completamente separate.", "Shadowfront: equipe A (18 UTC) e equipe B (23 UTC) agora são duas áreas totalmente separadas.", "Shadowfront: drużyna A (18 UTC) i drużyna B (23 UTC) to teraz dwa całkowicie oddzielne obszary.", "Shadowfront: A takımı (18 UTC) ve B takımı (23 UTC) artık tamamen ayrı iki bölüm.", "Shadowfront: команды A (18 UTC) и B (23 UTC) теперь в двух полностью раздельных разделах.", "暗影前线：A队（18 UTC）和B队（23 UTC）现在是两个完全独立的区域。", "シャドウフロント：Aチーム（18 UTC）とBチーム（23 UTC）は完全に別々になりました。", "섀도우프론트: A팀(18 UTC)과 B팀(23 UTC)이 완전히 분리되었습니다.", "Shadowfront: team A (18 UTC) en team B (23 UTC) zijn nu twee volledig gescheiden onderdelen."],
   "Noch keine Top 3 gespeichert.": ["Aucun Top 3 enregistré pour l'instant.", "Aún no hay ningún Top 3 guardado.", "Nessuna Top 3 salvata.", "Ainda não há Top 3 salvo.", "Nie zapisano jeszcze Top 3.", "Henüz kayıtlı ilk 3 yok.", "Топ-3 пока не сохранён.", "尚未保存前三名。", "トップ3はまだ保存されていません。", "저장된 톱 3이 아직 없습니다.", "Nog geen top 3 opgeslagen."],
   "Top 3 als Bild herunterladen": ["Télécharger le Top 3 en image", "Descargar Top 3 como imagen", "Scarica la Top 3 come immagine", "Baixar Top 3 como imagem", "Pobierz Top 3 jako obraz", "İlk 3'ü resim olarak indir", "Скачать топ-3 картинкой", "下载前三名图片", "トップ3を画像で保存", "톱 3 이미지 다운로드", "Top 3 als afbeelding downloaden"],
   "Neu im Admin-Bereich: die Top 3 als Bild herunterladen.": ["Nouveau dans l'espace admin : télécharger le Top 3 en image.", "Nuevo en el área admin: descargar el Top 3 como imagen.", "Novità nell'area admin: scarica la Top 3 come immagine.", "Novo na área admin: baixar o Top 3 como imagem.", "Nowość w panelu admina: pobierz Top 3 jako obraz.", "Admin alanında yeni: ilk 3'ü resim olarak indir.", "Новое в админ-разделе: скачать топ-3 картинкой.", "管理区新增：将前三名下载为图片。", "管理エリアの新機能：トップ3を画像でダウンロード。", "관리자 영역 새 기능: 톱 3을 이미지로 다운로드.", "Nieuw in het beheerdersgedeelte: de top 3 als afbeelding downloaden."],
@@ -4479,15 +4500,57 @@ function T(key, vars) {
 }
 const KEY = "videotabelle";
 let rows = [], sortKey = "zahl", sortDir = -1, ctl = null, clearArmed = false;
-const GAMES = {gvg:"", shadow:"-einzel", svs:"-svs"};
+const GAMES = {gvg:"", shadow:"-einzel", shadowB:"-einzelB", svs:"-svs"};
+/* Schattenfront: Team A („shadow“) und Team B („shadowB“) haben alles für sich */
+const isSF = g => g === "shadow" || g === "shadowB";
+const sfTeam = g => g === "shadowB" ? "B" : "A";
+const modeName = g => isSF(g) ? T("Schattenfront") + " Team " + sfTeam(g) : g.toUpperCase();
 let game = "gvg";
 try { game = localStorage.getItem(KEY + "-modus") || (localStorage.getItem(KEY + "-tage") === "aus" ? "shadow" : "gvg"); } catch {}
 if (!GAMES.hasOwnProperty(game)) game = "gvg";
-let daysOn = game !== "shadow";
+let daysOn = !isSF(game);
 const mode = (g = game) => GAMES[g];
 const readRows = g => { try { const s = JSON.parse(localStorage.getItem(KEY + mode(g))); return Array.isArray(s) ? s : []; } catch { return []; } };
 rows = readRows(game);
-const past = {gvg:[], shadow:[], svs:[]};
+const past = {gvg:[], shadow:[], shadowB:[], svs:[]};
+/* Früher lagen beide Teams zusammen: alles, was zu Team B gehört, nach Team B verschieben */
+function splitTeams() {
+  const get = k => { try { const v = JSON.parse(localStorage.getItem(KEY + k)); return Array.isArray(v) ? v : []; } catch { return []; } };
+  const put = (k, v) => { try { localStorage.setItem(KEY + k, JSON.stringify(v)); return true; } catch { return false; } };
+  const isB = x => x && x.team === "B", low = x => String(x.name).toLowerCase();
+  const join = (into, more) => { const have = new Set(into.map(low)); return [...into, ...more.filter(x => !have.has(low(x)))]; };
+  const move = (suffix, split) => {
+    const old = get(suffix + "-einzel"), [stay, go] = split(old);
+    /* erst sicher bei Team B ablegen, dann bei Team A entfernen */
+    if (go.length && put(suffix + "-einzelB", join(get(suffix + "-einzelB"), go))) put(suffix + "-einzel", stay);
+  };
+  move("", list => [list.filter(r => !isB(r)), list.filter(isB)]);
+  move("-tabellen", list => {
+    const stay = [], go = [];
+    for (const t of list) {
+      const rows = t.rows || [];
+      if (String(t.board || "").endsWith(" B") || (rows.length && rows.every(isB))) { go.push(t); continue; }
+      stay.push({...t, rows:rows.filter(r => !isB(r))});
+      if (rows.some(isB)) go.push({name:t.name, rows:rows.filter(isB)});
+    }
+    return [stay, go];
+  });
+  move("-wochen", list => {
+    const stay = [], go = [];
+    for (const w of list) {
+      const entries = w.list || [], lineup = w.lineup || [];
+      if (!entries.some(isB) && !lineup.some(isB)) { stay.push(w); continue; }
+      go.push({name:w.name, list:entries.filter(isB), ...(lineup.some(isB) ? {lineup:lineup.filter(isB)} : {})});
+      const rest = {name:w.name, list:entries.filter(x => !isB(x)), ...(lineup.some(x => !isB(x)) ? {lineup:lineup.filter(x => !isB(x))} : {})};
+      if (rest.list.length || rest.lineup) stay.push(rest);
+    }
+    return [stay, go];
+  });
+  const marks = get("-geprueft-einzel");
+  if (marks.length && !get("-geprueft-einzelB").length) put("-geprueft-einzelB", marks);
+}
+splitTeams();
+rows = readRows(game);
 const stored = () => { try { return localStorage.getItem(KEY + mode()) || "[]"; } catch { return "[]"; } };
 function remember() {
   const list = past[game], now = stored();
@@ -4572,9 +4635,10 @@ var teamChosen = null;
 function applyTeam() {
   let t = "A";
   try { t = document.getElementById("boardTeamB").getAttribute("aria-pressed") === "true" ? "B" : "A"; } catch {}
-  $("teamFilter").value = teamChosen !== null ? teamChosen : rows.some(r => r.team) ? t : "all";
+  $("teamFilter").value = daysOn ? "all" : sfTeam(game);
 }
 function render() {
+  if (!daysOn) for (const r of rows) r.team = sfTeam(game);
   sync();
   if (!daysOn) { applyTeam(); queueMicrotask(() => { if (!daysOn) renderBoards(); }); }
   document.querySelector("main").classList.toggle("alldays", view === "all");
@@ -5434,7 +5498,7 @@ function makeReport() {
   const gone = week.lineup ? week.lineup.filter(x => !x.here && !x.sub).map(x => x.name)
     : [...(basis || []), ...week.list.filter(x => !(x.total > 0))].filter(x => !names.has(norm(known(x.name)))).map(x => x.name);
   const missing = [...new Set(gone)];
-  const out = [(game === "shadow" ? L.sf : game.toUpperCase()) + " – " + L.title + " " + week.name, "", L.sum(here.length, n(here.reduce((a, x) => a + x.total, 0)))];
+  const out = [(isSF(game) ? L.sf + " Team " + sfTeam(game) : game.toUpperCase()) + " – " + L.title + " " + week.name, "", L.sum(here.length, n(here.reduce((a, x) => a + x.total, 0)))];
   if (here.length) out.push("", L.top, ...here.slice(0, 3).map((x, j) => (j + 1) + ". " + x.name + " – " + n(x.total)));
   if (missing.length) out.push("", L.gone + " " + missing.join(", ")); else if (basis) out.push("", L.none);
   out.push("", L.end);
@@ -5568,7 +5632,7 @@ function renderHist() {
 }
 function renderProfile(k) {
   const lines = [];
-  for (const g of ["gvg", "svs", "shadow"]) {
+  for (const g of ["gvg", "svs", "shadow", "shadowB"]) {
     const saved = g === game ? weeks : readStore("-wochen" + mode(g), []);
     let n = 0, total = 0, boxes = 0, missed = 0, listed = 0;
     for (const w of saved) {
@@ -5577,8 +5641,8 @@ function renderProfile(k) {
       if (l && !(l.sub && !l.here)) { listed++; if (!l.here) missed++; }
     }
     if (!n && !listed) continue;
-    lines.push(line([cell("td", g === "shadow" ? T("Schattenfront") : g.toUpperCase()), cell("td", n + " / " + saved.length), cell("td", n ? fmt(Math.round(total / n)) : "–"),
-      cell("td", g === "shadow" ? "–" : String(boxes)), cell("td", listed ? String(missed) : "–", missed ? "low" : "")]));
+    lines.push(line([cell("td", modeName(g)), cell("td", n + " / " + saved.length), cell("td", n ? fmt(Math.round(total / n)) : "–"),
+      cell("td", isSF(g) ? "–" : String(boxes)), cell("td", listed ? String(missed) : "–", missed ? "low" : "")]));
   }
   $("profile").replaceChildren();
   if (!lines.length) return;
@@ -5595,7 +5659,7 @@ const tables = () => {
   if (daysOn) return list;
   /* Kämpfe ohne Spielertabelle stehen ebenfalls in der Liste */
   const linked = new Set(list.map(t => t.board));
-  return [...list, ...boards().filter(m => !linked.has(m.name)).map(m => ({name:m.date.split("-").reverse().join(".") + " · Team " + m.team, rows:[], board:m.name}))];
+  return [...list, ...boards().filter(m => m.team === sfTeam(game) && !linked.has(m.name)).map(m => ({name:m.date.split("-").reverse().join(".") + " · Team " + m.team, rows:[], board:m.name}))];
 };
 function renderTables() {
   const list = tables(), sel = $("tabSel"), cur = sel.value;
@@ -5669,7 +5733,7 @@ $("tabDel").onclick = () => {
   const name = $("tabSel").value;
   disarmTables();
   const gone = !daysOn && tables().find(t => t.name === name);
-  if (gone && gone.board) { writeStore("-gilden", boards().filter(m => m.name !== gone.board)); writeStore("-gildenentwurf", {}); }
+  if (gone && gone.board) { writeStore("-gilden", boards().filter(m => m.name !== gone.board)); const d = boardDrafts(); d[boardTeam] = {}; writeStore("-gildenentwurf", d); }
   putTables(tables().filter(t => t.name !== name)); if (!daysOn) renderBoards(); $("tabMsg").textContent = ""; renderTables();
 };
 
@@ -5728,7 +5792,13 @@ $("files").addEventListener("change", () => { if ($("files").files.length) showT
 
 /* Schattenfront: Gildenergebnis je Kampf (4 Gilden), Team A und Team B getrennt */
 const OUR_TAG = "FF";
-let boardTeam = "A", boardRows = [];
+let boardTeam = sfTeam(game), boardRows = [];
+/* alles auf das Team des Bereichs stellen: Gildenergebnis, Upload, Aufstellung */
+function applySide() {
+  boardTeam = sfTeam(game); teamChosen = null; $("team").value = boardTeam; $("boardMsg").textContent = "";
+  $("seasonTeam").value = ""; $("lineTeams").value = boardTeam;
+  showSide(boardTeam); renderBoards(); render();
+}
 const boardOpened = {A:false, B:false};
 const boards = () => { const v = readStore("-gilden", []); return Array.isArray(v) ? v : []; };
 const boardNum = v => Number(String(v ?? "").replace(/\D/g, "")) || 0;
@@ -5810,7 +5880,7 @@ function boardTable(m, prev) {
   const wrap = cell("div", "", "boardwrap"); wrap.append(table);
   return wrap;
 }
-const linkedTable = key => readStore("-tabellen" + mode("shadow"), []).find(t => t.board === key);
+const linkedTable = key => readStore("-tabellen" + mode(String(key).endsWith(" B") ? "shadowB" : "shadow"), []).find(t => t.board === key);
 function playerList(list) {
   const box = document.createElement("details"), table = document.createElement("table");
   box.append(cell("summary", T("Spielertabelle ansehen") + " (" + list.length + ")"));
@@ -5829,8 +5899,9 @@ const boardDrafts = () => { const d = readStore("-gildenentwurf", {}); return {A
 let boardStash = null;
 function clearBoards() {
   const d = boardDrafts(), date = t => d[t].date || fileDate();
-  boardStash = JSON.stringify(d); boardRows = []; boardOpened.A = boardOpened.B = false; $("boardMsg").textContent = "";
-  writeStore("-gildenentwurf", {A:{date:date("A"), rows:[], cleared:true}, B:{date:date("B"), rows:[], cleared:true}});
+  boardStash = JSON.stringify(d); boardRows = []; boardOpened[boardTeam] = false; $("boardMsg").textContent = "";
+  d[boardTeam] = {date:date(boardTeam), rows:[], cleared:true};
+  writeStore("-gildenentwurf", d);
 }
 function keepDraft(date) {
   const d = boardDrafts(), to = date || $("boardDate").value, old = d[boardTeam];
@@ -5874,8 +5945,7 @@ async function loadBoard(file) {
   } catch (e) { console.error(e); $("boardMsg").textContent = T("Keine Gilden erkannt. Bitte von Hand eintragen."); }
 }
 function pickTeam(t) {
-  if (t === boardTeam) return;
-  boardTeam = t; $("boardMsg").textContent = ""; teamChosen = null; $("team").value = t; renderBoards(); render();
+  if (t !== boardTeam) setMode(t === "B" ? "shadowB" : "shadow");
 }
 document.querySelectorAll("[data-bteam]").forEach(b => b.onclick = () => pickTeam(b.dataset.bteam));
 $("team").addEventListener("change", () => { const t = $("team").value; if (t && !daysOn) pickTeam(t); });
@@ -6085,7 +6155,7 @@ const vaultOf = (t, name) => {
 };
 const doubled = t => { const seen = new Map(), out = []; VAULTS.forEach((x, i) => { for (const n of vaultNames(t, i)) { if (seen.has(norm(n))) out.push(n); else seen.set(norm(n), i); } }); return out; };
 function compareRosters() {
-  const used = new Set(), lists = TEAMS.map(t => ({team:t, list:rosterNames([...commanders(t), allText(t)].join("\n")).map(name => ({name, team:t, vault:vaultOf(t, name), sub:vaultOf(t, name) < 0 && !commanders(t).some(c => norm(c) === norm(name)) && subNames(t).some(n => norm(n) === norm(name)), cmd:commanders(t).some(c => norm(c) === norm(name)), row:null, near:false}))}));
+  const used = new Set(), lists = TEAMS.filter(t => daysOn || t === sfTeam(game)).map(t => ({team:t, list:rosterNames([...commanders(t), allText(t)].join("\n")).map(name => ({name, team:t, vault:vaultOf(t, name), sub:vaultOf(t, name) < 0 && !commanders(t).some(c => norm(c) === norm(name)) && subNames(t).some(n => norm(n) === norm(name)), cmd:commanders(t).some(c => norm(c) === norm(name)), row:null, near:false}))}));
   const all = lists.flatMap(x => x.list);
   const take = (p, test, near) => { if (p.row) return; const r = rows.find(r => !used.has(r) && test(norm(r.name), r)); if (r) { p.row = r; p.near = near; used.add(r); } };
   /* Zuerst im eigenen Team suchen, dann überall */
@@ -6447,10 +6517,10 @@ function staleLineup() {
 const isMember = (name, tag) => allMembers().some(m => lookalike(norm(m)) === lookalike(norm(known(name, tag))));
 const isFF = r => String(r.gilde || "").replace(/[^\p{L}\p{N}]/gu, "").toUpperCase() === "FF" || isMember(r.name, r.gilde);
 const best = (game, week, list) => list.filter(x => x.total > 0 && (x.ff ?? isMember(x.name))).sort((a, b) => b.total - a.total).slice(0, 3).map(x => ({game, week:week.name, name:x.name, total:String(x.total), at:week.at || ""}));
-const topThree = (g, week) => g !== "shadow" ? best(g, week, week.list) : ["A", "B"].flatMap(t => best(g + t, week, week.list.filter(x => (x.team || boardTeam) === t)));
+const topThree = (g, week) => isSF(g) ? best("shadow" + sfTeam(g), week, week.list) : best(g, week, week.list);
 function starItems() {
   if (CLOUD) return online.stars || [];
-  const own = ["gvg", "svs", "shadow"].flatMap(g => { const list = readStore("-wochen" + mode(g), []); return Array.isArray(list) && list.length ? topThree(g, list[list.length - 1]) : []; });
+  const own = ["gvg", "svs", "shadow", "shadowB"].flatMap(g => { const list = readStore("-wochen" + mode(g), []); return Array.isArray(list) && list.length ? topThree(g, list[list.length - 1]) : []; });
   return own;
 }
 /* drei Spalten: GVG oder SVS (die zuletzt gespeicherte), Schattenfront Team A und Team B */
@@ -6518,8 +6588,8 @@ async function publishStars(g, list) {
     const all = validItems(doc, ["game", "week", "name", "total", "at"]) || [];
     const week = list[list.length - 1], fresh = week ? topThree(g, {...week, at:new Date().toISOString()}) : [];
     /* Schattenfront: nur die Teams ersetzen, die in diesem Stand vorkommen */
-    const gone = x => x.game === g || (g === "shadow" && (!week || fresh.some(f => f.game === x.game)));
-    const items = all.filter(x => !gone(x) && !(week === undefined && x.game.startsWith(g))).concat(fresh);
+    const gone = x => isSF(g) ? x.game === "shadow" + sfTeam(g) || x.game === "shadow" : x.game === g;
+    const items = all.filter(x => !gone(x)).concat(fresh);
     await cloudWrite("public/stars", {items}, token);
     online.stars = items; renderStars();
   } catch {}
@@ -6665,7 +6735,7 @@ $("asImage").onclick = async () => {
 };
 const allData = () => {
   const part = g => ({rows:g === game ? rows : readRows(g), weeks:g === game ? weeks : readStore("-wochen" + mode(g), []), tables:readStore("-tabellen" + mode(g), []), checked:readStore("-geprueft" + mode(g), []), ...(g === "shadow" && readStore("-gilden", null) ? {boards:readStore("-gilden", [])} : {})});
-  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), svs:part("svs"), aliases, steps:$("steps").value, steps5:$("steps5").value, steps6:$("steps6").value};
+  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), singleB:part("shadowB"), svs:part("svs"), aliases, steps:$("steps").value, steps5:$("steps5").value, steps6:$("steps6").value};
 };
 $("backup").onclick = async () => {
   const data = allData();
@@ -6685,6 +6755,7 @@ function parseBackup(text) {
     goal:str(data.goal), pointGoal:str(data.pointGoal), rosters:data.rosters && typeof data.rosters === "object" ? {...Object.fromEntries(["A", "A2", "A3", "AR", "B", "B2", "B3", "BR", "pool"].map(k => [k, str(data.rosters[k])])), cmdA:[0, 1, 2].map(i => str((data.rosters.cmdA || [])[i])), cmdB:[0, 1, 2].map(i => str((data.rosters.cmdB || [])[i])), power:Object.fromEntries(Object.entries(data.rosters.power || {}).filter(([, v]) => Number.isFinite(v) && v > 0))} : null, checked:marks(data.checked),
     rows:table(data.rows), weeks:weekList(data.weeks), tables:saved(data.tables),
     single:data.single && Array.isArray(data.single.rows) ? {rows:table(data.single.rows), weeks:weekList(data.single.weeks), tables:saved(data.single.tables), checked:marks(data.single.checked), ...(Array.isArray(data.single.boards) ? {boards:data.single.boards.filter(m => m && str(m.name) && str(m.date) && Array.isArray(m.list)).map(m => ({name:str(m.name), date:str(m.date), team:m.team === "B" ? "B" : "A", list:m.list.slice(0, 4).map(g => ({tag:str(g.tag), name:str(g.name), server:str(g.server), points:Number(g.points) || 0, people:Number(g.people) || 0, total:Number(g.total) || 0}))}))} : {})} : null,
+    singleB:data.singleB && Array.isArray(data.singleB.rows) ? {rows:table(data.singleB.rows), weeks:weekList(data.singleB.weeks), tables:saved(data.singleB.tables), checked:marks(data.singleB.checked)} : null,
     svs:data.svs && Array.isArray(data.svs.rows) ? {rows:table(data.svs.rows), weeks:weekList(data.svs.weeks), tables:saved(data.svs.tables), checked:marks(data.svs.checked)} : null,
     aliases:Object.fromEntries(Object.entries(data.aliases || {}).filter(([, v]) => typeof v === "string")),
     steps:str(data.steps), steps5:str(data.steps5), steps6:str(data.steps6)
@@ -6693,9 +6764,10 @@ function parseBackup(text) {
 function applyBackup() {
   remember();
   const put = (g, part) => { try { localStorage.setItem(KEY + mode(g), JSON.stringify(part.rows)); } catch {} writeStore("-wochen" + mode(g), part.weeks); if (part.tables) writeStore("-tabellen" + mode(g), part.tables); if (part.checked) writeStore("-geprueft" + mode(g), part.checked); if (part.boards) writeStore("-gilden", part.boards); };
-  const parts = {gvg:pendingBackup, shadow:pendingBackup.single, svs:pendingBackup.svs};
+  const parts = {gvg:pendingBackup, shadow:pendingBackup.single, shadowB:pendingBackup.singleB, svs:pendingBackup.svs};
   for (const g in parts) if (parts[g]) put(g, parts[g]);
-  if (parts[game]) { rows = parts[game].rows; weeks = parts[game].weeks; }
+  splitTeams();
+  if (parts[game]) { rows = readRows(game); weeks = readStore("-wochen" + mode(), []); }
   aliases = pendingBackup.aliases;
   if (pendingBackup.rosters) { rosters = pendingBackup.rosters; writeStore("-aufstellung", rosters); for (const t of TEAMS) { for (const x of [...VAULTS, "R"]) $("roster" + t + x).value = rosters[t + x] || ""; $("pool").value = rosters.pool || ""; for (const i of [1, 2, 3]) $("cmd" + t + i).value = rosters["cmd" + t][i - 1]; } clearLineup(); }
   if (pendingBackup.pointGoal !== "") { $("minPoints").value = pendingBackup.pointGoal; try { localStorage.setItem(KEY + "-punkteziel", pendingBackup.pointGoal); } catch {} }
@@ -6726,7 +6798,7 @@ function applyDays() {
   $("box").placeholder = T(chestsOn ? "Kiste Nr. suchen, z. B. 3" : "Punkte suchen, z. B. 25.000");
   $("box").setAttribute("aria-label", T(chestsOn ? "Kiste Nummer suchen" : "Punkte suchen"));
   $("boxMode").value = chestsOn ? "eq" : "min";
-  for (const [id, g] of [["modeGvg", "gvg"], ["modeShadow", "shadow"], ["modeSvs", "svs"]]) $(id).setAttribute("aria-pressed", String(game === g));
+  for (const [id, g] of [["modeGvg", "gvg"], ["modeShadow", "shadow"], ["modeShadowB", "shadowB"], ["modeSvs", "svs"]]) $(id).setAttribute("aria-pressed", String(game === g));
   if (!daysOn) { view = "1"; $("day").value = "1"; }
   else { try { const v = localStorage.getItem(KEY + "-ansicht"); view = DAYS.includes(v) ? v : "all"; } catch { view = "all"; } }
 }
@@ -6735,7 +6807,7 @@ const held = {};
 function setMode(g) {
   if (!$("stop").hidden || g === game) return;
   held[game] = {files:[...$("files").files], used};
-  game = g; daysOn = g !== "shadow";
+  game = g; daysOn = !isSF(g);
   try { localStorage.setItem(KEY + "-modus", game); } catch {}
   rows = readRows(game); weeks = readStore("-wochen" + mode(), []);
   pendingBackup = null; $("restoreOk").hidden = true; disarmDedupe(); disarmReset(); disarmWeek(); disarmLast(); TEAMS.forEach(disarmClearTeam);
@@ -6744,6 +6816,7 @@ function setMode(g) {
   $("preview").hidden = true; $("q").value = ""; $("box").value = "";
   $("doneMsg").hidden = true; $("teamFilter").value = "all"; $("rosterMsg").textContent = ""; picked = null; dayChosen = false; histName = ""; disarmSaveWeek(); disarmNewWeek(); clearReminder(); disarmTables(); $("tabMsg").textContent = ""; $("tabName").value = "";
   applyDays(); applyChests();
+  if (!daysOn) applySide();
   const box = new DataTransfer(), next = held[game] || {files:[], used:false};
   for (const f of next.files) box.items.add(f);
   $("files").value = ""; $("files").files = box.files; used = next.used;
@@ -6751,6 +6824,7 @@ function setMode(g) {
 }
 $("modeGvg").onclick = () => setMode("gvg");
 $("modeShadow").onclick = () => setMode("shadow");
+$("modeShadowB").onclick = () => setMode("shadowB");
 $("modeSvs").onclick = () => setMode("svs");
 
 /* Deckblatt: erscheint beim Öffnen, führt in den gewählten Modus */
@@ -7096,6 +7170,7 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
+  {id:"sf-split", admin:true, text:"Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche."},
   {id:"top3-image", admin:true, text:"Neu im Admin-Bereich: die Top 3 als Bild herunterladen."},
   {id:"top3-cols", text:"Top 3 in drei Spalten: GVG/SVS, Schattenfront Team A und Team B."},
   {id:"start", text:"Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront."},
@@ -7454,7 +7529,7 @@ function showSync() {
   if (syncNote) $("syncState").textContent = T(syncNote[0], syncNote[1] && {t:syncNote[1].toLocaleTimeString(lang, {hour:"2-digit", minute:"2-digit"})});
 }
 /* Abgleich der Listen: jeder Teil einzeln, damit GVG und SVS sich nicht gegenseitig überschreiben */
-const SECTIONS = {gvg:"gvg", shadow:"single", svs:"svs", extra:null};
+const SECTIONS = {gvg:"gvg", shadow:"single", shadowB:"singleB", svs:"svs", extra:null};
 const canonical = () => parseBackup(JSON.stringify(allData()));
 const section = (data, name) => name === "gvg" ? {rows:data.rows, weeks:data.weeks, tables:data.tables, checked:data.checked}
   : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps, steps5:data.steps5, steps6:data.steps6} : data[SECTIONS[name]];
@@ -7884,7 +7959,7 @@ function logList(section, token) {
   const key = signKey() + "-log-" + section;
   if (Date.now() - Number(cloudGet(key) || 0) < 6e5) return;
   cloudPut(key, String(Date.now()));
-  return logAction("Liste geändert", {gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele"}[section], token);
+  return logAction("Liste geändert", {gvg:"GVG", shadow:"Schattenfront Team A", shadowB:"Schattenfront Team B", svs:"SVS", extra:"Aufstellung & Ziele"}[section], token);
 }
 function renderLog() {
   if (!logItems) return;
@@ -8051,7 +8126,7 @@ async function saveEverything() {
   $("cloudMsg").textContent = ok ? T("Sicherung erstellt.") : T("Speichern hat hier nicht geklappt.");
 }
 const PUBLIC_PARTS = ["news", "guides", "lineup", "members"];
-const partLabel = name => ({gvg:"GVG", shadow:"Schattenfront", svs:"SVS", extra:"Aufstellung & Ziele", news:"Ankündigungen", guides:"Guides", lineup:"Aufstellung für Member", members:"Mitglieder"})[name] || name;
+const partLabel = name => ({gvg:"GVG", shadow:"Schattenfront Team A", shadowB:"Schattenfront Team B", svs:"SVS", extra:"Aufstellung & Ziele", news:"Ankündigungen", guides:"Guides", lineup:"Aufstellung für Member", members:"Mitglieder"})[name] || name;
 /* schreibt eine öffentliche Liste und legt vorher den alten Stand zur Seite */
 async function writePublic(name, items, token) {
   const doc = await cloudRead("public/" + name, token);
@@ -8348,8 +8423,9 @@ function fillMemberPick() {
 }
 let unlocked = false;
 try { unlocked = CLOUD ? !!cloudGet(signKey()) : localStorage.getItem(KEY + "-frei") === LOCK_HASH; } catch {}
+setTimeout(() => { if (!daysOn) applySide(); }, 0);
 const openMode = g => { setMode(g); showTab("table"); showCover(false); };
-for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"]]) $(id).onclick = () => { if (unlocked) openMode(g); };
+for (const [id, g] of [["goGvg", "gvg"], ["goSvs", "svs"], ["goShadow", "shadow"], ["goShadowB", "shadowB"]]) $(id).onclick = () => { if (unlocked) openMode(g); };
 /* Admin-Knopf oben rechts: zeigt GVG, SVS und Schattenfront, erneutes Tippen sperrt wieder */
 function renderAdmin() {
   document.querySelector("main").classList.toggle("frei", unlocked);
@@ -8651,11 +8727,11 @@ TODAY.svs.unshift(...TODAY.gvg.slice(0, 5)); // Tage 1 bis 5 wie bei GVG
 function renderStart() {
   renderStars();
   const now = eventOfWeek(), day = eventDay();
-  for (const g of ["gvg", "svs", "shadow"]) {
+  for (const g of ["gvg", "svs", "shadow", "shadowB"]) {
     const list = readStore("-wochen" + mode(g), []), n = Array.isArray(list) ? list.length : 0;
     $("stand-" + g).textContent = !n ? T("Noch keine Woche gespeichert")
       : T(n === 1 ? "1 Woche gespeichert, „{name}“" : "{n} Wochen gespeichert, zuletzt „{name}“", {n, name:list[n - 1].name});
-    if (g !== "shadow") { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
+    if (!isSF(g)) { $("wk-" + g).textContent = g === now ? T("Diese Woche") : T("Nächste Woche"); $("wk-" + g).classList.toggle("live", g === now); }
   }
   renderTomorrow(now, day);
   $("todayBtn").hidden = day > 6;
