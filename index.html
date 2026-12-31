@@ -858,6 +858,11 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 @media (max-width:860px){#admin .covergrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}}
 .covergrid button>.sfteam{margin-top:-10px;font-weight:700;color:var(--accent);letter-spacing:.06em}
 @media (max-width:860px){.covergrid button>.sfteam{font-size:12px;letter-spacing:0}}
+main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#loadMsg:not(:empty){display:flex!important}
+#loadRow[hidden]{display:none}
+#loadRow button{margin:0}
+#loadMsg{margin:0}
+#loadMsg:empty{display:none}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
 <div id="updates" role="status"></div>
@@ -1221,6 +1226,8 @@ main .box.noupload>.modes button{margin:0;text-align:center}
     <progress id="bar" max="1" value="0" hidden></progress>
     <p id="status" role="status"></p>
     </div>
+    <div class="row" id="loadRow" hidden><select id="loadSel" class="grow" aria-label="Gespeicherte Tabelle"></select><button type="button" id="loadBtn">📂 Gespeicherte Tabelle laden</button></div>
+    <p id="loadMsg" role="status"></p>
     <div class="row">
       <input type="search" id="q" class="grow" placeholder="Name suchen" aria-label="Name suchen">
       <select id="guild" class="grow" aria-label="Nach Gilde filtern"></select>
@@ -3879,6 +3886,9 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
+  "📂 Gespeicherte Tabelle laden": ["📂 Load saved table", "📂 Încarcă tabelul salvat"],
+  "Gespeicherte Tabelle laden": ["Load saved table", "Încarcă tabelul salvat"],
+  "Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden.": ["Saved tables can now be loaded right in the Table tab.", "Tabelele salvate pot fi încărcate direct în fila Tabel."],
   "Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche.": ["Shadowfront: Team A (18 UTC) and Team B (23 UTC) are now two completely separate areas.", "Shadowfront: echipa A (18 UTC) și echipa B (23 UTC) sunt acum două zone complet separate."],
   "Noch keine Top 3 gespeichert.": ["No Top 3 saved yet.", "Încă nu există un Top 3 salvat."],
   "Top 3 als Bild herunterladen": ["Download Top 3 as picture", "Descarcă Top 3 ca imagine"],
@@ -4256,6 +4266,9 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
+  "📂 Gespeicherte Tabelle laden": ["📂 Charger un tableau enregistré", "📂 Cargar tabla guardada", "📂 Carica tabella salvata", "📂 Carregar tabela salva", "📂 Wczytaj zapisaną tabelę", "📂 Kayıtlı tabloyu yükle", "📂 Загрузить сохранённую таблицу", "📂 载入已保存的表格", "📂 保存した表を読み込む", "📂 저장한 표 불러오기", "📂 Opgeslagen tabel laden"],
+  "Gespeicherte Tabelle laden": ["Charger un tableau enregistré", "Cargar tabla guardada", "Carica tabella salvata", "Carregar tabela salva", "Wczytaj zapisaną tabelę", "Kayıtlı tabloyu yükle", "Загрузить сохранённую таблицу", "载入已保存的表格", "保存した表を読み込む", "저장한 표 불러오기", "Opgeslagen tabel laden"],
+  "Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden.": ["Les tableaux enregistrés se chargent désormais directement dans l'onglet Tableau.", "Las tablas guardadas ahora se cargan directamente en la pestaña Tabla.", "Le tabelle salvate ora si caricano direttamente nella scheda Tabella.", "As tabelas salvas agora podem ser carregadas direto na aba Tabela.", "Zapisane tabele można teraz wczytać od razu w zakładce Tabela.", "Kayıtlı tablolar artık doğrudan Tablo sekmesinden yüklenebiliyor.", "Сохранённые таблицы теперь можно загрузить прямо на вкладке «Таблица».", "现在可以直接在表格页载入已保存的表格。", "保存した表を「表」タブから直接読み込めるようになりました。", "저장한 표를 이제 표 탭에서 바로 불러올 수 있습니다.", "Opgeslagen tabellen kun je nu direct in het tabblad Tabel laden."],
   "Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche.": ["Shadowfront : l'équipe A (18 UTC) et l'équipe B (23 UTC) sont désormais deux espaces totalement séparés.", "Shadowfront: el equipo A (18 UTC) y el equipo B (23 UTC) son ahora dos áreas totalmente separadas.", "Shadowfront: squadra A (18 UTC) e squadra B (23 UTC) sono ora due aree completamente separate.", "Shadowfront: equipe A (18 UTC) e equipe B (23 UTC) agora são duas áreas totalmente separadas.", "Shadowfront: drużyna A (18 UTC) i drużyna B (23 UTC) to teraz dwa całkowicie oddzielne obszary.", "Shadowfront: A takımı (18 UTC) ve B takımı (23 UTC) artık tamamen ayrı iki bölüm.", "Shadowfront: команды A (18 UTC) и B (23 UTC) теперь в двух полностью раздельных разделах.", "暗影前线：A队（18 UTC）和B队（23 UTC）现在是两个完全独立的区域。", "シャドウフロント：Aチーム（18 UTC）とBチーム（23 UTC）は完全に別々になりました。", "섀도우프론트: A팀(18 UTC)과 B팀(23 UTC)이 완전히 분리되었습니다.", "Shadowfront: team A (18 UTC) en team B (23 UTC) zijn nu twee volledig gescheiden onderdelen."],
   "Noch keine Top 3 gespeichert.": ["Aucun Top 3 enregistré pour l'instant.", "Aún no hay ningún Top 3 guardado.", "Nessuna Top 3 salvata.", "Ainda não há Top 3 salvo.", "Nie zapisano jeszcze Top 3.", "Henüz kayıtlı ilk 3 yok.", "Топ-3 пока не сохранён.", "尚未保存前三名。", "トップ3はまだ保存されていません。", "저장된 톱 3이 아직 없습니다.", "Nog geen top 3 opgeslagen."],
   "Top 3 als Bild herunterladen": ["Télécharger le Top 3 en image", "Descargar Top 3 como imagen", "Scarica la Top 3 come immagine", "Baixar Top 3 como imagem", "Pobierz Top 3 jako obraz", "İlk 3'ü resim olarak indir", "Скачать топ-3 картинкой", "下载前三名图片", "トップ3を画像で保存", "톱 3 이미지 다운로드", "Top 3 als afbeelding downloaden"],
@@ -5667,6 +5680,11 @@ function renderTables() {
   if (!list.length) sel.append(new Option(T("Noch keine Tabelle gespeichert"), ""));
   if (list.some(t => t.name === cur)) sel.value = cur;
   sel.disabled = $("tabOpen").disabled = $("tabDel").disabled = !list.length;
+  /* dieselbe Auswahl im Tabellen-Reiter, die neueste vorne */
+  const load = $("loadSel"), was = load.value;
+  $("loadRow").hidden = !list.length;
+  load.replaceChildren(...[...list].reverse().map(t => new Option(t.name, t.name)));
+  if (list.some(t => t.name === was)) load.value = was;
   showLinked();
 }
 let tabTimer = 0;
@@ -5712,6 +5730,11 @@ $("tabSave").onclick = () => {
     $("tabMsg").textContent = T("Tabelle „{name}“ gespeichert und unter „Wochen“ abgelegt.", {name});
   }
 };
+$("loadBtn").onclick = () => {
+  renderTables(); $("tabSel").value = $("loadSel").value; $("tabOpen").click();
+  $("loadMsg").textContent = $("tabMsg").textContent;
+};
+$("loadSel").onchange = () => { $("loadMsg").textContent = ""; };
 $("tabSel").onchange = () => { disarmTables(); $("tabMsg").textContent = ""; };
 $("tabName").oninput = disarmTables;
 $("tabOpen").onclick = () => {
@@ -6812,7 +6835,7 @@ function setMode(g) {
   rows = readRows(game); weeks = readStore("-wochen" + mode(), []);
   pendingBackup = null; $("restoreOk").hidden = true; disarmDedupe(); disarmReset(); disarmWeek(); disarmLast(); TEAMS.forEach(disarmClearTeam);
   clearArmed = false; $("clear").textContent = T("Tabelle leeren");
-  for (const id of ["msg", "weekMsg", "backupMsg"]) $(id).textContent = "";
+  for (const id of ["msg", "weekMsg", "backupMsg", "loadMsg"]) $(id).textContent = "";
   $("preview").hidden = true; $("q").value = ""; $("box").value = "";
   $("doneMsg").hidden = true; $("teamFilter").value = "all"; $("rosterMsg").textContent = ""; picked = null; dayChosen = false; histName = ""; disarmSaveWeek(); disarmNewWeek(); clearReminder(); disarmTables(); $("tabMsg").textContent = ""; $("tabName").value = "";
   applyDays(); applyChests();
@@ -7170,6 +7193,7 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
+  {id:"load-table", admin:true, text:"Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden."},
   {id:"sf-split", admin:true, text:"Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche."},
   {id:"top3-image", admin:true, text:"Neu im Admin-Bereich: die Top 3 als Bild herunterladen."},
   {id:"top3-cols", text:"Top 3 in drei Spalten: GVG/SVS, Schattenfront Team A und Team B."},
