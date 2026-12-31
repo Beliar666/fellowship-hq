@@ -7052,7 +7052,7 @@ function showGuild(on) { const main = document.querySelector("main"); if (on) { 
 $("goGilde").onclick = async () => { if (unlocked || await needCode()) showGuild(true); };
 $("gildeBack").onclick = () => showGuild(false);
 /* Leader, Co-Leader und 9 Offiziere; leere Namen erscheinen als "Noch offen" */
-const LEADERS = {leader:"AdmiralFelis", co:"FuzzyDuck", coImg:"img/419cb96c951c.jpg", diplo:"Emma⁶⁶⁶", diploImg:"img/78f5c1e7a033.jpg", officers:[["Uhtred", "Warbringer", "img/7ad10444d17a.jpg"], ["Burn", "Recruiter", "img/0630dc718314.jpg"], ["Praetor", "Support", "img/b70dc9158b6b.jpg"], ["SUNNY", "Support", "img/96ba77464f67.jpg"], ["Beliar⁶⁶⁶", "Support", "img/a2febb15ce7d.jpg"], ["papy88", "Support", "img/6e7d3e86c425.jpg"], ["Zeus91gr", "Support", "img/c8fb2743b395.jpg"], ["ENIGMAXG2", "Support", "img/511f3f31c630.jpg"]]};
+const LEADERS = {leader:"AdmiralFelis", co:"FuzzyDuck", coImg:"img/419cb96c951c.jpg", diplo:"Emma⁶⁶⁶", diploImg:"img/78f5c1e7a033.jpg", officers:[["Uhtred", "Warbringer", "img/7ad10444d17a.jpg"], ["Burn", "Recruiter", "img/0630dc718314.jpg"], ["Praetor", "Support", "img/b70dc9158b6b.jpg"], ["SUNNY", "Support", "img/96ba77464f67.jpg"], ["Beliar⁶⁶⁶", "Discord Manager · App Designer", "img/a2febb15ce7d.jpg"], ["papy88", "Support", "img/6e7d3e86c425.jpg"], ["Zeus91gr", "Support", "img/c8fb2743b395.jpg"], ["ENIGMAXG2", "Support", "img/511f3f31c630.jpg"]]};
 /* Countdown, Ankündigungen, Kalender, Suche */
 const EVENTS = [ // UTC; day: 0 = Sonntag; every: alle N Tage ab dem Datum from
   {name:"Arms Race – Stage A", h:18, m:40, len:15, every:3, from:"2026-12-26"},
