@@ -863,13 +863,6 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
 #loadRow button{margin:0}
 #loadMsg{margin:0}
 #loadMsg:empty{display:none}
-#dcBox{margin:0 0 10px}
-#dcBox>summary{cursor:pointer;font-weight:700}
-#dcBox label,#dcDrop,#dcText{display:block;margin:8px 0}
-#dcText,#dcSetup input{width:100%;box-sizing:border-box}
-#dcDrop{border:1px dashed var(--line);padding:14px;text-align:center}
-#dcList{display:flex;flex-wrap:wrap;gap:6px}
-#dcList img{width:72px;height:72px;object-fit:cover}
 </style>
 <div id="popups" role="status" aria-live="polite"></div>
 <div id="updates" role="status"></div>
@@ -1166,25 +1159,6 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
     <p id="boardMsg" role="status"></p>
   </section>
   </div>
-  <details class="box" id="dcBox" hidden>
-    <summary>📤 Screenshots an Discord senden</summary>
-    <p class="muted" id="dcTarget"></p>
-    <label class="btnlike">Bilder auswählen<input type="file" id="dcFiles" accept="image/*" multiple></label>
-    <div id="dcDrop" tabindex="0">Bilder hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).</div>
-    <div id="dcList"></div>
-    <input type="text" id="dcText" maxlength="1500" placeholder="Nachricht (freiwillig)" aria-label="Nachricht (freiwillig)">
-    <div class="row"><button type="button" class="primary" id="dcSend" disabled>An Discord senden</button><button type="button" id="dcClear">Auswahl leeren</button></div>
-    <p id="dcMsg" role="status"></p>
-    <details id="dcSetup" hidden>
-      <summary>Discord-Kanäle einrichten</summary>
-      <p class="muted">In Discord: Kanal bearbeiten → Integrationen → Webhooks → Neuer Webhook → Webhook-URL kopieren. Die Adresse hier einfügen, nirgendwo sonst.</p>
-      <label>GVG<input type="password" id="dcUrl-gvg" autocomplete="off"></label>
-      <label>SVS<input type="password" id="dcUrl-svs" autocomplete="off"></label>
-      <label>Schattenfront<input type="password" id="dcUrl-shadow" autocomplete="off"></label>
-      <p class="muted">Für einen Thread hinten an die Adresse ?thread_id= und die Thread-ID anhängen.</p>
-      <button type="button" id="dcSave" disabled>Kanäle speichern</button>
-    </details>
-  </details>
   <section class="box" id="marker" hidden>
     <h2>Bereiche markieren</h2>
     <p>Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.</p>
@@ -3912,24 +3886,6 @@ var qrcode = function() {
 <script>
 const $ = id => document.getElementById(id);
 const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. Alles wird auf deinem Gerät gelesen.": ["Choose a video or screenshots, the app does the rest. Everything is read on your device.", "Alege un video sau capturi, restul îl face aplicația. Totul se citește pe dispozitivul tău."], "App installieren": ["Install app", "Instalează aplicația"], "Geeignet für Zettel oder einen anderen Bildschirm. Für eine Liste auf diesem Gerät nimm den Bildschirm mit der Aufnahmefunktion des Geräts auf und lade das Video unten hoch.": ["Good for notes or another screen. For a list on this device, use the device's screen recorder and upload the video below.", "Potrivit pentru bilețele sau alt ecran. Pentru o listă de pe acest dispozitiv, folosește înregistrarea ecranului și încarcă videoul mai jos."], "Gilde, falls sie nicht in der Liste steht (freiwillig)": ["Guild, if not shown in the list (optional)", "Breasla, dacă nu apare în listă (opțional)"], "Am besten langsam durch die Liste scrollen. Deine Videos verlassen das Gerät nicht. Beim ersten Mal braucht die App Internet, um die Texterkennung zu laden.": ["Scroll slowly through the list. Your videos never leave the device. The first time, the app needs internet to load text recognition.", "Derulează lista încet. Videoclipurile nu părăsesc dispozitivul. Prima dată e nevoie de internet pentru a încărca recunoașterea textului."], "Bereiche markieren": ["Mark the areas", "Marchează zonele"], "Wähle unten ein Feld und ziehe im Bild einen Rahmen darum, alles in derselben Zeile der Liste. Ziehe den Rahmen so breit, dass auch längere Namen und Zahlen hineinpassen.": ["Pick a field below and drag a box around it in the image, all in the same list row. Make boxes wide enough for longer names and numbers.", "Alege un câmp și trasează un chenar în imagine, toate pe același rând. Fă chenarele destul de late pentru nume și numere mai lungi."], "Anderes Bild": ["Another image", "Altă imagine"], "Auslesen starten": ["Start reading", "Începe citirea"], "Abbrechen": ["Cancel", "Anulează"], "Bitte mindestens Name und Gesamtpunktzahl markieren.": ["Please mark at least name and total score.", "Marchează cel puțin numele și punctajul total."], "Gemerkte Bereiche neu markieren": ["Mark areas again", "Marchează zonele din nou"], "Texterkennung wird geladen …": ["Loading text recognition …", "Se încarcă recunoașterea textului …"], "Bild {a} von {c} wird gelesen …": ["Reading image {a} of {c} …", "Se citește imaginea {a} din {c} …"], "Die Texterkennung konnte nicht geladen oder ausgeführt werden. Prüfe deine Internetverbindung.": ["Text recognition could not be loaded or run. Check your internet connection.", "Recunoașterea textului nu a putut fi încărcată. Verifică conexiunea la internet."], "Keine Einträge erkannt. Nimm schärfere Screenshots oder scrolle im Video langsamer.": ["No entries found. Use sharper screenshots or scroll more slowly in the video.", "Nicio intrare. Folosește capturi mai clare sau derulează mai încet în video."], 
-  "Kanäle gespeichert.": ["Channels saved.", "Canale salvate."],
-  "Das ist keine Discord-Webhook-Adresse.": ["That is not a Discord webhook address.", "Aceasta nu este o adresă de webhook Discord."],
-  "Senden hat nicht geklappt. Bitte noch einmal versuchen.": ["Sending failed. Please try again.", "Trimiterea a eșuat. Încearcă din nou."],
-  "Discord kennt diesen Webhook nicht mehr. Bitte neu einrichten.": ["Discord no longer knows this webhook. Please set it up again.", "Discord nu mai recunoaște acest webhook. Configurează-l din nou."],
-  "Für diesen Modus ist noch kein Discord-Kanal eingerichtet.": ["No Discord channel is set up for this mode yet.", "Nu există încă un canal Discord pentru acest mod."],
-  "{n} Bilder an Discord gesendet.": ["{n} images sent to Discord.", "{n} imagini trimise pe Discord."],
-  "Kanäle speichern": ["Save channels", "Salvează canalele"],
-  "Für einen Thread hinten an die Adresse ?thread_id= und die Thread-ID anhängen.": ["For a thread, add ?thread_id= and the thread ID to the end of the address.", "Pentru un thread, adaugă la final ?thread_id= și ID-ul threadului."],
-  "In Discord: Kanal bearbeiten → Integrationen → Webhooks → Neuer Webhook → Webhook-URL kopieren. Die Adresse hier einfügen, nirgendwo sonst.": ["In Discord: Edit channel → Integrations → Webhooks → New webhook → Copy webhook URL. Paste the address here and nowhere else.", "În Discord: Editează canalul → Integrări → Webhooks → Webhook nou → Copiază URL. Lipește adresa doar aici."],
-  "Discord-Kanäle einrichten": ["Set up Discord channels", "Configurează canalele Discord"],
-  "Auswahl leeren": ["Clear selection", "Golește selecția"],
-  "An Discord senden": ["Send to Discord", "Trimite pe Discord"],
-  "Nachricht (freiwillig)": ["Message (optional)", "Mesaj (opțional)"],
-  "Bilder hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Drag images here, or click here and paste with Ctrl+V (Mac: Cmd+V).", "Trage imaginile aici sau dă clic și lipește cu Ctrl+V (Mac: Cmd+V)."],
-  "Bilder auswählen": ["Choose images", "Alege imagini"],
-  "Geht an den Kanal für {mode}.": ["Goes to the channel for {mode}.", "Merge în canalul pentru {mode}."],
-  "📤 Screenshots an Discord senden": ["📤 Send screenshots to Discord", "📤 Trimite capturi pe Discord"],
-  "Screenshots lassen sich im Tabellen-Reiter direkt an Discord senden.": ["You can now send screenshots straight to Discord from the Table tab.", "Capturile pot fi trimise direct pe Discord din fila Tabel."],
   "📂 Gespeicherte Tabelle laden": ["📂 Load saved table", "📂 Încarcă tabelul salvat"],
   "Gespeicherte Tabelle laden": ["Load saved table", "Încarcă tabelul salvat"],
   "Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden.": ["Saved tables can now be loaded right in the Table tab.", "Tabelele salvate pot fi încărcate direct în fila Tabel."],
@@ -4310,24 +4266,6 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
 /* weitere Sprachen, Reihenfolge wie LANGS ab "fr" */
 const LANGS = ["de","en","ro","fr","es","it","pt","pl","tr","ru","zh","ja","ko","nl"];
 const MORE = {
-  "Kanäle gespeichert.": ["Salons enregistrés.", "Canales guardados.", "Canali salvati.", "Canais salvos.", "Kanały zapisane.", "Kanallar kaydedildi.", "Каналы сохранены.", "频道已保存。", "チャンネルを保存しました。", "채널을 저장했습니다.", "Kanalen opgeslagen."],
-  "Das ist keine Discord-Webhook-Adresse.": ["Ce n'est pas une adresse de webhook Discord.", "Esa no es una dirección de webhook de Discord.", "Non è un indirizzo webhook di Discord.", "Isso não é um endereço de webhook do Discord.", "To nie jest adres webhooka Discorda.", "Bu bir Discord webhook adresi değil.", "Это не адрес вебхука Discord.", "这不是 Discord Webhook 地址。", "Discord のウェブフック URL ではありません。", "Discord 웹후크 주소가 아닙니다.", "Dat is geen Discord-webhookadres."],
-  "Senden hat nicht geklappt. Bitte noch einmal versuchen.": ["L'envoi a échoué. Réessaie.", "No se pudo enviar. Inténtalo de nuevo.", "Invio non riuscito. Riprova.", "O envio falhou. Tente de novo.", "Wysyłanie nie powiodło się. Spróbuj ponownie.", "Gönderilemedi. Lütfen tekrar dene.", "Не удалось отправить. Попробуйте ещё раз.", "发送失败，请重试。", "送信できませんでした。もう一度お試しください。", "전송에 실패했습니다. 다시 시도하세요.", "Verzenden is mislukt. Probeer het opnieuw."],
-  "Discord kennt diesen Webhook nicht mehr. Bitte neu einrichten.": ["Discord ne reconnaît plus ce webhook. Configure-le à nouveau.", "Discord ya no reconoce este webhook. Configúralo de nuevo.", "Discord non riconosce più questo webhook. Configuralo di nuovo.", "O Discord não reconhece mais este webhook. Configure de novo.", "Discord nie zna już tego webhooka. Skonfiguruj go ponownie.", "Discord bu webhook'u artık tanımıyor. Lütfen yeniden ayarla.", "Discord больше не знает этот вебхук. Настройте заново.", "Discord 已找不到此 Webhook，请重新设置。", "このウェブフックは無効です。設定し直してください。", "Discord가 이 웹후크를 더 이상 인식하지 못합니다. 다시 설정하세요.", "Discord kent deze webhook niet meer. Stel hem opnieuw in."],
-  "Für diesen Modus ist noch kein Discord-Kanal eingerichtet.": ["Aucun salon Discord n'est encore configuré pour ce mode.", "Aún no hay canal de Discord para este modo.", "Per questa modalità non c'è ancora un canale Discord.", "Ainda não há canal do Discord para este modo.", "Dla tego trybu nie ma jeszcze kanału Discorda.", "Bu mod için henüz Discord kanalı ayarlanmadı.", "Для этого режима канал Discord ещё не настроен.", "此模式尚未设置 Discord 频道。", "このモードの Discord チャンネルは未設定です。", "이 모드에는 아직 Discord 채널이 설정되지 않았습니다.", "Voor deze modus is nog geen Discord-kanaal ingesteld."],
-  "{n} Bilder an Discord gesendet.": ["{n} images envoyées sur Discord.", "{n} imágenes enviadas a Discord.", "{n} immagini inviate a Discord.", "{n} imagens enviadas ao Discord.", "Wysłano {n} obrazów na Discorda.", "Discord'a {n} görsel gönderildi.", "Отправлено картинок в Discord: {n}.", "已向 Discord 发送 {n} 张图片。", "{n} 枚の画像を Discord に送りました。", "이미지 {n}장을 Discord로 보냈습니다.", "{n} afbeeldingen naar Discord gestuurd."],
-  "Kanäle speichern": ["Enregistrer les salons", "Guardar canales", "Salva canali", "Salvar canais", "Zapisz kanały", "Kanalları kaydet", "Сохранить каналы", "保存频道", "チャンネルを保存", "채널 저장", "Kanalen opslaan"],
-  "Für einen Thread hinten an die Adresse ?thread_id= und die Thread-ID anhängen.": ["Pour un fil, ajoute à la fin ?thread_id= et l'ID du fil.", "Para un hilo, añade al final ?thread_id= y el ID del hilo.", "Per un thread, aggiungi in fondo ?thread_id= e l'ID del thread.", "Para um tópico, adicione ao final ?thread_id= e o ID do tópico.", "Dla wątku dodaj na końcu ?thread_id= i ID wątku.", "Bir alt başlık için adresin sonuna ?thread_id= ve başlık kimliğini ekle.", "Для ветки добавьте в конец ?thread_id= и ID ветки.", "如果是子区，请在地址末尾加上 ?thread_id= 和子区 ID。", "スレッドの場合は末尾に ?thread_id= とスレッド ID を付けてください。", "스레드는 주소 끝에 ?thread_id=와 스레드 ID를 붙이세요.", "Voor een thread: zet ?thread_id= en de thread-ID achter het adres."],
-  "In Discord: Kanal bearbeiten → Integrationen → Webhooks → Neuer Webhook → Webhook-URL kopieren. Die Adresse hier einfügen, nirgendwo sonst.": ["Dans Discord : Modifier le salon → Intégrations → Webhooks → Nouveau webhook → Copier l'URL. Colle l'adresse ici et nulle part ailleurs.", "En Discord: Editar canal → Integraciones → Webhooks → Nuevo webhook → Copiar URL. Pégala aquí y en ningún otro sitio.", "In Discord: Modifica canale → Integrazioni → Webhook → Nuovo webhook → Copia URL. Incolla l'indirizzo solo qui.", "No Discord: Editar canal → Integrações → Webhooks → Novo webhook → Copiar URL. Cole o endereço só aqui.", "W Discordzie: Edytuj kanał → Integracje → Webhooki → Nowy webhook → Kopiuj URL. Wklej adres tylko tutaj.", "Discord'da: Kanalı düzenle → Entegrasyonlar → Webhook'lar → Yeni webhook → URL'yi kopyala. Adresi yalnızca buraya yapıştır.", "В Discord: Настроить канал → Интеграции → Вебхуки → Новый вебхук → Копировать URL. Вставьте адрес только сюда.", "在 Discord 中：编辑频道 → 整合 → Webhook → 新 Webhook → 复制 URL。只把地址粘贴到这里。", "Discord で：チャンネル編集 → 連携サービス → ウェブフック → 新しいウェブフック → URL をコピー。貼り付けるのはここだけにしてください。", "Discord에서: 채널 편집 → 연동 → 웹후크 → 새 웹후크 → URL 복사. 주소는 여기에만 붙여넣으세요.", "In Discord: Kanaal bewerken → Integraties → Webhooks → Nieuwe webhook → URL kopiëren. Plak het adres alleen hier."],
-  "Discord-Kanäle einrichten": ["Configurer les salons Discord", "Configurar canales de Discord", "Configura i canali Discord", "Configurar canais do Discord", "Skonfiguruj kanały Discorda", "Discord kanallarını ayarla", "Настроить каналы Discord", "设置 Discord 频道", "Discord チャンネルの設定", "Discord 채널 설정", "Discord-kanalen instellen"],
-  "Auswahl leeren": ["Vider la sélection", "Vaciar selección", "Svuota selezione", "Limpar seleção", "Wyczyść wybór", "Seçimi temizle", "Очистить выбор", "清除所选", "選択をクリア", "선택 비우기", "Selectie wissen"],
-  "An Discord senden": ["Envoyer sur Discord", "Enviar a Discord", "Invia a Discord", "Enviar para o Discord", "Wyślij na Discorda", "Discord'a gönder", "Отправить в Discord", "发送到 Discord", "Discord に送る", "Discord로 보내기", "Naar Discord sturen"],
-  "Nachricht (freiwillig)": ["Message (facultatif)", "Mensaje (opcional)", "Messaggio (facoltativo)", "Mensagem (opcional)", "Wiadomość (opcjonalnie)", "Mesaj (isteğe bağlı)", "Сообщение (необязательно)", "消息（可选）", "メッセージ（任意）", "메시지 (선택)", "Bericht (optioneel)"],
-  "Bilder hierher ziehen oder hier klicken und mit Strg+V einfügen (Mac: Cmd+V).": ["Glisse les images ici, ou clique et colle avec Ctrl+V (Mac : Cmd+V).", "Arrastra imágenes aquí o haz clic y pega con Ctrl+V (Mac: Cmd+V).", "Trascina qui le immagini o clicca e incolla con Ctrl+V (Mac: Cmd+V).", "Arraste imagens para cá ou clique e cole com Ctrl+V (Mac: Cmd+V).", "Przeciągnij obrazy tutaj lub kliknij i wklej Ctrl+V (Mac: Cmd+V).", "Görselleri buraya sürükle veya tıklayıp Ctrl+V ile yapıştır (Mac: Cmd+V).", "Перетащите картинки сюда или щёлкните и вставьте Ctrl+V (Mac: Cmd+V).", "把图片拖到这里，或点击后按 Ctrl+V 粘贴（Mac：Cmd+V）。", "画像をここにドラッグするか、クリックして Ctrl+V で貼り付け（Mac: Cmd+V）。", "이미지를 여기로 끌거나 클릭 후 Ctrl+V로 붙여넣기 (Mac: Cmd+V).", "Sleep afbeeldingen hierheen of klik en plak met Ctrl+V (Mac: Cmd+V)."],
-  "Bilder auswählen": ["Choisir des images", "Elegir imágenes", "Scegli immagini", "Escolher imagens", "Wybierz obrazy", "Görsel seç", "Выбрать картинки", "选择图片", "画像を選ぶ", "이미지 선택", "Afbeeldingen kiezen"],
-  "Geht an den Kanal für {mode}.": ["Envoi vers le salon pour {mode}.", "Se envía al canal de {mode}.", "Va nel canale per {mode}.", "Vai para o canal de {mode}.", "Trafi na kanał {mode}.", "{mode} kanalına gider.", "Уйдёт в канал для {mode}.", "发送到 {mode} 的频道。", "{mode} のチャンネルに送られます。", "{mode} 채널로 전송됩니다.", "Gaat naar het kanaal voor {mode}."],
-  "📤 Screenshots an Discord senden": ["📤 Envoyer des captures sur Discord", "📤 Enviar capturas a Discord", "📤 Invia screenshot a Discord", "📤 Enviar capturas para o Discord", "📤 Wyślij zrzuty na Discorda", "📤 Ekran görüntülerini Discord'a gönder", "📤 Отправить скриншоты в Discord", "📤 发送截图到 Discord", "📤 スクショを Discord に送る", "📤 스크린샷을 Discord로 보내기", "📤 Screenshots naar Discord sturen"],
-  "Screenshots lassen sich im Tabellen-Reiter direkt an Discord senden.": ["Les captures peuvent être envoyées directement sur Discord depuis l'onglet Tableau.", "Las capturas se pueden enviar a Discord desde la pestaña Tabla.", "Gli screenshot si possono inviare a Discord dalla scheda Tabella.", "Agora dá para enviar capturas direto para o Discord na aba Tabela.", "Zrzuty ekranu można wysyłać na Discorda z karty Tabela.", "Ekran görüntüleri artık Tablo sekmesinden Discord'a gönderilebilir.", "Скриншоты можно отправлять в Discord прямо из вкладки «Таблица».", "现在可以在表格页直接把截图发送到 Discord。", "表タブからスクリーンショットを直接 Discord に送れます。", "표 탭에서 스크린샷을 Discord로 바로 보낼 수 있습니다.", "Je kunt screenshots nu vanuit het tabblad Tabel naar Discord sturen."],
   "📂 Gespeicherte Tabelle laden": ["📂 Charger un tableau enregistré", "📂 Cargar tabla guardada", "📂 Carica tabella salvata", "📂 Carregar tabela salva", "📂 Wczytaj zapisaną tabelę", "📂 Kayıtlı tabloyu yükle", "📂 Загрузить сохранённую таблицу", "📂 载入已保存的表格", "📂 保存した表を読み込む", "📂 저장한 표 불러오기", "📂 Opgeslagen tabel laden"],
   "Gespeicherte Tabelle laden": ["Charger un tableau enregistré", "Cargar tabla guardada", "Carica tabella salvata", "Carregar tabela salva", "Wczytaj zapisaną tabelę", "Kayıtlı tabloyu yükle", "Загрузить сохранённую таблицу", "载入已保存的表格", "保存した表を読み込む", "저장한 표 불러오기", "Opgeslagen tabel laden"],
   "Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden.": ["Les tableaux enregistrés se chargent désormais directement dans l'onglet Tableau.", "Las tablas guardadas ahora se cargan directamente en la pestaña Tabla.", "Le tabelle salvate ora si caricano direttamente nella scheda Tabella.", "As tabelas salvas agora podem ser carregadas direto na aba Tabela.", "Zapisane tabele można teraz wczytać od razu w zakładce Tabela.", "Kayıtlı tablolar artık doğrudan Tablo sekmesinden yüklenebiliyor.", "Сохранённые таблицы теперь можно загрузить прямо на вкладке «Таблица».", "现在可以直接在表格页载入已保存的表格。", "保存した表を「表」タブから直接読み込めるようになりました。", "저장한 표를 이제 표 탭에서 바로 불러올 수 있습니다.", "Opgeslagen tabellen kun je nu direct in het tabblad Tabel laden."],
@@ -5868,7 +5806,6 @@ $("guild").addEventListener("change", clearReminder);
 
 /* Reiter */
 function showTab(name) {
-  if (name === "table") queueMicrotask(dcRender);
   document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.tab === name)));
   for (const n of ["table", "eval", "teams", "weeks", "store"]) $("tab-" + n).hidden = n !== name;
 }
@@ -6903,96 +6840,11 @@ function setMode(g) {
   $("doneMsg").hidden = true; $("teamFilter").value = "all"; $("rosterMsg").textContent = ""; picked = null; dayChosen = false; histName = ""; disarmSaveWeek(); disarmNewWeek(); clearReminder(); disarmTables(); $("tabMsg").textContent = ""; $("tabName").value = "";
   applyDays(); applyChests();
   if (!daysOn) applySide();
-  dcReset();
   const box = new DataTransfer(), next = held[game] || {files:[], used:false};
   for (const f of next.files) box.items.add(f);
   $("files").value = ""; $("files").files = box.files; used = next.used;
   $("files").dispatchEvent(new Event("change"));
 }
-/* Screenshots an Discord: die Webhook-Adressen liegen nur im geschützten Admin-Speicher, nie im Code */
-const DC_KEYS = ["gvg", "svs", "shadow"], dcKey = g => isSF(g) ? "shadow" : g;
-const DC_RE = /^https:\/\/((ptb|canary)\.)?discord(app)?\.com\/api\/webhooks\/\d+\/[\w-]+(\?thread_id=\d+)?$/;
-let dcPics = [], dcBusy = false;
-function dcRender() {
-  $("dcBox").hidden = !CLOUD || !cloudGet(signKey());
-  $("dcSetup").hidden = !CLOUD || !isHead();
-  $("dcTarget").textContent = T("Geht an den Kanal für {mode}.", {mode:modeName(game)});
-  $("dcList").replaceChildren(...dcPics.map(f => { const i = document.createElement("img"); i.alt = f.name; i.src = URL.createObjectURL(f); i.onload = () => URL.revokeObjectURL(i.src); return i; }));
-  $("dcSend").disabled = dcBusy || !dcPics.length;
-}
-function dcAdd(files) {
-  const add = [...files].filter(f => /^image\//.test(f.type));
-  if (!add.length || dcBusy) return;
-  dcPics = dcPics.concat(add).slice(0, 30); $("dcMsg").textContent = ""; dcRender();
-}
-function dcReset() { dcPics = []; $("dcText").value = ""; $("dcMsg").textContent = ""; dcRender(); }
-/* große Bilder verkleinern, damit Discord sie annimmt */
-async function dcShrink(f) {
-  if (f.size <= 2500000) return f;
-  const img = await createImageBitmap(f), k = Math.min(1, 2000 / Math.max(img.width, img.height));
-  const c = Object.assign(document.createElement("canvas"), {width:Math.round(img.width * k), height:Math.round(img.height * k)});
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-  const blob = await new Promise(done => c.toBlob(done, "image/jpeg", 0.85));
-  return new File([blob], f.name.replace(/\.\w+$/, "") + ".jpg", {type:"image/jpeg"});
-}
-async function dcPost(url, text, files) {
-  const body = () => { const form = new FormData(); form.append("payload_json", JSON.stringify({content:text, allowed_mentions:{parse:[]}})); files.forEach((f, i) => form.append("files[" + i + "]", f, f.name || "bild" + i + ".png")); return form; };
-  const send = () => fetch(url + (url.includes("?") ? "&" : "?") + "wait=true", {method:"POST", body:body()});
-  let r = await send();
-  if (r.status === 429) { const wait = (await r.json().catch(() => ({}))).retry_after || 2; await new Promise(done => setTimeout(done, wait * 1000)); r = await send(); }
-  if (!r.ok) throw new Error(r.status === 401 || r.status === 404 ? "hook" : "discord");
-}
-async function dcSend() {
-  if (dcBusy || !dcPics.length) return;
-  const mode = game, title = modeName(mode), note = $("dcText").value.trim();
-  let sent = 0;
-  dcBusy = true; dcRender(); $("dcMsg").textContent = T("Bitte warten …");
-  try {
-    const doc = await cloudRead("admin/discord", await cloudToken()), url = doc && doc.data[dcKey(mode)];
-    if (!url || !DC_RE.test(url)) throw new Error("none");
-    const files = [];
-    for (const f of dcPics) files.push(await dcShrink(f));
-    while (files.length) {
-      const batch = [files.shift()];
-      let size = batch[0].size;
-      while (files.length && batch.length < 10 && size + files[0].size < 8000000) { size += files[0].size; batch.push(files.shift()); }
-      await dcPost(url, sent ? "" : "**" + title + "** · " + new Date().toLocaleDateString("de-DE") + (note ? "\n" + note : ""), batch);
-      sent += batch.length;
-    }
-    dcPics = []; $("dcText").value = ""; $("dcMsg").textContent = T("{n} Bilder an Discord gesendet.", {n:sent});
-  } catch (e) {
-    dcPics = dcPics.slice(sent);
-    $("dcMsg").textContent = e.message === "none" ? T("Für diesen Modus ist noch kein Discord-Kanal eingerichtet.") : e.message === "hook" ? T("Discord kennt diesen Webhook nicht mehr. Bitte neu einrichten.") : T("Senden hat nicht geklappt. Bitte noch einmal versuchen.");
-  }
-  dcBusy = false; dcRender();
-}
-async function dcLoadSetup() {
-  if (!$("dcSetup").open || !CLOUD) return;
-  $("dcSave").disabled = true;
-  await cloudAction(async token => {
-    const doc = await cloudRead("admin/discord", token);
-    for (const k of DC_KEYS) $("dcUrl-" + k).value = doc && doc.data[k] || "";
-    $("dcSave").disabled = false;
-  });
-  $("cloudMsg").textContent = "";
-}
-async function dcSaveSetup() {
-  const data = Object.fromEntries(DC_KEYS.map(k => [k, $("dcUrl-" + k).value.trim()]));
-  if (DC_KEYS.some(k => data[k] && !DC_RE.test(data[k]))) { $("dcMsg").textContent = T("Das ist keine Discord-Webhook-Adresse."); return; }
-  const ok = await cloudAction(async token => { await cloudWrite("admin/discord", data, token); });
-  $("cloudMsg").textContent = "";
-  $("dcMsg").textContent = ok ? T("Kanäle gespeichert.") : T("Keine Verbindung zum Speicher.");
-}
-$("dcFiles").onchange = () => { dcAdd($("dcFiles").files); $("dcFiles").value = ""; };
-$("dcDrop").onclick = () => $("dcDrop").focus();
-$("dcBox").addEventListener("paste", e => { const d = e.clipboardData; if (d && [...d.files].some(f => /^image\//.test(f.type))) { e.preventDefault(); e.stopPropagation(); dcAdd(d.files); } else e.stopPropagation(); });
-$("dcBox").addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); e.stopPropagation(); } });
-$("dcBox").addEventListener("drop", e => { if (hasFiles(e)) { e.preventDefault(); e.stopPropagation(); document.body.classList.remove("dragging"); dcAdd(e.dataTransfer.files); } });
-$("dcBox").addEventListener("toggle", dcRender);
-$("dcSetup").addEventListener("toggle", dcLoadSetup);
-$("dcSend").onclick = dcSend;
-$("dcClear").onclick = dcReset;
-$("dcSave").onclick = dcSaveSetup;
 $("modeGvg").onclick = () => setMode("gvg");
 $("modeShadow").onclick = () => setMode("shadow");
 $("modeShadowB").onclick = () => setMode("shadowB");
@@ -7341,7 +7193,6 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
-  {id:"discord-send", admin:true, text:"Screenshots lassen sich im Tabellen-Reiter direkt an Discord senden."},
   {id:"load-table", admin:true, text:"Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden."},
   {id:"sf-split", admin:true, text:"Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche."},
   {id:"top3-image", admin:true, text:"Neu im Admin-Bereich: die Top 3 als Bild herunterladen."},
