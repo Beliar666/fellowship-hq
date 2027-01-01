@@ -853,7 +853,6 @@ main .box.noupload>.modes button{margin:0;text-align:center}
 #starsMsg{margin:0}
 #starsMsg:empty{display:none}
 .teamtabs,.teams-switch,#teamFilter,#team,label[for="team"],#seasonTeamPick,#lineTeams,#sideA,#sideB{display:none!important}
-#tbody td.single,thead th.single{display:none}
 #admin .covergrid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1240px}
 @media (max-width:860px){#admin .covergrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:620px}}
 .covergrid button>.sfteam{margin-top:-10px;font-weight:700;color:var(--accent);letter-spacing:.06em}
@@ -1260,13 +1259,14 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
     <details id="checks" hidden><summary id="checkSum"></summary><ul id="checkList"></ul><button id="checkOk">Alle als geprüft markieren</button></details>
     <div class="wrap">
       <table id="mainTable">
-        <thead><tr><th>#</th><th><button data-k="name">Name</button></th><th class="dayCol">Tag 1</th><th class="dayCol">Tag 2</th><th class="dayCol">Tag 3</th><th class="dayCol">Tag 4</th><th class="dayCol">Tag 5</th><th class="dayCol">Tag 6</th><th class="z"><button data-k="zahl">Gesamtpunktzahl</button></th><th class="z chestUI"><button data-k="kisten">Kisten</button></th><th><button data-k="gilde">Gilde</button></th><th class="single">Team</th><th></th></tr></thead>
+        <thead><tr><th>#</th><th><button data-k="name">Name</button></th><th class="dayCol">Tag 1</th><th class="dayCol">Tag 2</th><th class="dayCol">Tag 3</th><th class="dayCol">Tag 4</th><th class="dayCol">Tag 5</th><th class="dayCol">Tag 6</th><th class="z"><button data-k="zahl">Gesamtpunktzahl</button></th><th class="z chestUI"><button data-k="kisten">Kisten</button></th><th><button data-k="gilde">Gilde</button></th><th></th></tr></thead>
         <tbody id="body"></tbody>
       </table>
     </div>
     <p class="muted" id="empty">Noch keine Einträge. Erstelle eine Tabelle aus einem Video oder Screenshots.</p>
     <details class="chestUI">
       <summary>Kisten-Stufen (benötigte Punkte)</summary>
+      <div id="gvgSteps">
       <label>Von der ersten bis zur letzten Kiste, getrennt mit Semikolon
         <input type="text" id="steps" value="25.000; 95.400; 180.000; 358.000; 525.000; 950.000; 1.450.000; 2.020.000; 3.200.000">
       </label>
@@ -1277,6 +1277,19 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
         </label>
         <label>Tag 6
           <input type="text" id="steps6" value="120.000; 250.000; 752.000; 1.232.000; 1.572.000; 2.572.000; 3.172.000; 4.344.000; 8.500.000">
+        </label>
+      </div>
+      </div>
+      <div id="svsSteps" hidden>
+        <label>Von der ersten bis zur letzten Kiste, getrennt mit Semikolon
+          <input type="text" id="stepsSvs" value="38.000; 153.000; 268.000; 306.000; 459.000; 613.000; 689.000; 919.000; 1.150.000">
+        </label>
+        <p class="muted">Die obere Zeile gilt für Tag 1 bis 4.</p>
+        <label>Tag 5 (leer = wie Tag 1 bis 4)
+          <input type="text" id="stepsSvs5" value="76.000; 306.000; 536.000; 689.000; 919.000; 1.149.000; 1.226.000; 1.456.000; 1.680.000">
+        </label>
+        <label>Tag 6
+          <input type="text" id="stepsSvs6" value="100.000; 400.000; 700.000; 800.000; 1.200.000; 1.600.000; 1.800.000; 2.400.000; 3.020.000">
         </label>
       </div>
     </details>
@@ -1511,7 +1524,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
     <label id="seasonPick">Sortieren nach
       <select id="seasonSort"><option value="rate">Teilnahme</option><option value="avg">Durchschnitt Punkte</option><option value="boxes" class="chestUI">Kisten gesamt</option><option value="missed" class="single">Am häufigsten gefehlt</option></select>
     </label>
-    <div class="wrap" id="seasonWrap"><table><thead><tr><th>#</th><th>Name</th><th class="single">Teams</th><th class="single">Aufgestellt</th><th class="single">Gefehlt</th><th>Dabei</th><th>Teilnahme</th><th>Durchschnitt Punkte</th><th class="chestUI">Kisten gesamt</th></tr></thead><tbody id="seasonBody"></tbody></table></div>
+    <div class="wrap" id="seasonWrap"><table><thead><tr><th>#</th><th>Name</th><th class="single">Aufgestellt</th><th class="single">Gefehlt</th><th>Dabei</th><th>Teilnahme</th><th>Durchschnitt Punkte</th><th class="chestUI">Kisten gesamt</th></tr></thead><tbody id="seasonBody"></tbody></table></div>
     <p class="muted single">Teams und Fehlzeiten zählen nur für Wochen, die mit Aufstellung gespeichert wurden. Trage sie vor dem Speichern im Reiter „Teams“ ein.</p>
     <p class="muted" id="seasonNote">Zählt alle gespeicherten Wochen dieses Modus (höchstens 52). Der Durchschnitt zählt nur Wochen mit Punkten.</p>
     <div id="matrix">
@@ -3909,6 +3922,8 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
   "Alles klar": ["Got it", "Am înțeles"],
   "Nur für Admins": ["Admins only", "Doar pentru admini"],
   "Neu in Fellowship HQ": ["New in Fellowship HQ", "Noutăți în Fellowship HQ"],
+  "Schattenfront: Die Team-Auswahl in der Tabelle ist weg, weil Team A und Team B jetzt getrennt sind.": ["Shadowfront: the team picker in the table is gone because Team A and Team B are now separate.", "Shadowfront: selectorul de echipă din tabel a dispărut, deoarece Echipa A și Echipa B sunt acum separate."],
+  "SVS: eigene Kistenstufen für Tag 1 bis 4, Tag 5 und Tag 6.": ["SVS: own chest levels for days 1 to 4, day 5 and day 6.", "SVS: praguri de cufere proprii pentru zilele 1–4, ziua 5 și ziua 6."],
   "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG: day 6 now has its own chest levels.", "GVG: ziua 6 are acum propriile praguri de cufere."],
   "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront: drag screenshots into the guild result or paste them with Ctrl+V.", "Shadowfront: trage capturile în rezultatul breslei sau lipește-le cu Ctrl+V."],
   "Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben.": ["Reminders before every event, even when the app is closed: Event calendar → “Reminders” → allow pop-ups.", "Mementouri înaintea fiecărui eveniment, chiar și cu aplicația închisă: Calendar → „Mementouri” → permite notificările."],
@@ -4289,6 +4304,8 @@ const MORE = {
   "Alles klar": ["Compris", "Entendido", "Ho capito", "Entendi", "Rozumiem", "Anladım", "Понятно", "知道了", "了解", "확인", "Begrepen"],
   "Nur für Admins": ["Réservé aux admins", "Solo para admins", "Solo per admin", "Só para admins", "Tylko dla adminów", "Yalnızca adminler", "Только для админов", "仅限管理员", "管理者向け", "관리자 전용", "Alleen voor admins"],
   "Neu in Fellowship HQ": ["Nouveautés de Fellowship HQ", "Novedades en Fellowship HQ", "Novità in Fellowship HQ", "Novidades no Fellowship HQ", "Nowości w Fellowship HQ", "Fellowship HQ'da yenilikler", "Новое в Fellowship HQ", "Fellowship HQ 更新内容", "Fellowship HQ の新機能", "Fellowship HQ 새 소식", "Nieuw in Fellowship HQ"],
+  "Schattenfront: Die Team-Auswahl in der Tabelle ist weg, weil Team A und Team B jetzt getrennt sind.": ["Shadowfront : le choix d’équipe dans le tableau a disparu, car les équipes A et B sont désormais séparées.", "Shadowfront: se ha quitado el selector de equipo de la tabla, porque los equipos A y B ahora están separados.", "Shadowfront: la scelta della squadra nella tabella è stata rimossa, perché le squadre A e B ora sono separate.", "Shadowfront: a escolha de equipa na tabela foi removida, porque as equipas A e B agora estão separadas.", "Shadowfront: usunięto wybór drużyny w tabeli, bo drużyny A i B są teraz oddzielne.", "Shadowfront: A ve B takımları artık ayrı olduğu için tablodaki takım seçimi kaldırıldı.", "Shadowfront: выбор команды в таблице убран, так как команды A и B теперь разделены.", "暗影前线：A 队和 B 队现已分开，因此表格中的队伍选择已移除。", "シャドウフロント：チームAとBが分かれたため、表のチーム選択を削除しました。", "섀도우프론트: A팀과 B팀이 분리되어 표의 팀 선택이 제거되었습니다.", "Shadowfront: de teamkeuze in de tabel is weg, omdat team A en team B nu gescheiden zijn."],
+  "SVS: eigene Kistenstufen für Tag 1 bis 4, Tag 5 und Tag 6.": ["SVS : paliers de coffres propres pour les jours 1 à 4, le jour 5 et le jour 6.", "SVS: niveles de cofres propios para los días 1 a 4, el día 5 y el día 6.", "SVS: soglie dei forzieri proprie per i giorni 1–4, il giorno 5 e il giorno 6.", "SVS: níveis de baú próprios para os dias 1 a 4, dia 5 e dia 6.", "SVS: własne progi skrzyń dla dni 1–4, dnia 5 i dnia 6.", "SVS: 1–4. günler, 5. gün ve 6. gün için ayrı sandık seviyeleri.", "SVS: свои пороги сундуков для дней 1–4, дня 5 и дня 6.", "SVS：第 1–4 天、第 5 天和第 6 天各有独立的宝箱档位。", "SVS：1～4日目、5日目、6日目それぞれに専用の宝箱段階。", "SVS: 1~4일차, 5일차, 6일차에 각각 전용 상자 단계가 적용됩니다.", "SVS: eigen kistniveaus voor dag 1 t/m 4, dag 5 en dag 6."],
   "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG : le jour 6 a désormais ses propres paliers de coffres.", "GVG: el día 6 tiene ahora sus propios niveles de cofres.", "GVG: il giorno 6 ha ora soglie dei forzieri proprie.", "GVG: o dia 6 agora tem níveis de baú próprios.", "GVG: dzień 6 ma teraz własne progi skrzyń.", "GVG: 6. günün artık kendi sandık seviyeleri var.", "GVG: у дня 6 теперь свои пороги сундуков.", "GVG：第 6 天现在有独立的宝箱档位。", "GVG：6日目は専用の宝箱段階になりました。", "GVG: 6일차에 전용 상자 단계가 적용됩니다.", "GVG: dag 6 heeft nu eigen kistniveaus."],
   "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront : glissez les captures dans le résultat de guilde ou collez-les avec Ctrl+V.", "Shadowfront: arrastra las capturas al resultado del gremio o pégalas con Ctrl+V.", "Shadowfront: trascina gli screenshot nel risultato di gilda o incollali con Ctrl+V.", "Shadowfront: arraste as capturas para o resultado da guilda ou cole com Ctrl+V.", "Shadowfront: przeciągnij zrzuty do wyniku gildii lub wklej przez Ctrl+V.", "Shadowfront: ekran görüntülerini lonca sonucuna sürükle veya Ctrl+V ile yapıştır.", "Shadowfront: перетаскивайте скриншоты в результат гильдии или вставляйте Ctrl+V.", "暗影前线：可将截图拖入公会结果，或按 Ctrl+V 粘贴。", "シャドウフロント：スクショをギルド結果にドラッグするか Ctrl+V で貼り付けできます。", "섀도우프론트: 스크린샷을 길드 결과에 끌어오거나 Ctrl+V로 붙여넣으세요.", "Shadowfront: sleep screenshots naar het gildenresultaat of plak ze met Ctrl+V."],
   "Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben.": ["Rappels avant chaque événement, même appli fermée : Calendrier → « Rappels » → autorisez les notifications.", "Recordatorios antes de cada evento, incluso con la app cerrada: Calendario → «Recordatorios» → permitir avisos.", "Promemoria prima di ogni evento, anche ad app chiusa: Calendario → “Promemoria” → consenti le notifiche.", "Lembretes antes de cada evento, mesmo com o app fechado: Calendário → “Lembretes” → permitir avisos.", "Przypomnienia przed każdym wydarzeniem, także przy zamkniętej aplikacji: Kalendarz → „Przypomnienia” → zezwól na powiadomienia.", "Her etkinlikten önce hatırlatma, uygulama kapalıyken bile: Takvim → “Hatırlatmalar” → bildirimlere izin ver.", "Напоминания перед каждым событием, даже если приложение закрыто: Календарь → «Напоминания» → разрешить уведомления.", "每场活动前提醒，应用关闭时也会收到：活动日历 → “提醒”→允许通知。", "各イベントの前にお知らせ（アプリを閉じていても）：イベントカレンダー→「リマインダー」→通知を許可。", "모든 이벤트 전에 알림(앱을 닫아도): 이벤트 캘린더 → ‘알림’ → 알림 허용.", "Herinneringen vóór elk event, ook als de app dicht is: Agenda → “Herinneringen” → meldingen toestaan."],
@@ -4588,10 +4605,11 @@ function num(t) {
 let chestsOn = true;
 try { chestsOn = localStorage.getItem(KEY + "-umrechnen") !== "aus"; } catch {}
 const stepList = id => $(id).value.split(/[;\s]+/).map(num).filter(v => v > 0).sort((a, b) => a - b);
-/* GVG: Tag 5 und Tag 6 haben eigene Stufen; ein leeres Feld gilt wie Tag 1 bis 4 */
+/* GVG und SVS haben getrennte Stufen, jeweils für Tag 1 bis 4, Tag 5 und Tag 6; ein leeres Feld gilt wie Tag 1 bis 4 */
+const SVS_STEPS = ["stepsSvs", "stepsSvs5", "stepsSvs6"];
 const steps = day => {
-  const own = game === "gvg" && (day === "5" || day === "6") ? stepList("steps" + day) : [];
-  return own.length ? own : stepList("steps");
+  const id = game === "svs" ? "stepsSvs" : "steps", own = day === "5" || day === "6" ? stepList(id + day) : [];
+  return own.length ? own : stepList(id);
 };
 const DAYS = ["1", "2", "3", "4", "5", "6"];
 let view = "all";
@@ -4691,10 +4709,6 @@ function render() {
         inp.addEventListener("change", () => { c.textContent = chests(r); });
       }
     }
-    const tt = document.createElement("td"), ts = document.createElement("select");
-    tt.className = "single"; ts.append(new Option("A", "A"), new Option("B", "B"), new Option("–", "")); ts.value = r.team || ""; ts.setAttribute("aria-label", "Team " + r.name);
-    ts.onchange = () => { remember(); r.team = ts.value; save(); render(); };
-    tt.append(ts); tr.append(tt);
     const td = document.createElement("td"), del = document.createElement("button");
     del.textContent = "✕"; del.setAttribute("aria-label", T("Zeile löschen"));
     del.onclick = () => { rows.splice(rows.indexOf(r), 1); save(); render(); };
@@ -4716,7 +4730,7 @@ function render() {
     });
     return tr;
   }));
-  $("daySteps").hidden = game !== "gvg";
+  $("gvgSteps").hidden = game === "svs"; $("svsSteps").hidden = game !== "svs";
   $("chestBox").hidden = !rows.length || !chestsOn || view === "all";
   $("chestBody").replaceChildren(...steps(view).map((x, i) => {
     const tr = document.createElement("tr");
@@ -5239,7 +5253,7 @@ const table = () => {
   const list = visible(), all = view === "all";
   const lines = [["Name", ...(all ? DAYS.map(d => "Tag " + d) : []), "Gesamtpunktzahl", "Kisten", "Gilde"].map(h => T(h)),
     ...list.map(r => [r.name, ...(all ? DAYS.map(d => r.d[d] || "") : []), r.zahl, String(chests(r)), r.gilde])];
-  return chestsOn ? lines : lines.map((line, n) => [...line.filter((_, i) => i !== line.length - 2), n ? list[n - 1].team || "" : "Team"]);
+  return chestsOn ? lines : lines.map(line => line.filter((_, i) => i !== line.length - 2));
 };
 $("view").onchange = () => { view = $("view").value; try { localStorage.setItem(KEY + "-ansicht", view); } catch {} render(); };
 function applyChests() {
@@ -5369,6 +5383,11 @@ $("steps").onchange = () => { try { localStorage.setItem(KEY + "-stufen", $("ste
 for (const d of ["5", "6"]) {
   try { const s = localStorage.getItem(KEY + "-stufen" + d); if (s !== null) $("steps" + d).value = s; } catch {}
   $("steps" + d).onchange = () => { try { localStorage.setItem(KEY + "-stufen" + d, $("steps" + d).value); } catch {} render(); };
+}
+for (const id of SVS_STEPS) {
+  const key = KEY + "-stufen-svs" + id.slice(8);
+  try { const s = localStorage.getItem(key); if (s !== null) $(id).value = s; } catch {}
+  $(id).onchange = () => { try { localStorage.setItem(key, $(id).value); } catch {} render(); };
 }
 /* Wer fehlt, Wochenvergleich, Bild, Sicherung, gemerkte Namen */
 let saver = null, canLink = true, aliases = {}, weeks = [], pendingBackup = null;
@@ -6062,7 +6081,7 @@ function renderSeason() {
   const by = $("seasonSort").value, order = season().sort((a, b) => b[by] - a[by] || b.avg - a.avg || cmpText(a.name, b.name));
   renderMatrix(order);
   $("seasonBody").replaceChildren(...order.map((p, i) =>
-    line([cell("td", String(i + 1)), cell("td", p.name), cell("td", TEAMS.filter(t => p.teams[t]).map(t => t + " " + p.teams[t] + "×").join(" · ") || "–", "single"), cell("td", String(p.listed), "single"), cell("td", String(p.missed), p.missed ? "single low" : "single"), cell("td", p.n + " / " + p.of), cell("td", Math.round(p.rate * 100) + " %", p.rate < 0.5 ? "low" : ""), cell("td", fmt(p.avg)), cell("td", String(p.boxes), "chestUI")])));
+    line([cell("td", String(i + 1)), cell("td", p.name), cell("td", String(p.listed), "single"), cell("td", String(p.missed), p.missed ? "single low" : "single"), cell("td", p.n + " / " + p.of), cell("td", Math.round(p.rate * 100) + " %", p.rate < 0.5 ? "low" : ""), cell("td", fmt(p.avg)), cell("td", String(p.boxes), "chestUI")])));
 }
 $("seasonBody").onclick = e => {
   const td = e.target.closest("td");
@@ -6758,7 +6777,7 @@ $("asImage").onclick = async () => {
 };
 const allData = () => {
   const part = g => ({rows:g === game ? rows : readRows(g), weeks:g === game ? weeks : readStore("-wochen" + mode(g), []), tables:readStore("-tabellen" + mode(g), []), checked:readStore("-geprueft" + mode(g), []), ...(g === "shadow" && readStore("-gilden", null) ? {boards:readStore("-gilden", [])} : {})});
-  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), singleB:part("shadowB"), svs:part("svs"), aliases, steps:$("steps").value, steps5:$("steps5").value, steps6:$("steps6").value};
+  return {app:"ff-test", version:6, rosters, goal:$("minBox").value, pointGoal:$("minPoints").value, ...part("gvg"), single:part("shadow"), singleB:part("shadowB"), svs:part("svs"), aliases, steps:$("steps").value, steps5:$("steps5").value, steps6:$("steps6").value, ...Object.fromEntries(SVS_STEPS.map(id => [id, $(id).value]))};
 };
 $("backup").onclick = async () => {
   const data = allData();
@@ -6781,7 +6800,7 @@ function parseBackup(text) {
     singleB:data.singleB && Array.isArray(data.singleB.rows) ? {rows:table(data.singleB.rows), weeks:weekList(data.singleB.weeks), tables:saved(data.singleB.tables), checked:marks(data.singleB.checked)} : null,
     svs:data.svs && Array.isArray(data.svs.rows) ? {rows:table(data.svs.rows), weeks:weekList(data.svs.weeks), tables:saved(data.svs.tables), checked:marks(data.svs.checked)} : null,
     aliases:Object.fromEntries(Object.entries(data.aliases || {}).filter(([, v]) => typeof v === "string")),
-    steps:str(data.steps), steps5:str(data.steps5), steps6:str(data.steps6)
+    steps:str(data.steps), steps5:str(data.steps5), steps6:str(data.steps6), ...Object.fromEntries(SVS_STEPS.map(id => [id, str(data[id])]))
   };
 }
 function applyBackup() {
@@ -6797,6 +6816,7 @@ function applyBackup() {
   if (pendingBackup.goal !== "") { $("minBox").value = pendingBackup.goal; try { localStorage.setItem(KEY + "-ziel", pendingBackup.goal); } catch {} }
   if (pendingBackup.steps) { $("steps").value = pendingBackup.steps; try { localStorage.setItem(KEY + "-stufen", pendingBackup.steps); } catch {} }
   for (const d of ["5", "6"]) { const v = pendingBackup["steps" + d]; if (v) { $("steps" + d).value = v; try { localStorage.setItem(KEY + "-stufen" + d, v); } catch {} } }
+  for (const id of SVS_STEPS) { const v = pendingBackup[id]; if (v) { $(id).value = v; try { localStorage.setItem(KEY + "-stufen-svs" + id.slice(8), v); } catch {} } }
   pendingBackup = null; $("restoreOk").hidden = true;
   writeStore("-namen", aliases); render();
   $("backupMsg").textContent = T("Sicherung geladen.");
@@ -7200,6 +7220,8 @@ const UPDATES = [
   {id:"start", text:"Neu: Start-Checkliste, Anmelde-Erinnerung für Schattenfront und Top 3 auch für Schattenfront."},
   {id:"push", text:"Erinnerungen vor jedem Event, auch bei geschlossener App: Eventkalender → „Erinnerungen“ → Pop-ups erlauben."},
   {id:"board-paste", admin:true, text:"Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen."},
+  {id:"sf-noteam", admin:true, text:"Schattenfront: Die Team-Auswahl in der Tabelle ist weg, weil Team A und Team B jetzt getrennt sind."},
+  {id:"chest-svs", admin:true, text:"SVS: eigene Kistenstufen für Tag 1 bis 4, Tag 5 und Tag 6."},
   {id:"chest-day6", admin:true, text:"GVG: Tag 6 hat jetzt eigene Kistenstufen."},
 ];
 function renderUpdates() {
@@ -7556,7 +7578,7 @@ function showSync() {
 const SECTIONS = {gvg:"gvg", shadow:"single", shadowB:"singleB", svs:"svs", extra:null};
 const canonical = () => parseBackup(JSON.stringify(allData()));
 const section = (data, name) => name === "gvg" ? {rows:data.rows, weeks:data.weeks, tables:data.tables, checked:data.checked}
-  : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps, steps5:data.steps5, steps6:data.steps6} : data[SECTIONS[name]];
+  : name === "extra" ? {rosters:data.rosters, aliases:data.aliases, goal:data.goal, pointGoal:data.pointGoal, steps:data.steps, steps5:data.steps5, steps6:data.steps6, ...Object.fromEntries(SVS_STEPS.map(id => [id, data[id]]))} : data[SECTIONS[name]];
 const isEmpty = (part, name) => name === "extra"
   ? !Object.keys(part.aliases || {}).length && !/"[^"]+":"[^"]+"|\["[^"]|,"[^"]+"\]/.test(JSON.stringify(part.rosters || {}))
   : !["rows", "weeks", "tables", "boards"].some(k => part && (part[k] || []).length);
