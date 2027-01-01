@@ -867,7 +867,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
 main button:has(img.pic){padding:0 0 12px!important;gap:3px!important;justify-content:flex-start!important;align-items:stretch!important;text-align:center;border:1px solid color-mix(in srgb,var(--accent) 75%,#2e1152)!important;background:linear-gradient(#0d0618 0,#1d0b36 45%,#34145c 100%)!important;transition:filter .2s}
 main button:has(img.pic)>*{padding-left:6px;padding-right:6px}
 main button img.pic,main button img.pic#gildeCrest{display:block;width:100%!important;height:auto!important;aspect-ratio:4/3;object-fit:cover!important;border-radius:0;padding:0;margin:0 0 -10px;filter:none!important;align-self:stretch!important;max-width:none;
--webkit-mask-image:linear-gradient(#000 50%,rgba(0,0,0,.5) 74%,transparent 94%);mask-image:linear-gradient(#000 50%,rgba(0,0,0,.5) 74%,transparent 94%);transition:transform .35s}
+-webkit-mask-image:linear-gradient(#000 58%,rgba(0,0,0,.5) 79%,transparent 96%);mask-image:linear-gradient(#000 58%,rgba(0,0,0,.5) 79%,transparent 96%);transition:transform .35s}
 main button:has(>.ni img.pic)>.ni{display:block;padding:0;width:100%;margin-bottom:0}
 main button:has(img.pic)>:not(img):not(.ni){position:relative;text-shadow:0 1px 3px #0c0418,0 0 8px #0c0418}
 main button:has(img.pic):hover img.pic{transform:scale(1.04)}
@@ -946,13 +946,13 @@ main button:has(img.pic)>.ni~small{color:#fff}
       </section>
 <nav id="navGrid">
       <h3 class="ahead">Gilde</h3>
-      <button type="button" id="goEvents"><img class="btnicon pic" src="img/pic-event-calendar.webp" width="506" height="440" style="object-position:50% 55%" alt=""><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
-      <button type="button" id="goGuides"><img class="btnicon pic" src="img/pic-guides.webp" width="506" height="440" style="object-position:50% 45%" alt=""><span>Guides</span><small class="sub">Neu hier? Los geht’s!</small></button>
+      <button type="button" id="goEvents"><img class="btnicon pic" src="img/pic-event-calendar.webp" width="1008" height="880" style="object-position:50% 55%" alt=""><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
+      <button type="button" id="goGuides"><img class="btnicon pic" src="img/pic-guides.webp" width="1008" height="880" style="object-position:50% 45%" alt=""><span>Guides</span><small class="sub">Neu hier? Los geht’s!</small></button>
       <button type="button" id="goGilde"><img id="gildeCrest" class="pic" alt=""><span>Gilde</span></button>
       <h3 class="ahead">Wochenpläne</h3>
-      <button type="button" id="goPlanGvg"><img class="btnicon pic" src="img/pic-weekly-plan-gvg.webp" width="506" height="440" style="object-position:50% 45%" alt=""><span><span>Wochenplan GVG</span><small class="full">Gilde gegen Gilde</small><small id="gvgTime"></small></span></button>
-      <button type="button" id="goPlanSvs"><img class="btnicon pic" src="img/pic-weekly-plan-svs.webp" width="506" height="440" style="object-position:50% 48%" alt=""><span>Wochenplan SVS</span><small class="full">Server gegen Server</small><small id="svsTime"></small></button>
-      <button type="button" id="goPlanShadow"><img class="btnicon pic" src="img/pic-shadow-front-info.webp" width="506" height="440" style="object-position:50% 40%" alt=""><span>Infos Schattenfront</span><small id="sfTime"></small></button>
+      <button type="button" id="goPlanGvg"><img class="btnicon pic" src="img/pic-weekly-plan-gvg.webp" width="1008" height="880" style="object-position:50% 45%" alt=""><span><span>Wochenplan GVG</span><small class="full">Gilde gegen Gilde</small><small id="gvgTime"></small></span></button>
+      <button type="button" id="goPlanSvs"><img class="btnicon pic" src="img/pic-weekly-plan-svs.webp" width="1008" height="880" style="object-position:50% 48%" alt=""><span>Wochenplan SVS</span><small class="full">Server gegen Server</small><small id="svsTime"></small></button>
+      <button type="button" id="goPlanShadow"><img class="btnicon pic" src="img/pic-shadow-front-info.webp" width="1008" height="880" style="object-position:50% 40%" alt=""><span>Infos Schattenfront</span><small id="sfTime"></small></button>
     </nav>
     <div id="memberBox" hidden></div>
     <a class="discordbtn" id="discordMember" target="_blank" rel="noopener" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M10 18c4-4 10-6 14-6l2 4c4-.7 8-.7 12 0l2-4c4 0 10 2 14 6 4 8 6 17 6 28-4 4-10 7-15 7l-3-5c-7 2-13 2-20 0l-3 5c-5 0-11-3-15-7 0-11 2-20 6-28z"/><circle cx="23" cy="34" r="5" fill="#5865f2"/><circle cx="41" cy="34" r="5" fill="#5865f2"/></svg> <span>Discord beitreten</span></a>
@@ -967,7 +967,7 @@ main button:has(img.pic)>.ni~small{color:#fff}
     <div id="starsAdmin"><button type="button" id="starsImage">🏆 Top 3 als Bild herunterladen</button><p id="starsMsg" role="status"></p><img id="starsPreview" alt="Top 3" hidden></div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
-      <nav id="adminNav"><div class="agroup"><h3>Team</h3><div class="tiles"><button type="button" data-open="signup"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-sign-ups.webp" width="506" height="440" style="object-position:50% 35%" alt=""></span> Anmeldungen</button><button type="button" data-open="lineup"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-line-up.webp" width="506" height="440" style="object-position:50% 45%" alt=""></span> Aufstellung</button><button type="button" data-open="absence"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-absences.webp" width="506" height="440" style="object-position:50% 45%" alt=""></span> Abwesenheiten</button><button type="button" data-open="members"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-members.webp" width="506" height="440" style="object-position:50% 20%" alt=""></span> Mitglieder</button></div></div><div class="agroup"><h3>Kommunikation</h3><div class="tiles"><button type="button" data-open="chat"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-leader-chat.webp" width="506" height="440" style="object-position:50% 55%" alt=""></span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-announcements.webp" width="506" height="440" style="object-position:50% 25%" alt=""></span> Ankündigungen</button><button type="button" data-open="guide"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-add-guide.webp" width="506" height="440" style="object-position:50% 35%" alt=""></span> Guide hinzufügen</button><button type="button" id="shotBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-screenshots.webp" width="506" height="440" style="object-position:50% 55%" alt=""></span> <span>Screenshots</span><small>Cloud</small></button></div></div><div class="agroup"><h3>Verwaltung</h3><div class="tiles"><button type="button" data-open="history"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-earlier-versions.webp" width="506" height="440" style="object-position:50% 45%" alt=""></span> Frühere Stände</button><button type="button" id="logBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-log.webp" width="506" height="440" style="object-position:50% 40%" alt=""></span> <span>Protokoll</span></button><button type="button" id="visitBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-visitors.webp" width="506" height="440" style="object-position:50% 60%" alt=""></span> <span>Besucher</span></button><button type="button" id="headBtn" data-open="head" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-head-admin.webp" width="506" height="440" style="object-position:50% 12%" alt=""></span> <span>Head-Admin</span></button></div></div></nav>
+      <nav id="adminNav"><div class="agroup"><h3>Team</h3><div class="tiles"><button type="button" data-open="signup"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-sign-ups.webp" width="1008" height="880" style="object-position:50% 35%" alt=""></span> Anmeldungen</button><button type="button" data-open="lineup"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-line-up.webp" width="1008" height="880" style="object-position:50% 45%" alt=""></span> Aufstellung</button><button type="button" data-open="absence"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-absences.webp" width="1008" height="880" style="object-position:50% 45%" alt=""></span> Abwesenheiten</button><button type="button" data-open="members"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-members.webp" width="1008" height="880" style="object-position:50% 20%" alt=""></span> Mitglieder</button></div></div><div class="agroup"><h3>Kommunikation</h3><div class="tiles"><button type="button" data-open="chat"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-leader-chat.webp" width="1008" height="880" style="object-position:50% 55%" alt=""></span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-announcements.webp" width="1008" height="880" style="object-position:50% 25%" alt=""></span> Ankündigungen</button><button type="button" data-open="guide"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-add-guide.webp" width="1008" height="880" style="object-position:50% 35%" alt=""></span> Guide hinzufügen</button><button type="button" id="shotBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-screenshots.webp" width="1008" height="880" style="object-position:50% 55%" alt=""></span> <span>Screenshots</span><small>Cloud</small></button></div></div><div class="agroup"><h3>Verwaltung</h3><div class="tiles"><button type="button" data-open="history"><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-earlier-versions.webp" width="1008" height="880" style="object-position:50% 45%" alt=""></span> Frühere Stände</button><button type="button" id="logBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-log.webp" width="1008" height="880" style="object-position:50% 40%" alt=""></span> <span>Protokoll</span></button><button type="button" id="visitBtn" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-visitors.webp" width="1008" height="880" style="object-position:50% 60%" alt=""></span> <span>Besucher</span></button><button type="button" id="headBtn" data-open="head" hidden><span class="ni" aria-hidden="true"><img class="pic" src="img/pic-head-admin.webp" width="1008" height="880" style="object-position:50% 12%" alt=""></span> <span>Head-Admin</span></button></div></div></nav>
       <section class="infobox" data-sub="pass"><h3>Passwort ändern</h3>
         <form id="passForm" novalidate>
         <label for="passUser">Angemeldet als</label>
@@ -1059,7 +1059,7 @@ main button:has(img.pic)>.ni~small{color:#fff}
     <h3 class="ahead">Tabellen</h3>
     <div class="covergrid">
       <button type="button" id="goGvg">
-        <img class="modeicon pic" src="img/pic-gvg.webp" width="506" height="440" style="object-position:50% 40%" alt="">
+        <img class="modeicon pic" src="img/pic-gvg.webp" width="1008" height="880" style="object-position:50% 40%" alt="">
         <span class="wk" id="wk-gvg"></span>
         <span class="ctag">Gilde gegen Gilde</span>
         <b>GVG</b>
@@ -1070,7 +1070,7 @@ main button:has(img.pic)>.ni~small{color:#fff}
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goSvs">
-        <img class="modeicon pic" src="img/pic-svs.webp" width="506" height="440" style="object-position:50% 50%" alt="">
+        <img class="modeicon pic" src="img/pic-svs.webp" width="1008" height="880" style="object-position:50% 50%" alt="">
         <span class="wk" id="wk-svs"></span>
         <span class="ctag">Server gegen Server</span>
         <b>SVS</b>
@@ -1081,7 +1081,7 @@ main button:has(img.pic)>.ni~small{color:#fff}
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadow">
-        <img class="modeicon pic" src="img/pic-shadowfront-team-a.webp" width="506" height="440" style="object-position:50% 40%" alt="">
+        <img class="modeicon pic" src="img/pic-shadowfront-team-a.webp" width="1008" height="880" style="object-position:50% 40%" alt="">
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
@@ -1092,7 +1092,7 @@ main button:has(img.pic)>.ni~small{color:#fff}
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadowB">
-        <img class="modeicon pic" src="img/pic-shadowfront-team-b.webp" width="506" height="440" style="object-position:50% 35%" alt="">
+        <img class="modeicon pic" src="img/pic-shadowfront-team-b.webp" width="1008" height="880" style="object-position:50% 35%" alt="">
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
@@ -7823,7 +7823,7 @@ async function send(kind, coll, values) {
   if (cloudGet("-gate")) values = {...values, code:cloudGet("-code")};
   try { await addEntry(coll, values); say("Gespeichert. Danke!"); if (coll === "signups") popStore("ff-sf", values.week); else if (coll === "absences") popStore("ff-abw", values.from + "_" + values.to); renderUpdates(); renderChecklist(); } catch { say("Das hat nicht geklappt. Bitte später erneut versuchen."); }
 }
-const MEMBER_ICONS = {mine: '<img class="pic" src="img/pic-am-i-in.webp" width="506" height="440" style="object-position:50% 15%" alt="">', remind: '<img class="pic" src="img/pic-reminders.webp" width="506" height="440" style="object-position:50% 20%" alt="">', signup: '<img class="pic" src="img/pic-shadowfront-sign-up.webp" width="506" height="440" style="object-position:50% 22%" alt="">', absence: '<img class="pic" src="img/pic-report-absence.webp" width="506" height="440" style="object-position:50% 35%" alt="">', lineup: '<img class="pic" src="img/pic-line-up.webp" width="506" height="440" style="object-position:50% 45%" alt="">'};
+const MEMBER_ICONS = {mine: '<img class="pic" src="img/pic-am-i-in.webp" width="1008" height="880" style="object-position:50% 15%" alt="">', remind: '<img class="pic" src="img/pic-reminders.webp" width="1008" height="880" style="object-position:50% 20%" alt="">', signup: '<img class="pic" src="img/pic-shadowfront-sign-up.webp" width="1008" height="880" style="object-position:50% 22%" alt="">', absence: '<img class="pic" src="img/pic-report-absence.webp" width="1008" height="880" style="object-position:50% 35%" alt="">', lineup: '<img class="pic" src="img/pic-line-up.webp" width="1008" height="880" style="object-position:50% 45%" alt="">'};
 let memberOpen = "";
 /* nur neu aufbauen, wenn sich etwas geändert hat, damit Eingaben nicht verschwinden */
 let memberDrawn = "";
