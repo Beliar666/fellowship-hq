@@ -402,7 +402,7 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 #memberBox{display:flex;flex-direction:column;gap:8px;width:100%;max-width:1240px}
 #memberBox[hidden]{display:none}
 .mtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
-#memberBox .mtiles svg{width:54px;height:54px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#memberBox .mtiles svg,#memberBox .mtiles img{width:54px;height:54px;flex:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 .mtiles small{display:block;font-size:11px;font-weight:400;color:#fff;margin-top:-2px}
 #memberBox .mtiles button[aria-expanded="true"]{background:#4a2d75;box-shadow:inset 0 -4px 0 #f5c451}
 #memberBox .infobox>*{margin-top:8px}#memberBox .infobox[hidden]{display:none}
@@ -416,9 +416,9 @@ main.onadmin>:not(header):not(#admin),main:not(.onadmin)>#admin{display:none!imp
 .admintop button[hidden]{display:none}
 @media (max-width:420px){.admintop button{font-size:12.5px;padding-inline:3px}#adminNav button{font-size:9.5px!important;letter-spacing:0}}
 #adminNav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-width:0;min-height:104px;margin:0;padding:10px 6px;font-size:15px;font-weight:700;color:#f5c451;border:2px solid #f5c451;line-height:1.25;text-align:center;overflow-wrap:anywhere;hyphens:auto}
-#adminNav .ni svg{display:block;width:54px;height:54px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+#adminNav .ni svg,#adminNav .ni img{display:block;width:54px;height:54px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
 #adminNav #chatDot{position:absolute;top:6px;right:10px}
-@media (max-width:560px){#adminNav{gap:6px}#adminNav button{font-size:10.5px;padding-inline:1px;min-height:92px}#adminNav .ni svg{width:42px;height:42px}}
+@media (max-width:560px){#adminNav{gap:6px}#adminNav button{font-size:10.5px;padding-inline:1px;min-height:92px}#adminNav .ni svg,#adminNav .ni img{width:42px;height:42px}}
 #adminNav button[hidden]{display:none}
 #chatDot{color:#ff6b6b}
 #chatList{max-height:52vh;overflow-y:auto;margin-bottom:8px}
@@ -636,7 +636,7 @@ html body main .side.tools{max-height:none;overflow:visible}
 #admin .ahead{margin-bottom:-6px}
 #adminNav .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 #adminNav .tiles>button{min-height:88px;gap:4px;padding:8px 2px}
-#adminNav .tiles .ni svg{width:36px;height:36px}
+#adminNav .tiles .ni svg,#adminNav .tiles .ni img{width:46px;height:46px}
 #adminNav .tiles>button[hidden]{display:none}
 #adminNav small{position:absolute;top:4px;right:8px;font-size:9px;opacity:.7;letter-spacing:.06em}
 #admin .covergrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:620px}
@@ -646,7 +646,7 @@ html body main .side.tools{max-height:none;overflow:visible}
 #admin .covergrid button>.wk{margin:0;font-size:11px;min-height:1.3em}
 #admin .covergrid b{margin:0;font-size:clamp(9.5px,2.9vw,19px);letter-spacing:0;overflow-wrap:normal}
 #admin .covergrid .when{font-size:11px;line-height:1.3}
-#admin .modeicon{width:40px;height:40px}
+#admin .modeicon{width:54px;height:54px}
 #admin:has(#cloudAdmin[hidden]) .admintop{max-width:520px}
 #backupDue{flex-direction:row;align-items:center;gap:10px;max-width:620px;padding:8px 10px;text-align:left;font-size:13px}
 #backupDue p{flex:1}
@@ -663,11 +663,11 @@ html body main .side.tools{max-height:none;overflow:visible}
 #admin .ahead{margin-bottom:-8px}
 #adminNav .tiles{gap:14px}
 #adminNav .tiles>button{min-height:138px;gap:10px;font-size:18px!important}
-#adminNav .tiles .ni svg{width:64px;height:64px}
+#adminNav .tiles .ni svg,#adminNav .tiles .ni img{width:84px;height:84px}
 #adminNav small{font-size:12px;top:8px;right:12px}
 #admin .covergrid{gap:14px}
 #admin .covergrid button{gap:8px;padding:20px 12px}
-#admin .modeicon{width:72px;height:72px}
+#admin .modeicon{width:92px;height:92px}
 #admin .covergrid button>.wk{font-size:14px}
 #admin .covergrid b{font-size:28px}
 #admin .covergrid .when{font-size:14px}
@@ -681,7 +681,7 @@ html body main .side.tools{max-height:none;overflow:visible}
 #navGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
 #navGrid .ahead,#memberBox .ahead{grid-column:1/-1;margin:2px 0 -2px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:left}
 #navGrid #goEvents,#navGrid #goGuides,#navGrid #goGilde,#navGrid [id^="goPlan"]{grid-column:span 1;justify-content:flex-start;gap:4px;padding:10px 2px;min-height:88px;font-size:clamp(10.5px,3vw,14px)}
-#navGrid button img,#navGrid button svg,#memberBox .mtiles svg{width:40px;height:40px}
+#navGrid button img,#navGrid button svg,#memberBox .mtiles svg,#memberBox .mtiles img{width:52px;height:52px}
 #navGrid button small{font-size:11px;line-height:1.3}
 #navGrid small.full{margin-top:0}
 #memberBox .mtiles button{min-height:88px;gap:4px;font-size:clamp(11.5px,3.2vw,15px)}
@@ -691,7 +691,7 @@ html body main .side.tools{max-height:none;overflow:visible}
 #navGrid,#memberBox .mtiles{gap:14px}
 #navGrid .ahead,#memberBox .ahead{font-size:15px;margin:6px 0 -4px}
 #navGrid #goEvents,#navGrid #goGuides,#navGrid #goGilde,#navGrid [id^="goPlan"]{gap:10px;padding:18px 10px;min-height:138px;font-size:18px}
-#navGrid button img,#navGrid button svg,#memberBox .mtiles svg{width:64px;height:64px}
+#navGrid button img,#navGrid button svg,#memberBox .mtiles svg,#memberBox .mtiles img{width:84px;height:84px}
 #navGrid button small{font-size:13px}
 #memberBox .mtiles button{min-height:138px;gap:10px;font-size:18px}
 #memberBox .mtiles small{font-size:13px}
@@ -925,13 +925,13 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
       </section>
 <nav id="navGrid">
       <h3 class="ahead">Gilde</h3>
-      <button type="button" id="goEvents"><svg class="calicon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="calGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d8901f"/></linearGradient><linearGradient id="calRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#c32f22"/></linearGradient><linearGradient id="calBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2563c9"/></linearGradient></defs><rect x="4" y="8" width="56" height="53" rx="10" fill="url(#calGold)"/><rect x="8" y="12" width="48" height="45" rx="7" fill="#fff6e3"/><path d="M8 19a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v7H8z" fill="url(#calRed)"/><g fill="url(#calGold)" stroke="#7a4310" stroke-width="1.5"><rect x="16" y="3" width="7" height="16" rx="3.5"/><rect x="41" y="3" width="7" height="16" rx="3.5"/></g><path d="M32 27l4.1 8.3 9.2 1.3-6.6 6.5 1.6 9.1-8.3-4.3-8.3 4.3 1.6-9.1-6.6-6.5 9.2-1.3z" fill="url(#calBlue)" stroke="#173f86" stroke-width="2" stroke-linejoin="round"/></svg><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
-      <button type="button" id="goGuides"><svg class="bookicon" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bkGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#d8901f"/></linearGradient><linearGradient id="bkRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a4d"/><stop offset="1" stop-color="#a8231c"/></linearGradient><linearGradient id="bkPageL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9d3a6"/></linearGradient><linearGradient id="bkPageR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9d3a6"/><stop offset="1" stop-color="#fffaf0"/></linearGradient><linearGradient id="bkBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#2563c9"/></linearGradient></defs><path d="M2 14c0-2 1-3 3-3.500C15 8 25 9 32 15c7-6 17-7 27-4.500 2 .5 3 1.500 3 3.500v37c0 2-2 3.500-4 3-9-2-17-1-22 3h-8c-5-4-13-5-22-3-2 .5-4-1-4-3z" fill="url(#bkRed)" stroke="url(#bkGold)" stroke-width="3" stroke-linejoin="round"/><path d="M32 17C25 10 15 9 6 12v36c9-3 19-2 26 4z" fill="url(#bkPageL)"/><path d="M32 17c7-7 17-8 26-5v36c-9-3-19-2-26 4z" fill="url(#bkPageR)"/><g stroke="#a9773a" stroke-width="2" stroke-linecap="round" fill="none"><path d="M11 21c5-1 11 0 15 3M11 29c5-1 11 0 15 3M11 37c5-1 11 0 15 3M38 40c4-3 10-4 15-3"/></g><path d="M32 17v35" stroke="#a9773a" stroke-width="1.500"/><path d="M40 11h10v22l-5-4-5 4z" fill="url(#bkBlue)" stroke="#173f86" stroke-width="1.500" stroke-linejoin="round"/></svg><span>Guides</span><small class="sub">Neu hier? Los geht’s!</small></button>
+      <button type="button" id="goEvents"><img class="btnicon" src="img/holo-event-calendar.webp" width="192" height="192" alt=""><span><span id="goEventsText">Eventkalender</span><small id="goEventsNext"></small></span></button>
+      <button type="button" id="goGuides"><img class="btnicon" src="img/holo-guides.webp" width="192" height="192" alt=""><span>Guides</span><small class="sub">Neu hier? Los geht’s!</small></button>
       <button type="button" id="goGilde"><img id="gildeCrest" alt=""><span>Gilde</span></button>
       <h3 class="ahead">Wochenpläne</h3>
-      <button type="button" id="goPlanGvg"><img class="btnicon" src="img/d7a008aefdc0.png" alt=""><span><span>Wochenplan GVG</span><small class="full">Gilde gegen Gilde</small><small id="gvgTime"></small></span></button>
-      <button type="button" id="goPlanSvs"><img class="btnicon" src="img/25b452822a65.png" alt=""><span>Wochenplan SVS</span><small class="full">Server gegen Server</small><small id="svsTime"></small></button>
-      <button type="button" id="goPlanShadow"><img class="btnicon" src="img/e0b1e25c2f8e.png" alt=""><span>Infos Schattenfront</span><small id="sfTime"></small></button>
+      <button type="button" id="goPlanGvg"><img class="btnicon" src="img/holo-weekly-plan-gvg.webp" width="192" height="192" alt=""><span><span>Wochenplan GVG</span><small class="full">Gilde gegen Gilde</small><small id="gvgTime"></small></span></button>
+      <button type="button" id="goPlanSvs"><img class="btnicon" src="img/holo-weekly-plan-svs.webp" width="192" height="192" alt=""><span>Wochenplan SVS</span><small class="full">Server gegen Server</small><small id="svsTime"></small></button>
+      <button type="button" id="goPlanShadow"><img class="btnicon" src="img/holo-shadow-front-info.webp" width="192" height="192" alt=""><span>Infos Schattenfront</span><small id="sfTime"></small></button>
     </nav>
     <div id="memberBox" hidden></div>
     <a class="discordbtn" id="discordMember" target="_blank" rel="noopener" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#fff" d="M10 18c4-4 10-6 14-6l2 4c4-.7 8-.7 12 0l2-4c4 0 10 2 14 6 4 8 6 17 6 28-4 4-10 7-15 7l-3-5c-7 2-13 2-20 0l-3 5c-5 0-11-3-15-7 0-11 2-20 6-28z"/><circle cx="23" cy="34" r="5" fill="#5865f2"/><circle cx="41" cy="34" r="5" fill="#5865f2"/></svg> <span>Discord beitreten</span></a>
@@ -946,7 +946,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
     <div id="starsAdmin"><button type="button" id="starsImage">🏆 Top 3 als Bild herunterladen</button><p id="starsMsg" role="status"></p><img id="starsPreview" alt="Top 3" hidden></div>
     <div id="cloudAdmin" hidden>
       <button type="button" id="subBack" hidden>← Admin-Übersicht</button>
-      <nav id="adminNav"><div class="agroup"><h3>Team</h3><div class="tiles"><button type="button" data-open="signup"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="10" width="40" height="48" rx="6" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><rect x="17" y="17" width="30" height="36" rx="3" fill="#fff7e0"/><rect x="23" y="5" width="18" height="11" rx="3" fill="#7b4fd6" stroke="#3a2163" stroke-width="2"/><path d="M22 35l7 8 14-16" fill="none" stroke="#2fae62" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Anmeldungen</button><button type="button" data-open="lineup"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 5l23 8v17c0 15-10 24-23 29C19 54 9 45 9 30V13z" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="23" r="6" fill="#fff7e0"/><circle cx="21" cy="38" r="5" fill="#5cc8ff"/><circle cx="43" cy="38" r="5" fill="#6fe0a0"/><path d="M32 29L21 38M32 29l11 9" stroke="#f5c451" stroke-width="3"/></svg></span> Aufstellung</button><button type="button" data-open="absence"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="7" y="12" width="50" height="44" rx="7" fill="#fff7e0" stroke="#173f86" stroke-width="2"/><path d="M7 19a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v8H7z" fill="#e8545a"/><rect x="17" y="6" width="6" height="12" rx="3" fill="#f5c451"/><rect x="41" y="6" width="6" height="12" rx="3" fill="#f5c451"/><path d="M38 31a12 12 0 1 0 8 19 10 10 0 0 1-8-19z" fill="#4b7be5" stroke="#173f86" stroke-width="2" stroke-linejoin="round"/></svg></span> Abwesenheiten</button><button type="button" data-open="members"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><g stroke-width="2" stroke-linejoin="round"><circle cx="17" cy="24" r="8" fill="#4f9be8" stroke="#173f86"/><path d="M4 50c0-10 6-15 13-15s13 5 13 15z" fill="#4f9be8" stroke="#173f86"/><circle cx="47" cy="24" r="8" fill="#48b86b" stroke="#1d6b34"/><path d="M34 50c0-10 6-15 13-15s13 5 13 15z" fill="#48b86b" stroke="#1d6b34"/><circle cx="32" cy="23" r="11" fill="#f5c451" stroke="#8a5a10"/><path d="M15 57c0-13 8-20 17-20s17 7 17 20z" fill="#f5c451" stroke="#8a5a10"/></g></svg></span> Mitglieder</button></div></div><div class="agroup"><h3>Kommunikation</h3><div class="tiles"><button type="button" data-open="chat"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M6 12a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-11 9v-9a6 6 0 0 1-5-6z" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M26 30a5 5 0 0 1 5-5h22a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5v9l-10-9H31a5 5 0 0 1-5-5z" fill="#fff7e0" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><g fill="#4a2d75"><circle cx="34" cy="37" r="3"/><circle cx="42" cy="37" r="3"/><circle cx="50" cy="37" r="3"/></g></svg></span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 25h12l26-14v42L20 39H8z" fill="#f5c451" stroke="#8a5a10" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 39h9l5 17h-9z" fill="#c9871f" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><rect x="44" y="9" width="8" height="46" rx="4" fill="#e4572e" stroke="#7a2410" stroke-width="2"/><path d="M56 24q6 8 0 16" fill="none" stroke="#7fd0ff" stroke-width="3.5" stroke-linecap="round"/></svg></span> Ankündigungen</button><button type="button" data-open="guide"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 15C25 9 15 9 5 12v40c10-3 20-3 27 3z" fill="#3b82d6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M32 15c7-6 17-6 27-3v40c-10-3-20-3-27 3z" fill="#4f9be8" stroke="#f5c451" stroke-width="3" stroke-linejoin="round"/><path d="M11 22q8-2 15 2M11 31q8-2 15 2M11 40q8-2 15 2M38 24q7-4 15-2M38 33q7-4 15-2M38 42q7-4 15-2" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg></span> Guide hinzufügen</button><button type="button" id="shotBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="6" y="18" width="52" height="36" rx="7" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 18l4-8h12l4 8" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="36" r="11" fill="#9fd8ff" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>Screenshots</span><small>Cloud</small></button></div></div><div class="agroup"><h3>Verwaltung</h3><div class="tiles"><button type="button" data-open="history"><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="34" cy="33" r="23" fill="#fff7e0" stroke="#7b4fd6" stroke-width="6"/><path d="M34 19v15l11 7" fill="none" stroke="#173f86" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 25h18l-9 14z" fill="#f5c451" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/></svg></span> Frühere Stände</button><button type="button" id="logBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><rect x="12" y="6" width="40" height="52" rx="6" fill="#fdf3d6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M21 20h22M21 31h22M21 42h14" fill="none" stroke="#7b4fd6" stroke-width="4" stroke-linecap="round"/></svg></span> <span>Protokoll</span></button><button type="button" id="visitBtn" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z" fill="#9fd8ff" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="32" r="10" fill="#7b4fd6" stroke="#f5c451" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></span> <span>Besucher</span></button><button type="button" id="headBtn" data-open="head" hidden><span class="ni" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M8 20l13 11 11-20 11 20 13-11-5 30H13z" fill="#f5c451" stroke="#b8791a" stroke-width="3" stroke-linejoin="round"/><circle cx="32" cy="40" r="5" fill="#7b4fd6"/></svg></span> <span>Head-Admin</span></button></div></div></nav>
+      <nav id="adminNav"><div class="agroup"><h3>Team</h3><div class="tiles"><button type="button" data-open="signup"><span class="ni" aria-hidden="true"><img src="img/holo-sign-ups.webp" width="192" height="192" alt=""></span> Anmeldungen</button><button type="button" data-open="lineup"><span class="ni" aria-hidden="true"><img src="img/holo-line-up.webp" width="192" height="192" alt=""></span> Aufstellung</button><button type="button" data-open="absence"><span class="ni" aria-hidden="true"><img src="img/holo-absences.webp" width="192" height="192" alt=""></span> Abwesenheiten</button><button type="button" data-open="members"><span class="ni" aria-hidden="true"><img src="img/holo-members.webp" width="192" height="192" alt=""></span> Mitglieder</button></div></div><div class="agroup"><h3>Kommunikation</h3><div class="tiles"><button type="button" data-open="chat"><span class="ni" aria-hidden="true"><img src="img/holo-leader-chat.webp" width="192" height="192" alt=""></span> <span>Leader-Chat</span> <span id="chatDot" hidden>●</span></button><button type="button" data-open="news"><span class="ni" aria-hidden="true"><img src="img/holo-announcements.webp" width="192" height="192" alt=""></span> Ankündigungen</button><button type="button" data-open="guide"><span class="ni" aria-hidden="true"><img src="img/holo-add-guide.webp" width="192" height="192" alt=""></span> Guide hinzufügen</button><button type="button" id="shotBtn" hidden><span class="ni" aria-hidden="true"><img src="img/holo-screenshots.webp" width="192" height="192" alt=""></span> <span>Screenshots</span><small>Cloud</small></button></div></div><div class="agroup"><h3>Verwaltung</h3><div class="tiles"><button type="button" data-open="history"><span class="ni" aria-hidden="true"><img src="img/holo-earlier-versions.webp" width="192" height="192" alt=""></span> Frühere Stände</button><button type="button" id="logBtn" hidden><span class="ni" aria-hidden="true"><img src="img/holo-log.webp" width="192" height="192" alt=""></span> <span>Protokoll</span></button><button type="button" id="visitBtn" hidden><span class="ni" aria-hidden="true"><img src="img/holo-visitors.webp" width="192" height="192" alt=""></span> <span>Besucher</span></button><button type="button" id="headBtn" data-open="head" hidden><span class="ni" aria-hidden="true"><img src="img/holo-head-admin.webp" width="192" height="192" alt=""></span> <span>Head-Admin</span></button></div></div></nav>
       <section class="infobox" data-sub="pass"><h3>Passwort ändern</h3>
         <form id="passForm" novalidate>
         <label for="passUser">Angemeldet als</label>
@@ -1038,7 +1038,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
     <h3 class="ahead">Tabellen</h3>
     <div class="covergrid">
       <button type="button" id="goGvg">
-        <img class="modeicon" data-from="goPlanGvg" alt="">
+        <img class="modeicon" src="img/holo-gvg.webp" width="192" height="192" alt="">
         <span class="wk" id="wk-gvg"></span>
         <span class="ctag">Gilde gegen Gilde</span>
         <b>GVG</b>
@@ -1049,7 +1049,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goSvs">
-        <img class="modeicon" data-from="goPlanSvs" alt="">
+        <img class="modeicon" src="img/holo-svs.webp" width="192" height="192" alt="">
         <span class="wk" id="wk-svs"></span>
         <span class="ctag">Server gegen Server</span>
         <b>SVS</b>
@@ -1060,7 +1060,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadow">
-        <img class="modeicon" data-from="goPlanShadow" alt="">
+        <img class="modeicon" src="img/holo-shadowfront-team-a.webp" width="192" height="192" alt="">
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
@@ -1071,7 +1071,7 @@ main.norows #tableSection>#loadRow:not([hidden]),main.norows #tableSection>#load
         <span class="cta">Öffnen →</span>
       </button>
       <button type="button" id="goShadowB">
-        <img class="modeicon" data-from="goPlanShadow" alt="">
+        <img class="modeicon" src="img/holo-shadowfront-team-b.webp" width="192" height="192" alt="">
         <span class="wk"></span>
         <span class="ctag">4 Gilden, immer freitags</span>
         <b>Schattenfront</b>
@@ -3924,6 +3924,7 @@ const I18N = {"Video oder Screenshots wählen, den Rest erkennt die App selbst. 
   "Neu in Fellowship HQ": ["New in Fellowship HQ", "Noutăți în Fellowship HQ"],
   "Schattenfront: Die Team-Auswahl in der Tabelle ist weg, weil Team A und Team B jetzt getrennt sind.": ["Shadowfront: the team picker in the table is gone because Team A and Team B are now separate.", "Shadowfront: selectorul de echipă din tabel a dispărut, deoarece Echipa A și Echipa B sunt acum separate."],
   "Auslesen: Sehr kurze Namen wie „L30“ werden jetzt erkannt, und bei SVS gehen keine Punkte mehr verloren.": ["Reading: very short names like “L30” are now recognised, and SVS no longer loses points.", "Citire: numele foarte scurte precum „L30” sunt recunoscute acum, iar la SVS nu se mai pierd puncte."],
+  "Neue Icons im Hologramm-Stil für die ganze App.": ["New hologram-style icons across the whole app.", "Pictograme noi în stil hologramă în toată aplicația."],
   "SVS: eigene Kistenstufen für Tag 1 bis 4, Tag 5 und Tag 6.": ["SVS: own chest levels for days 1 to 4, day 5 and day 6.", "SVS: praguri de cufere proprii pentru zilele 1–4, ziua 5 și ziua 6."],
   "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG: day 6 now has its own chest levels.", "GVG: ziua 6 are acum propriile praguri de cufere."],
   "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront: drag screenshots into the guild result or paste them with Ctrl+V.", "Shadowfront: trage capturile în rezultatul breslei sau lipește-le cu Ctrl+V."],
@@ -4307,6 +4308,7 @@ const MORE = {
   "Neu in Fellowship HQ": ["Nouveautés de Fellowship HQ", "Novedades en Fellowship HQ", "Novità in Fellowship HQ", "Novidades no Fellowship HQ", "Nowości w Fellowship HQ", "Fellowship HQ'da yenilikler", "Новое в Fellowship HQ", "Fellowship HQ 更新内容", "Fellowship HQ の新機能", "Fellowship HQ 새 소식", "Nieuw in Fellowship HQ"],
   "Schattenfront: Die Team-Auswahl in der Tabelle ist weg, weil Team A und Team B jetzt getrennt sind.": ["Shadowfront : le choix d’équipe dans le tableau a disparu, car les équipes A et B sont désormais séparées.", "Shadowfront: se ha quitado el selector de equipo de la tabla, porque los equipos A y B ahora están separados.", "Shadowfront: la scelta della squadra nella tabella è stata rimossa, perché le squadre A e B ora sono separate.", "Shadowfront: a escolha de equipa na tabela foi removida, porque as equipas A e B agora estão separadas.", "Shadowfront: usunięto wybór drużyny w tabeli, bo drużyny A i B są teraz oddzielne.", "Shadowfront: A ve B takımları artık ayrı olduğu için tablodaki takım seçimi kaldırıldı.", "Shadowfront: выбор команды в таблице убран, так как команды A и B теперь разделены.", "暗影前线：A 队和 B 队现已分开，因此表格中的队伍选择已移除。", "シャドウフロント：チームAとBが分かれたため、表のチーム選択を削除しました。", "섀도우프론트: A팀과 B팀이 분리되어 표의 팀 선택이 제거되었습니다.", "Shadowfront: de teamkeuze in de tabel is weg, omdat team A en team B nu gescheiden zijn."],
   "Auslesen: Sehr kurze Namen wie „L30“ werden jetzt erkannt, und bei SVS gehen keine Punkte mehr verloren.": ["Lecture : les noms très courts comme « L30 » sont désormais reconnus, et les points ne se perdent plus en SVS.", "Lectura: ahora se reconocen nombres muy cortos como «L30» y en SVS ya no se pierden puntos.", "Lettura: ora vengono riconosciuti nomi molto corti come «L30» e in SVS non si perdono più punti.", "Leitura: nomes muito curtos como «L30» já são reconhecidos e no SVS já não se perdem pontos.", "Odczyt: bardzo krótkie nazwy, np. „L30”, są teraz rozpoznawane, a w SVS nie giną już punkty.", "Okuma: “L30” gibi çok kısa isimler artık tanınıyor ve SVS'de puanlar kaybolmuyor.", "Распознавание: очень короткие имена вроде «L30» теперь читаются, а в SVS больше не теряются очки.", "读取：现在可以识别“L30”这样很短的名字，SVS 也不会再丢失积分。", "読み取り：「L30」のような短い名前も認識し、SVSでポイントが抜けなくなりました。", "읽기: “L30”처럼 아주 짧은 이름도 인식되며 SVS에서 점수가 누락되지 않습니다.", "Uitlezen: zeer korte namen zoals ‘L30’ worden nu herkend en bij SVS gaan geen punten meer verloren."],
+  "Neue Icons im Hologramm-Stil für die ganze App.": ["Nouvelles icônes style hologramme dans toute l’appli.", "Nuevos iconos estilo holograma en toda la app.", "Nuove icone in stile ologramma in tutta l'app.", "Novos ícones em estilo holograma em toda a app.", "Nowe ikony w stylu hologramu w całej aplikacji.", "Uygulamanın tamamında hologram tarzı yeni simgeler.", "Новые иконки в стиле голограммы во всём приложении.", "整个应用换上全息风格的新图标。", "アプリ全体にホログラム風の新アイコン。", "앱 전체에 홀로그램 스타일의 새 아이콘이 적용되었습니다.", "Nieuwe iconen in hologramstijl in de hele app."],
   "SVS: eigene Kistenstufen für Tag 1 bis 4, Tag 5 und Tag 6.": ["SVS : paliers de coffres propres pour les jours 1 à 4, le jour 5 et le jour 6.", "SVS: niveles de cofres propios para los días 1 a 4, el día 5 y el día 6.", "SVS: soglie dei forzieri proprie per i giorni 1–4, il giorno 5 e il giorno 6.", "SVS: níveis de baú próprios para os dias 1 a 4, dia 5 e dia 6.", "SVS: własne progi skrzyń dla dni 1–4, dnia 5 i dnia 6.", "SVS: 1–4. günler, 5. gün ve 6. gün için ayrı sandık seviyeleri.", "SVS: свои пороги сундуков для дней 1–4, дня 5 и дня 6.", "SVS：第 1–4 天、第 5 天和第 6 天各有独立的宝箱档位。", "SVS：1～4日目、5日目、6日目それぞれに専用の宝箱段階。", "SVS: 1~4일차, 5일차, 6일차에 각각 전용 상자 단계가 적용됩니다.", "SVS: eigen kistniveaus voor dag 1 t/m 4, dag 5 en dag 6."],
   "GVG: Tag 6 hat jetzt eigene Kistenstufen.": ["GVG : le jour 6 a désormais ses propres paliers de coffres.", "GVG: el día 6 tiene ahora sus propios niveles de cofres.", "GVG: il giorno 6 ha ora soglie dei forzieri proprie.", "GVG: o dia 6 agora tem níveis de baú próprios.", "GVG: dzień 6 ma teraz własne progi skrzyń.", "GVG: 6. günün artık kendi sandık seviyeleri var.", "GVG: у дня 6 теперь свои пороги сундуков.", "GVG：第 6 天现在有独立的宝箱档位。", "GVG：6日目は専用の宝箱段階になりました。", "GVG: 6일차에 전용 상자 단계가 적용됩니다.", "GVG: dag 6 heeft nu eigen kistniveaus."],
   "Schattenfront: Screenshots fürs Gildenergebnis kannst du hineinziehen oder mit Strg+V einfügen.": ["Shadowfront : glissez les captures dans le résultat de guilde ou collez-les avec Ctrl+V.", "Shadowfront: arrastra las capturas al resultado del gremio o pégalas con Ctrl+V.", "Shadowfront: trascina gli screenshot nel risultato di gilda o incollali con Ctrl+V.", "Shadowfront: arraste as capturas para o resultado da guilda ou cole com Ctrl+V.", "Shadowfront: przeciągnij zrzuty do wyniku gildii lub wklej przez Ctrl+V.", "Shadowfront: ekran görüntülerini lonca sonucuna sürükle veya Ctrl+V ile yapıştır.", "Shadowfront: перетаскивайте скриншоты в результат гильдии или вставляйте Ctrl+V.", "暗影前线：可将截图拖入公会结果，或按 Ctrl+V 粘贴。", "シャドウフロント：スクショをギルド結果にドラッグするか Ctrl+V で貼り付けできます。", "섀도우프론트: 스크린샷을 길드 결과에 끌어오거나 Ctrl+V로 붙여넣으세요.", "Shadowfront: sleep screenshots naar het gildenresultaat of plak ze met Ctrl+V."],
@@ -7222,6 +7224,7 @@ setTimeout(popTick, 500);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) popTick(); });
 /* "Was ist neu": bei jeder Änderung einen Eintrag mit neuer id ergänzen; admin:true sehen nur angemeldete Admins */
 const UPDATES = [
+  {id:"holo-icons", text:"Neue Icons im Hologramm-Stil für die ganze App."},
   {id:"load-table", admin:true, text:"Gespeicherte Tabellen lassen sich jetzt direkt im Tabellen-Reiter laden."},
   {id:"sf-split", admin:true, text:"Schattenfront: Team A (18 UTC) und Team B (23 UTC) sind jetzt zwei komplett getrennte Bereiche."},
   {id:"top3-image", admin:true, text:"Neu im Admin-Bereich: die Top 3 als Bild herunterladen."},
@@ -7799,7 +7802,7 @@ async function send(kind, coll, values) {
   if (cloudGet("-gate")) values = {...values, code:cloudGet("-code")};
   try { await addEntry(coll, values); say("Gespeichert. Danke!"); if (coll === "signups") popStore("ff-sf", values.week); else if (coll === "absences") popStore("ff-abw", values.from + "_" + values.to); renderUpdates(); renderChecklist(); } catch { say("Das hat nicht geklappt. Bitte später erneut versuchen."); }
 }
-const MEMBER_ICONS = {"mine": '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="20" r="12" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><path d="M6 56c0-14 10-21 22-21s22 7 22 21z" fill="#f5c451" stroke="#8a5a10" stroke-width="2"/><circle cx="47" cy="42" r="14" fill="#3fbf6f" stroke="#fff" stroke-width="2"/><path d="M40 42l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>', "remind": '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-11 0-18 8-18 19v11L8 46h48l-6-10V25C50 14 43 6 32 6z" fill="#f5c451" stroke="#8a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M25 50a7 7 0 0 0 14 0z" fill="#d8901f" stroke="#8a5a10" stroke-width="2"/><circle cx="47" cy="15" r="9" fill="#e5484d" stroke="#fff" stroke-width="2"/></svg>', "signup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"12\" y=\"10\" width=\"40\" height=\"48\" rx=\"6\" fill=\"#f5c451\" stroke=\"#8a5a10\" stroke-width=\"2\"/><rect x=\"17\" y=\"17\" width=\"30\" height=\"36\" rx=\"3\" fill=\"#fff7e0\"/><rect x=\"23\" y=\"5\" width=\"18\" height=\"11\" rx=\"3\" fill=\"#7b4fd6\" stroke=\"#3a2163\" stroke-width=\"2\"/><path d=\"M22 35l7 8 14-16\" fill=\"none\" stroke=\"#2fae62\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", "absence": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><rect x=\"7\" y=\"12\" width=\"50\" height=\"44\" rx=\"7\" fill=\"#fff7e0\" stroke=\"#173f86\" stroke-width=\"2\"/><path d=\"M7 19a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v8H7z\" fill=\"#e8545a\"/><rect x=\"17\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><rect x=\"41\" y=\"6\" width=\"6\" height=\"12\" rx=\"3\" fill=\"#f5c451\"/><path d=\"M38 31a12 12 0 1 0 8 19 10 10 0 0 1-8-19z\" fill=\"#4b7be5\" stroke=\"#173f86\" stroke-width=\"2\" stroke-linejoin=\"round\"/></svg>", "lineup": "<svg viewBox=\"0 0 64 64\" aria-hidden=\"true\"><path d=\"M32 5l23 8v17c0 15-10 24-23 29C19 54 9 45 9 30V13z\" fill=\"#7b4fd6\" stroke=\"#f5c451\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"23\" r=\"6\" fill=\"#fff7e0\"/><circle cx=\"21\" cy=\"38\" r=\"5\" fill=\"#5cc8ff\"/><circle cx=\"43\" cy=\"38\" r=\"5\" fill=\"#6fe0a0\"/><path d=\"M32 29L21 38M32 29l11 9\" stroke=\"#f5c451\" stroke-width=\"3\"/></svg>"};
+const MEMBER_ICONS = {mine: '<img src="img/holo-am-i-in.webp" width="192" height="192" alt="">', remind: '<img src="img/holo-reminders.webp" width="192" height="192" alt="">', signup: '<img src="img/holo-shadowfront-sign-up.webp" width="192" height="192" alt="">', absence: '<img src="img/holo-report-absence.webp" width="192" height="192" alt="">', lineup: '<img src="img/holo-line-up.webp" width="192" height="192" alt="">'};
 let memberOpen = "";
 /* nur neu aufbauen, wenn sich etwas geändert hat, damit Eingaben nicht verschwinden */
 let memberDrawn = "";
@@ -8770,7 +8773,6 @@ const SHARE_URL = /\.github\.io$/.test(location.hostname) ? location.origin + lo
     catch { const r = document.createRange(); r.selectNodeContents($("shareUrl")); getSelection().removeAllRanges(); getSelection().addRange(r); }
   };
 }
-for (const i of document.querySelectorAll("#admin .modeicon")) i.src = document.querySelector("#" + i.dataset.from + " img").src;
 const TODAY = { // Thema und Kurztext je Tag für den Heute-Balken
   gvg:[["Bauen, Schiffe & Rallys", "Beschleuniger verbrauchen, Handel 3-mal, Rallys starten"],
     ["Champions & Waffen", "Fragmente und Material verbrauchen, Commissions abschließen"],
